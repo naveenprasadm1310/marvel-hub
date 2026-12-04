@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete MCU Chronological Timeline from Eyes of Wakanda to Avengers: Doomsday with in-universe years.">
+  <title>MCU Chronological Timeline | Marvel Hub</title>
+  <link rel="icon" type="image/jpg" href="images/favicon/spidey.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cursor.css">
+  <style>
+    /* ---------- Yggdrasil Full-Page Background ---------- */
+    body.timeline-page {
+      position: relative;
+      min-height: 100vh;
+      background-color: #050a08;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(5, 18, 14, 0.32) 0%, rgba(5, 10, 9, 0.78) 70%, rgba(4, 7, 7, 0.92) 100%),
+        url("images/doomsday/doomsday.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Mobile Safari/Android smooth fixed-background fallback */
+    @media (max-width: 820px) {
+      body.timeline-page {
+        background-attachment: scroll;
+        background-position: center top;
+        background-size: 100% auto;
+      }
+    }
+
+    /* ---------- Timeline Page Specific Styles ---------- */
+    .tl-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .tl-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #35353b;
+      background: #1a1a1e;
+      color: #f2f2f2;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .tl-back-link:hover {
+      border-color: var(--red);
+      background: #25252b;
+      transform: translateX(-2px);
+    }
+
+    .tl-nav-brand {
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 1.05rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .tl-nav-brand span {
+      background: var(--red);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .tl-hero {
+      text-align: center;
+      padding: 28px 16px 32px;
+      background: linear-gradient(180deg, rgba(12, 16, 15, 0.72) 0%, rgba(8, 12, 11, 0.35) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tl-eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(230, 36, 41, 0.16);
+      border: 1px solid rgba(230, 36, 41, 0.45);
+      color: #ff8a8e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .tl-hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .tl-hero h1 span {
+      background: var(--red);
+      color: #fff;
+      padding: 0 12px;
+      border-radius: 6px;
+    }
+
+    .tl-hero p {
+      max-width: 680px;
+      margin: 10px auto 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Filter Bar */
+    .tl-controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(8, 14, 13, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.16);
+    }
+
+    .tl-controls input,
+    .tl-controls select {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #333338;
+      background: #1b1b1e;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .tl-controls input {
+      flex: 1 1 220px;
+      max-width: 340px;
+    }
+
+    .tl-controls select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f2f2f2' d='M2.2 4.2a.75.75 0 0 1 1.06 0L6 6.94l2.74-2.74a.75.75 0 1 1 1.06 1.06L6.53 8.53a.75.75 0 0 1-1.06 0L2.2 5.26a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px 12px;
+      cursor: pointer;
+    }
+
+    .tl-pill-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #38383f;
+      background: #232328;
+      color: #f2f2f2;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .tl-pill-btn:hover {
+      border-color: var(--red);
+      background: #2e2e34;
+    }
+
+    .tl-stats-bar {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 14px 16px 4px;
+    }
+
+    .tl-stats-bar strong {
+      color: #fff;
+    }
+
+    /* ---------- Vertical Spine & Alternating Cards ---------- */
+    .timeline-wrapper {
+      position: relative;
+      max-width: 1120px;
+      margin: 26px auto 50px;
+      padding: 10px 20px 30px;
+    }
+
+    /* Central Glowing Spine */
+    .timeline-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        180deg,
+        rgba(230, 36, 41, 0.15) 0%,
+        var(--red) 8%,
+        #ff4d52 50%,
+        var(--red) 92%,
+        rgba(230, 36, 41, 0.2) 100%
+      );
+      box-shadow: 0 0 16px rgba(230, 36, 41, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Era Divider Banner */
+    .tl-era-banner {
+      position: relative;
+      z-index: 2;
+      max-width: 460px;
+      margin: 28px auto;
+      padding: 10px 18px;
+      text-align: center;
+      background: rgba(11, 19, 17, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .tl-era-banner span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff7b80;
+    }
+
+    .tl-era-banner strong {
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    /* Timeline Row */
+    .tl-row {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      width: 50%;
+      padding-right: 42px;
+      margin-bottom: 26px;
+    }
+
+    .tl-row.right {
+      margin-left: 50%;
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: 42px;
+    }
+
+    /* Center Node Dot */
+    .tl-node {
+      position: absolute;
+      top: 24px;
+      right: -9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #121214;
+      border: 3px solid var(--red);
+      box-shadow: 0 0 0 4px rgba(230, 36, 41, 0.2), 0 0 14px rgba(230, 36, 41, 0.7);
+      z-index: 3;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .tl-row.right .tl-node {
+      right: auto;
+      left: -9px;
+    }
+
+    .tl-row:hover .tl-node {
+      transform: scale(1.25);
+      background: var(--red);
+    }
+
+    /* Horizontal Connector Arm */
+    .tl-row::after {
+      content: "";
+      position: absolute;
+      top: 32px;
+      right: 9px;
+      width: 33px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(230, 36, 41, 0.25), var(--red));
+    }
+
+    .tl-row.right::after {
+      right: auto;
+      left: 9px;
+      background: linear-gradient(90deg, var(--red), rgba(230, 36, 41, 0.25));
+    }
+
+    /* Multiverse / Outside-Time Branch Callout */
+    .tl-row.is-branch .tl-node {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), 0 0 14px rgba(56, 189, 248, 0.7);
+    }
+
+    .tl-row.is-branch::after {
+      background: repeating-linear-gradient(
+        90deg,
+        #38bdf8 0 5px,
+        transparent 5px 9px
+      );
+    }
+
+    /* Timeline Card (Translucent Glass over Yggdrasil) */
+    .tl-card {
+      width: 100%;
+      max-width: 470px;
+      background: linear-gradient(145deg, rgba(16, 22, 21, 0.82), rgba(11, 15, 15, 0.88));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tl-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--red);
+      box-shadow: 0 14px 30px rgba(230, 36, 41, 0.22);
+    }
+
+    .tl-row.is-branch .tl-card {
+      border-style: dashed;
+      border-color: #2f5870;
+    }
+
+    .tl-row.is-branch .tl-card:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Headline Format: "2016 - Captain America: Civil War" */
+    .tl-year-title {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: #fff;
+    }
+
+    .tl-year-highlight {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .tl-row.is-branch .tl-year-highlight {
+      color: #38bdf8;
+    }
+
+    .tl-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tl-step {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #28282e;
+      color: #e4e4e7;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .tl-type-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: rgba(230, 36, 41, 0.18);
+      color: #ff8c90;
+      border: 1px solid rgba(230, 36, 41, 0.35);
+    }
+
+    .tl-type-badge.series {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
+    .tl-type-badge.special {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .tl-type-badge.short {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .tl-phase-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #232328;
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .tl-note {
+      margin: 0 0 10px;
+      color: #c8c8ce;
+      font-size: 0.9rem;
+      line-height: 1.48;
+    }
+
+    .tl-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #26262c;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Doomsday Finale Card Highlight */
+    .tl-row.is-finale .tl-card {
+      background: linear-gradient(145deg, #2b0b0e, #18181c);
+      border: 1px solid var(--red);
+      box-shadow: 0 12px 34px rgba(230, 36, 41, 0.32);
+    }
+
+    /* Mobile Responsive: Single-Column Left Spine */
+    @media (max-width: 820px) {
+      .timeline-wrapper::before {
+        left: 24px;
+        transform: none;
+      }
+
+      .tl-era-banner {
+        margin: 24px 0 24px 36px;
+        text-align: left;
+        max-width: none;
+      }
+
+      .tl-row,
+      .tl-row.right {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-start;
+        padding-left: 44px;
+        padding-right: 0;
+      }
+
+      .tl-node,
+      .tl-row.right .tl-node {
+        left: 15px;
+        right: auto;
+      }
+
+      .tl-row::after,
+      .tl-row.right::after {
+        left: 33px;
+        right: auto;
+        width: 12px;
+      }
+
+      .tl-card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="timeline-page">
+
+  <nav class="tl-top-nav" aria-label="Primary navigation">
+    <a href="index.html" class="tl-back-link">&larr; Back to Marvel Hub</a>
+    <a href="index.html" class="tl-nav-brand">MARVEL <span>HUB</span></a>
+  </nav>
+
+  <header class="tl-hero">
+    <h1>MCU Chronological <span>Timeline</span></h1>
+    <p>Every Marvel movie, series, television special, and short in exact story order—from ancient Wakanda in <em>Eyes of Wakanda</em> all the way to <em>Avengers: Doomsday</em>.</p>
+  </header>
+
+  <section class="tl-controls" aria-label="Filter timeline">
+    <input id="tl-search" type="search" placeholder="Search year (e.g. 2016) or title (e.g. Civil War)...">
+
+    <select id="tl-type" aria-label="Filter by format">
+      <option value="all">All Formats</option>
+      <option value="movie">Movies</option>
+      <option value="series">Series</option>
+      <option value="special">TV Specials</option>
+      <option value="short">Shorts</option>
+    </select>
+
+    <select id="tl-era" aria-label="Filter by timeline era">
+      <option value="all">All Eras</option>
+      <option value="origins">Ancient History – 1995</option>
+      <option value="avengers-rise">2008 – 2015 (Rise of Heroes)</option>
+      <option value="civil-war-infinity">2016 – 2023 (Civil War to Endgame)</option>
+      <option value="multiverse-rebuild">2023 – 2026 (Multiverse &amp; New Heroes)</option>
+      <option value="doomsday-road">2027 – Doomsday Road</option>
+    </select>
+
+    <button id="tl-order-btn" class="tl-pill-btn" type="button">Order: Earliest First &darr;</button>
+    <button id="tl-reset-btn" class="tl-pill-btn" type="button">Reset</button>
+  </section>
+
+  <p class="tl-stats-bar" id="tl-count"></p>
+
+  <main class="timeline-wrapper" id="timeline-container" aria-live="polite"></main>
+
+  <p class="empty" id="tl-empty" hidden>No timeline entries match your search. Click Reset to view the full timeline.</p>
+
+  <footer style="background: rgba(6, 10, 9, 0.82); backdrop-filter: blur(8px); border-top: 1px solid rgba(255,255,255,0.08);">
+    <p>This is a fan-made, non-commercial website. Not affiliated with, endorsed by, or sponsored by Marvel or Disney.</p>
+    <p>In-universe timeline years follow official Marvel Studios chronological placement.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const TIMELINE_DATA = [
+        // --- ANCIENT HISTORY TO 1995 ---
+        {
+          step: 1,
+          year: "1260 B.C. – 1896",
+          title: "Eyes of Wakanda",
+          type: "series",
+          phase: 6,
+          era: "origins",
+          eraTitle: "Ancient History to 1995 • Origins & Secret Wars",
+          release: "2025",
+          note: "Follows Hatut Zaraze Wakandan warriors across centuries retrieving dangerous Vibranium artifacts from around the world."
+        },
+        {
+          step: 2,
+          year: "1942 – 1945",
+          title: "Captain America: The First Avenger",
+          type: "movie",
+          phase: 1,
+          era: "origins",
+          release: "2011",
+          note: "Steve Rogers becomes Captain America during World War II, battles Red Skull and HYDRA, and crashes into the Arctic ice."
+        },
+        {
+          step: 3,
+          year: "1946",
+          title: "Marvel One-Shot: Agent Carter",
+          type: "short",
+          phase: 2,
+          era: "origins",
+          release: "2013",
+          note: "One year after WWII, Peggy Carter runs a solo mission to recover the mysterious Zodiac serum and is recruited to co-found S.H.I.E.L.D."
+        },
+        {
+          step: 4,
+          year: "1995",
+          title: "Captain Marvel",
+          type: "movie",
+          phase: 3,
+          era: "origins",
+          release: "2019",
+          note: "Carol Danvers uncovers her Kree-altered past on Earth, teams up with a young Nick Fury, and inspires the Avengers Initiative."
+        },
+
+        // --- 2008 TO 2015: RISE OF EARTH'S MIGHTIEST HEROES ---
+        {
+          step: 5,
+          year: "2008",
+          title: "Iron Man",
+          type: "movie",
+          phase: 1,
+          era: "avengers-rise",
+          eraTitle: "2008 – 2015 • Rise of Earth's Mightiest Heroes",
+          release: "2008",
+          note: "Tony Stark builds his armored suit in captivity, defeats Obadiah Stane, and publicly declares 'I am Iron Man.'"
+        },
+        {
+          step: 6,
+          year: "2010",
+          title: "Iron Man 2",
+          type: "movie",
+          phase: 1,
+          era: "avengers-rise",
+          release: "2010",
+          note: "Tony Stark battles palladium poisoning, Ivan Vanko, and Justin Hammer while Black Widow and War Machine enter the fray."
+        },
+        {
+          step: 7,
+          year: "2010",
+          title: "The Incredible Hulk",
+          type: "movie",
+          phase: 1,
+          era: "avengers-rise",
+          release: "2008",
+          note: "During Fury's Big Week, fugitive Bruce Banner confronts General Ross and battles the Abomination in Harlem."
+        },
+        {
+          step: 8,
+          year: "2010",
+          title: "Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer",
+          type: "short",
+          phase: 1,
+          era: "avengers-rise",
+          release: "2011",
+          note: "En route from Stark Expo to New Mexico, Agent Phil Coulson foils an armed robbery at a gas station."
+        },
+        {
+          step: 9,
+          year: "2010",
+          title: "Thor",
+          type: "movie",
+          phase: 1,
+          era: "avengers-rise",
+          release: "2011",
+          note: "Banished from Asgard to New Mexico, Thor proves himself worthy to reclaim Mjolnir and stop Loki's attack on Jotunheim."
+        },
+        {
+          step: 10,
+          year: "2010",
+          title: "Marvel One-Shot: The Consultant",
+          type: "short",
+          phase: 1,
+          era: "avengers-rise",
+          release: "2011",
+          note: "Coulson and Sitwell send Tony Stark to sabotage General Ross's request to put Abomination on the Avengers roster."
+        },
+        {
+          step: 11,
+          year: "2012",
+          title: "The Avengers",
+          type: "movie",
+          phase: 1,
+          era: "avengers-rise",
+          release: "2012",
+          note: "Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye assemble for the first time to defeat Loki and the Chitauri in New York."
+        },
+        {
+          step: 12,
+          year: "2012",
+          title: "Marvel One-Shot: Item 47",
+          type: "short",
+          phase: 1,
+          era: "avengers-rise",
+          release: "2012",
+          note: "Immediately after the Battle of New York, a couple uses a working Chitauri weapon to rob banks until S.H.I.E.L.D. recruits them."
+        },
+        {
+          step: 13,
+          year: "2013",
+          title: "Thor: The Dark World",
+          type: "movie",
+          phase: 2,
+          era: "avengers-rise",
+          release: "2013",
+          note: "Jane Foster absorbs the Reality Stone (Aether), forcing Thor and Loki to unite against Malekith and the Dark Elves."
+        },
+        {
+          step: 14,
+          year: "2013",
+          title: "Iron Man 3",
+          type: "movie",
+          phase: 2,
+          era: "avengers-rise",
+          release: "2013",
+          note: "Haunted by the Battle of New York during Christmas 2013, Tony Stark faces Aldrich Killian and the Extremis threat."
+        },
+        {
+          step: 15,
+          year: "2014",
+          title: "Marvel One-Shot: All Hail the King",
+          type: "short",
+          phase: 2,
+          era: "avengers-rise",
+          release: "2014",
+          note: "Imprisoned actor Trevor Slattery is broken out of Seagate Prison on orders from the real Mandarin (Wenwu)."
+        },
+        {
+          step: 16,
+          year: "2014",
+          title: "Captain America: The Winter Soldier",
+          type: "movie",
+          phase: 2,
+          era: "avengers-rise",
+          release: "2014",
+          note: "Steve Rogers, Natasha Romanoff, and Sam Wilson expose HYDRA's infiltration inside S.H.I.E.L.D. and confront Bucky Barnes."
+        },
+        {
+          step: 17,
+          year: "2014",
+          title: "Guardians of the Galaxy",
+          type: "movie",
+          phase: 2,
+          era: "avengers-rise",
+          release: "2014",
+          note: "Peter Quill, Gamora, Drax, Rocket, and Groot band together to keep the Power Stone out of Ronan the Accuser's hands."
+        },
+        {
+          step: 18,
+          year: "2014",
+          title: "Guardians of the Galaxy Vol. 2",
+          type: "movie",
+          phase: 3,
+          era: "avengers-rise",
+          release: "2017",
+          note: "Months after Xandar, the Guardians meet Peter Quill's Celestial father Ego and defeat his planetary Expansion."
+        },
+        {
+          step: 19,
+          year: "2014",
+          title: "I Am Groot (Seasons 1 & 2)",
+          type: "short",
+          phase: 4,
+          era: "avengers-rise",
+          release: "2022–2023",
+          note: "Baby Groot gets into cosmic mischief aboard the Milano and across alien worlds between Vol. 2 and Infinity War."
+        },
+        {
+          step: 20,
+          year: "2015",
+          title: "Avengers: Age of Ultron",
+          type: "movie",
+          phase: 2,
+          era: "avengers-rise",
+          release: "2015",
+          note: "Tony Stark's peacekeeping AI Ultron turns rogue in Sokovia, leading to the birth of Vision and the arrival of Wanda Maximoff."
+        },
+        {
+          step: 21,
+          year: "2015",
+          title: "Ant-Man",
+          type: "movie",
+          phase: 2,
+          era: "avengers-rise",
+          release: "2015",
+          note: "Scott Lang inherits Hank Pym's shrinking suit, defeats Darren Cross (Yellowjacket), and enters the Quantum Realm."
+        },
+
+        // --- 2016 TO 2023: CIVIL WAR, INFINITY WAR & ENDGAME ---
+        {
+          step: 22,
+          year: "2016",
+          title: "Captain America: Civil War",
+          type: "movie",
+          phase: 3,
+          era: "civil-war-infinity",
+          eraTitle: "2016 – 2023 • Civil War, Infinity War & Endgame",
+          release: "2016",
+          note: "The Sokovia Accords fracture the Avengers into Team Iron Man and Team Captain America, introducing Black Panther and Spider-Man."
+        },
+        {
+          step: 23,
+          year: "2016",
+          title: "Black Widow",
+          type: "movie",
+          phase: 4,
+          era: "civil-war-infinity",
+          release: "2021",
+          note: "On the run right after the Leipzig airport clash, Natasha Romanoff reunites with Yelena Belova to destroy the Red Room."
+        },
+        {
+          step: 24,
+          year: "2016",
+          title: "Black Panther",
+          type: "movie",
+          phase: 3,
+          era: "civil-war-infinity",
+          release: "2018",
+          note: "Following King T'Chaka's death in Civil War, T'Challa defends Wakanda's throne from Erik Killmonger and opens Wakanda to the world."
+        },
+        {
+          step: 25,
+          year: "2016",
+          title: "Spider-Man: Homecoming",
+          type: "movie",
+          phase: 3,
+          era: "civil-war-infinity",
+          release: "2017",
+          note: "Two months after Civil War, Peter Parker balances high school in Queens while stopping Adrian Toomes (The Vulture)."
+        },
+        {
+          step: 26,
+          year: "2016 – 2017",
+          title: "Doctor Strange",
+          type: "movie",
+          phase: 3,
+          era: "civil-war-infinity",
+          release: "2016",
+          note: "Neurosurgeon Stephen Strange trains at Kamar-Taj, masters the Time Stone, and bargains with Dormammu to save Earth."
+        },
+        {
+          step: 27,
+          year: "2017",
+          title: "Thor: Ragnarok",
+          type: "movie",
+          phase: 3,
+          era: "civil-war-infinity",
+          release: "2017",
+          note: "Thor escapes Sakaar with Hulk and Valkyrie, unleashes Surtur to destroy Hela and Asgard, and intercepts Thanos's ship."
+        },
+        {
+          step: 28,
+          year: "2018",
+          title: "Ant-Man and the Wasp",
+          type: "movie",
+          phase: 3,
+          era: "civil-war-infinity",
+          release: "2018",
+          note: "Scott Lang and Hope van Dyne rescue Janet van Dyne from the Quantum Realm just as Thanos's Snap strands Scott inside."
+        },
+        {
+          step: 29,
+          year: "2018",
+          title: "Avengers: Infinity War",
+          type: "movie",
+          phase: 3,
+          era: "civil-war-infinity",
+          release: "2018",
+          note: "Thanos collects all six Infinity Stones and wipes out half of all life in the universe with the Blip."
+        },
+        {
+          step: 30,
+          year: "2018 – 2023",
+          title: "Avengers: Endgame",
+          type: "movie",
+          phase: 3,
+          era: "civil-war-infinity",
+          release: "2019",
+          note: "Five years after the Snap, Scott Lang escapes the Quantum Realm, enabling the Time Heist that restores everyone and defeats Thanos."
+        },
+        {
+          step: 31,
+          year: "Outside Time (2012 Branch)",
+          title: "Loki (Seasons 1 & 2)",
+          type: "series",
+          phase: "4 & 5",
+          era: "civil-war-infinity",
+          branch: true,
+          release: "2021–2023",
+          note: "Branching directly from Endgame's 2012 Tesseract escape, Loki reaches the TVA and becomes the God of Stories holding the Multiverse together."
+        },
+        {
+          step: 32,
+          year: "Multiverse (Post-Loki)",
+          title: "What If...? (Seasons 1 – 3)",
+          type: "series",
+          phase: "4 & 5",
+          era: "civil-war-infinity",
+          branch: true,
+          release: "2021–2024",
+          note: "With the Multiverse freed, Uatu the Watcher observes infinite alternate timelines across the Yggdrasil tree."
+        },
+        {
+          step: 33,
+          year: "Multiverse (2023 Branch)",
+          title: "Marvel Zombies",
+          type: "series",
+          phase: 6,
+          era: "civil-war-infinity",
+          branch: true,
+          release: "2025",
+          note: "Spinning out of What If...?, surviving heroes fight through a Quantum-Realm-born zombie apocalypse."
+        },
+
+        // --- 2023 TO 2026: MULTIVERSE & NEW HEROES ---
+        {
+          step: 34,
+          year: "2023",
+          title: "WandaVision",
+          type: "series",
+          phase: 4,
+          era: "multiverse-rebuild",
+          eraTitle: "2023 – 2026 • Post-Blip World & Multiverse Cracks",
+          release: "2021",
+          note: "Three weeks after Endgame, grief-stricken Wanda Maximoff creates the Westview Hex and awakens as the Scarlet Witch."
+        },
+        {
+          step: 35,
+          year: "2024",
+          title: "Shang-Chi and the Legend of the Ten Rings",
+          type: "movie",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2021",
+          note: "In spring 2024, Shang-Chi confronts his father Wenwu in Ta Lo and inherits the ancient Ten Rings."
+        },
+        {
+          step: 36,
+          year: "2024",
+          title: "The Falcon and the Winter Soldier",
+          type: "series",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2021",
+          note: "Six months after the Blip, Sam Wilson and Bucky Barnes stop the Flag Smashers and Sam officially takes up Captain America's shield."
+        },
+        {
+          step: 37,
+          year: "2024",
+          title: "Spider-Man: Far From Home",
+          type: "movie",
+          phase: 3,
+          era: "multiverse-rebuild",
+          release: "2019",
+          note: "During summer 2024 in Europe, Peter Parker defeats Mysterio, who frames Spider-Man and reveals his secret identity to the world."
+        },
+        {
+          step: 38,
+          year: "2024",
+          title: "Eternals",
+          type: "movie",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2021",
+          note: "The energy from Hulk's Blip triggers the Emergence, prompting the Eternals to stop Tiamut's birth in the Indian Ocean."
+        },
+        {
+          step: 39,
+          year: "2024",
+          title: "Spider-Man: No Way Home",
+          type: "movie",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2021",
+          note: "Doctor Strange's botched spell pulls multiverse Spider-Men and villains into Earth-616, ending with the world forgetting Peter Parker."
+        },
+        {
+          step: 40,
+          year: "2024",
+          title: "Doctor Strange in the Multiverse of Madness",
+          type: "movie",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2022",
+          note: "Corrupted by the Darkhold, the Scarlet Witch hunts America Chavez across universes to reach Earth-838."
+        },
+        {
+          step: 41,
+          year: "2024",
+          title: "Hawkeye",
+          type: "series",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2021",
+          note: "During Christmas 2024 in New York, Clint Barton teams up with Kate Bishop against the Tracksuit Mafia and Kingpin."
+        },
+        {
+          step: 42,
+          year: "2025",
+          title: "Moon Knight",
+          type: "series",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2022",
+          note: "Steven Grant and Marc Spector serve as Khonshu's avatar in London and Egypt to stop Arthur Harrow from unleashing Ammit."
+        },
+        {
+          step: 43,
+          year: "2025",
+          title: "Black Panther: Wakanda Forever",
+          type: "movie",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2022",
+          note: "Mourning King T'Challa, Shuri becomes the new Black Panther and defends Wakanda against Namor and Talokan."
+        },
+        {
+          step: 44,
+          year: "2025",
+          title: "Echo",
+          type: "series",
+          phase: 5,
+          era: "multiverse-rebuild",
+          release: "2024",
+          note: "Five months after Hawkeye, Maya Lopez returns to Oklahoma, reconnects with her Choctaw ancestry, and confronts Wilson Fisk."
+        },
+        {
+          step: 45,
+          year: "2025",
+          title: "She-Hulk: Attorney at Law",
+          type: "series",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2022",
+          note: "Jennifer Walters balances superhuman law in Los Angeles alongside Bruce Banner, Emil Blonsky, and Daredevil."
+        },
+        {
+          step: 46,
+          year: "2025",
+          title: "Ms. Marvel",
+          type: "series",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2022",
+          note: "Kamala Khan unlocks her Noor powers via her family bangle in Jersey City and swaps places with Carol Danvers."
+        },
+        {
+          step: 47,
+          year: "2025",
+          title: "Thor: Love and Thunder",
+          type: "movie",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2022",
+          note: "Thor teams up with Jane Foster (Mighty Thor) and Valkyrie to stop Gorr the God Butcher from reaching Eternity."
+        },
+        {
+          step: 48,
+          year: "2025",
+          title: "Ironheart",
+          type: "series",
+          phase: 5,
+          era: "multiverse-rebuild",
+          release: "2025",
+          note: "Returning to Chicago after Wakanda Forever, Riri Williams pits her advanced tech armor against Parker Robbins (The Hood)."
+        },
+        {
+          step: 49,
+          year: "2025",
+          title: "Werewolf by Night",
+          type: "special",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2022",
+          note: "Monster hunters gather at Bloodstone Manor for a deadly competition involving Jack Russell and Man-Thing."
+        },
+        {
+          step: 50,
+          year: "2025",
+          title: "The Guardians of the Galaxy Holiday Special",
+          type: "special",
+          phase: 4,
+          era: "multiverse-rebuild",
+          release: "2022",
+          note: "Drax and Mantis travel to Earth during Christmas 2025 to kidnap Kevin Bacon as a holiday gift for Peter Quill."
+        },
+        {
+          step: 51,
+          year: "2026",
+          title: "Ant-Man and the Wasp: Quantumania",
+          type: "movie",
+          phase: 5,
+          era: "multiverse-rebuild",
+          release: "2023",
+          note: "The Ant-Family is pulled into the Quantum Realm, where they battle Kang the Conqueror and his multiversal empire."
+        },
+        {
+          step: 52,
+          year: "2026",
+          title: "Guardians of the Galaxy Vol. 3",
+          type: "movie",
+          phase: 5,
+          era: "multiverse-rebuild",
+          release: "2023",
+          note: "On Knowhere, the Guardians embark on a final mission to save Rocket's life from the High Evolutionary."
+        },
+        {
+          step: 53,
+          year: "2026",
+          title: "Secret Invasion",
+          type: "series",
+          phase: 5,
+          era: "multiverse-rebuild",
+          release: "2023",
+          note: "Nick Fury returns to Earth to thwart Gravik's rogue Skrull rebellion."
+        },
+        {
+          step: 54,
+          year: "2026",
+          title: "The Marvels",
+          type: "movie",
+          phase: 5,
+          era: "multiverse-rebuild",
+          release: "2023",
+          note: "Carol Danvers, Monica Rambeau, and Kamala Khan become quantum-entangled, ending with Monica stranded in an X-Men universe."
+        },
+        {
+          step: 55,
+          year: "2024 / Void (Earth-10005)",
+          title: "Deadpool & Wolverine",
+          type: "movie",
+          phase: 5,
+          era: "multiverse-rebuild",
+          branch: true,
+          release: "2024",
+          note: "Wade Wilson teams up with a variant Logan inside the Void at the End of Time to save his Earth-10005 timeline."
+        },
+        {
+          step: 56,
+          year: "2026",
+          title: "Agatha All Along",
+          type: "series",
+          phase: 5,
+          era: "multiverse-rebuild",
+          release: "2024",
+          note: "Three years after WandaVision, Agatha Harkness walks the Witches' Road alongside Billy Maximoff (Wiccan)."
+        },
+
+        // --- 2027 TO AVENGERS: DOOMSDAY ---
+        {
+          step: 57,
+          year: "2026 – 2027",
+          title: "Daredevil: Born Again (Seasons 1 & 2)",
+          type: "series",
+          phase: "5 & 6",
+          era: "doomsday-road",
+          eraTitle: "2027 – Road to Avengers: Doomsday",
+          release: "2025–2026",
+          note: "Matt Murdock dons the Daredevil suit again in New York as Mayor Wilson Fisk wages war on street-level vigilantes."
+        },
+        {
+          step: 58,
+          year: "2027",
+          title: "Captain America: Brave New World",
+          type: "movie",
+          phase: 5,
+          era: "doomsday-road",
+          release: "2025",
+          note: "President Thaddeus Ross transforms into Red Hulk amid an international crisis over Celestial Island's Adamantium."
+        },
+        {
+          step: 59,
+          year: "2027",
+          title: "Thunderbolts*",
+          type: "movie",
+          phase: 5,
+          era: "doomsday-road",
+          release: "2025",
+          note: "Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and U.S. Agent survive Valentina's trap, confront Sentry, and become the New Avengers."
+        },
+        {
+          step: 60,
+          year: "1960s Retro-Future (Earth-828)",
+          title: "The Fantastic Four: First Steps",
+          type: "movie",
+          phase: 6,
+          era: "doomsday-road",
+          branch: true,
+          release: "2025",
+          note: "In an alternate 1960s world, Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm defend Earth-828 from Galactus before crossing into Earth-616."
+        },
+        {
+          step: 61,
+          year: "2027",
+          title: "Wonder Man",
+          type: "series",
+          phase: 6,
+          era: "doomsday-road",
+          release: "2026",
+          note: "Actor Simon Williams gains ionic powers in Hollywood while auditioning for a superhero remake alongside Trevor Slattery."
+        },
+        {
+          step: 62,
+          year: "2027",
+          title: "Spider-Man: Brand New Day",
+          type: "movie",
+          phase: 6,
+          era: "doomsday-road",
+          release: "2026",
+          note: "Living anonymously in New York, Peter Parker faces a new street-and-multiverse threat ahead of the Avengers' reassembly."
+        },
+        {
+          step: 63,
+          year: "2027",
+          title: "VisionQuest",
+          type: "series",
+          phase: 6,
+          era: "doomsday-road",
+          release: "2026",
+          note: "White Vision searches for his lost memories and purpose after leaving Westview."
+        },
+        {
+          step: 64,
+          year: "2027 – 2028",
+          title: "Avengers: Doomsday",
+          type: "movie",
+          phase: 6,
+          era: "doomsday-road",
+          finale: true,
+          release: "Dec 2026",
+          note: "The Avengers, New Avengers, Fantastic Four, Wakandans, and X-Men collide across collapsing realities against Doctor Doom."
+        }
+      ];
+
+      const TYPE_NAMES = {
+        movie: "Movie",
+        series: "Series",
+        special: "TV Special",
+        short: "Short"
+      };
+
+      const container = document.getElementById("timeline-container");
+      const searchInput = document.getElementById("tl-search");
+      const typeSelect = document.getElementById("tl-type");
+      const eraSelect = document.getElementById("tl-era");
+      const orderBtn = document.getElementById("tl-order-btn");
+      const resetBtn = document.getElementById("tl-reset-btn");
+      const countEl = document.getElementById("tl-count");
+      const emptyEl = document.getElementById("tl-empty");
+
+      let reverseOrder = false;
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderTimeline() {
+        const query = searchInput.value.trim().toLowerCase();
+        const selectedType = typeSelect.value;
+        const selectedEra = eraSelect.value;
+
+        let filtered = TIMELINE_DATA.filter(item => {
+          if (selectedType !== "all" && item.type !== selectedType) return false;
+          if (selectedEra !== "all" && item.era !== selectedEra) return false;
+          if (query) {
+            const hay = `${item.year} ${item.title} ${item.note} phase ${item.phase}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (reverseOrder) {
+          filtered = [...filtered].reverse();
+        }
+
+        countEl.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${TIMELINE_DATA.length}</strong> chronological entries`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = "";
+          emptyEl.hidden = false;
+          return;
+        }
+
+        emptyEl.hidden = true;
+        let lastEra = "";
+
+        container.innerHTML = filtered.map((item, idx) => {
+          const side = idx % 2 === 0 ? "left" : "right";
+          const branchClass = item.branch ? " is-branch" : "";
+          const finaleClass = item.finale ? " is-finale" : "";
+
+          let eraBannerHTML = "";
+          if (item.era !== lastEra) {
+            lastEra = item.era;
+            const eraLabelMap = {
+              "origins": "Ancient History to 1995 • Origins & Secret Wars",
+              "avengers-rise": "2008 – 2015 • Rise of Earth's Mightiest Heroes",
+              "civil-war-infinity": "2016 – 2023 • Civil War, Infinity War & Endgame",
+              "multiverse-rebuild": "2023 – 2026 • Post-Blip World & Multiverse Cracks",
+              "doomsday-road": "2027 – Road to Avengers: Doomsday"
+            };
+            eraBannerHTML = `
+              <div class="tl-era-banner">
+                <span>Timeline Chapter</span>
+                <strong>${esc(eraLabelMap[item.era] || "")}</strong>
+              </div>
+            `;
+          }
+
+          return `
+            ${eraBannerHTML}
+            <article class="tl-row ${side}${branchClass}${finaleClass}">
+              <span class="tl-node" aria-hidden="true"></span>
+              <div class="tl-card">
+                <h2 class="tl-year-title">
+                  <span class="tl-year-highlight">${esc(item.year)}</span> - ${esc(item.title)}
+                </h2>
+                <div class="tl-badges">
+                  <span class="tl-step">#${item.step}</span>
+                  <span class="tl-type-badge ${esc(item.type)}">${esc(TYPE_NAMES[item.type] || item.type)}</span>
+                  <span class="tl-phase-pill">Phase ${esc(item.phase)}</span>
+                </div>
+                <p class="tl-note">${esc(item.note)}</p>
+                <div class="tl-footer-meta">
+                  <span>In-Universe: <strong>${esc(item.year)}</strong></span>
+                  <span>Released: ${esc(item.release)}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      searchInput.addEventListener("input", renderTimeline);
+      typeSelect.addEventListener("change", renderTimeline);
+      eraSelect.addEventListener("change", renderTimeline);
+
+      orderBtn.addEventListener("click", () => {
+        reverseOrder = !reverseOrder;
+        orderBtn.innerHTML = reverseOrder
+          ? "Order: Doomsday First &uarr;"
+          : "Order: Earliest First &darr;";
+        renderTimeline();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        typeSelect.value = "all";
+        eraSelect.value = "all";
+        reverseOrder = false;
+        orderBtn.innerHTML = "Order: Earliest First &darr;";
+        renderTimeline();
+      });
+
+      renderTimeline();
+    })();
+  </script>
+  <script src="go-to-top.js"></script>
+</body>
+</html>

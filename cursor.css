@@ -1,0 +1,25 @@
+/* =====================================================
+   SHARED CURSOR - Mjolnir
+   Link this file in EVERY page, inside <head>:
+   <link rel="stylesheet" href="cursor.css">
+   The path below is relative to this file, so it works
+   from any page. Change the image or click point here
+   once and every page updates.
+   ===================================================== */
+
+/* Normal areas */
+html, body {
+  cursor: url("images/cursor/mjolnir.png") 4 4, auto;
+}
+
+/* Clickable things */
+a, button, select, label, summary,
+[role="button"], [tabindex],
+.card, .close, .scroll-down, .hero-btn, .trailer-card {
+  cursor: url("images/cursor/mjolnir.png") 4 4, pointer;
+}
+
+/* Text boxes */
+input, textarea {
+  cursor: url("images/cursor/mjolnir.png") 3 9, text;
+}

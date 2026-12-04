@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Movies and shows to watch before Avengers: Doomsday.">
+
+  <title>Watch Before Doomsday | Marvel Hub</title>
+  <link rel="icon" type="image/jpeg" href="images/favicon/spidey.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cursor.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #050806;
+      color: #f2f2f2;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Doomsday background: stays fixed while the page scrolls */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.62) 100%),
+        url("images/doomsday/doomsday.jpg") center / cover no-repeat;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 55px 20px 25px;
+      background: transparent;
+    }
+
+    .brand { font-size: 1rem; font-weight: bold; letter-spacing: 4px; margin-bottom: 25px; }
+    .brand span { background: #e62429; padding: 3px 8px; border-radius: 4px; }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 6vw, 3.6rem);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .page-header p {
+      color: #cfd8cf;
+      margin: 12px auto 0;
+      max-width: 620px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .films { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+
+    /* ---------- Doomsday Prep Progress ---------- */
+    .prep-progress {
+      margin-bottom: 28px;
+      padding: 18px 20px;
+      background: rgba(20, 24, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .prep-heading,
+    .prep-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prep-heading h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    #prep-percent {
+      color: #e62429;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .prep-track {
+      height: 10px;
+      margin: 12px 0;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+
+    #prep-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #b80f18, #e62429);
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .prep-stats {
+      color: #cfd8cf;
+      font-size: 0.9rem;
+    }
+
+    .prep-stats strong {
+      color: #fff;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      border-left: 4px solid #e62429;
+      padding-left: 12px;
+      margin-bottom: 25px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    /* ---------- Poster grid ---------- */
+    .film-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px;
+    }
+
+    .film-list li { display: flex; }
+
+    .film-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      flex: 1;
+      width: 100%;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: rgba(20, 24, 22, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .film-card:hover,
+    .film-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: #e62429;
+      box-shadow: 0 10px 28px rgba(230, 36, 41, 0.4);
+      outline: none;
+    }
+
+    .poster {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(160deg, #3a0b0d, #151516);
+    }
+
+    .poster .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      font-weight: bold;
+      color: #ddd;
+    }
+
+    .poster img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .film-number {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      min-width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e62429;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 0.95rem;
+      z-index: 1;
+    }
+
+    .film-info { padding: 10px 12px 14px; }
+    .film-info h3 { margin: 0 0 6px; font-size: 1rem; }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 2px 9px;
+      border-radius: 20px;
+      border: 1px solid #66706a;
+      color: #ccc;
+    }
+
+    .tag.series { border-color: #e62429; color: #ff7b7f; }
+
+    .watched-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #b9f6c8;
+      background: #163923;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .source { color: #aab3ab; font-size: 0.85rem; margin-top: 28px; text-shadow: 0 2px 8px #000; }
+
+    .back-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .back-wrap .back-link { border: 1px solid #e62429; font-size: 1rem; line-height: 1.5; }
+    .back-wrap .alt-link { font-size: 1rem; line-height: 1.5; }
+
+    .alt-link {
+      display: inline-block;
+      padding: 10px 18px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid #66706a;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .alt-link:hover { background: rgba(230, 36, 41, 0.45); border-color: #e62429; }
+
+    .back-link {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #e62429;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .back-link:hover { background: #bd1018; }
+
+    footer {
+      text-align: center;
+      color: #aab3ab;
+      font-size: 0.85rem;
+      padding: 25px 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    /* ---------- Details popup ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.82);
+    }
+
+    .modal[hidden] { display: none; }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      background: #1b1d1c;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+    }
+
+    .close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .detail { display: flex; gap: 22px; flex-wrap: wrap; }
+    .detail .poster { width: 230px; flex-shrink: 0; border-radius: 10px; overflow: hidden; }
+    .detail-text { flex: 1 1 260px; }
+    .detail-text h2 { margin: 0 0 8px; padding-right: 28px; }
+    .detail-text h4 {
+      margin: 18px 0 4px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ff7b7f;
+    }
+    .detail-text p { margin: 0; color: #e4e8e4; }
+
+    .watched-toggle {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 16px;
+      background: #e62429;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .watched-toggle:hover {
+      background: #bd1018;
+    }
+
+    @media (max-width: 700px) {
+      .page-header { padding-top: 40px; }
+      .film-list { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .detail .poster { width: 100%; max-width: 230px; margin: 0 auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="page-header">
+    <div class="brand">MARVEL <span>HUB</span></div>
+    <h1>Watch Before Doomsday</h1>
+    <p>Disney's recommended watchlist to get ready for Avengers: Doomsday, in the order they suggest. Click a poster to read the plot and track your prep.</p>
+  </header>
+
+  <main class="films">
+    <section class="prep-progress" aria-label="Doomsday prep progress">
+      <div class="prep-heading">
+        <h2>Doomsday Prep Progress</h2>
+        <span id="prep-percent">0%</span>
+      </div>
+      <div class="prep-track" role="progressbar" aria-label="Doomsday prep progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prep-track">
+        <div id="prep-fill"></div>
+      </div>
+      <div class="prep-stats">
+        <span><strong id="prep-watched">0</strong> / <strong id="prep-total">15</strong> essential titles watched</span>
+        <span id="prep-remaining">15 remaining before Doomsday</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">15 titles to catch up on</h2>
+
+    <ol class="film-list" id="film-list"></ol>
+
+    <p class="source">List based on the watchlist Disney published for Avengers: Doomsday.</p>
+
+    <div class="back-wrap">
+      <a href="index.html" class="back-link">&larr; Return to Timeline</a>
+      <a href="trailers.html" class="alt-link">Doomsday Trailers &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>This is a fan-made, non-commercial website.</p>
+    <p>Not affiliated with, endorsed by, or sponsored by Marvel or Disney.</p>
+  </footer>
+
+  <!-- Details popup -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="close" class="close" type="button" aria-label="Close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const films = [
+      {
+        title: "X-Men", type: "Movie", poster: "images/movie-poster/xmen.webp",
+        plot: "Mutants are feared by the world. Wolverine and Rogue find shelter at Professor Xavier's school while Magneto plots to turn world leaders into mutants.",
+        why: "Introduces the mutants expected to matter in Doomsday."
+      },
+      {
+        title: "X2", type: "Movie", poster: "images/movie-poster/x2.webp",
+        plot: "When a military extremist moves against all mutants, the X-Men must join forces with their old enemy Magneto to survive.",
+        why: "The first sequel to X-Men, with more of the mutants expected in Doomsday."
+      },
+      {
+        title: "Captain America: The First Avenger", type: "Movie", poster: "images/movie-poster/captainamerica2011.jpg",
+        plot: "During World War II, frail weakling Steve Rogers volunteers for scientific experiments that turn him into Allied super soldier Captain America.",
+        why: "Steve Rogers' origin story."
+      },
+      {
+        title: "The Avengers", type: "Movie", poster: "images/movie-poster/theavengers.webp",
+        plot: "Earth's mightiest heroes must learn to work together when Loki arrives with an alien army to conquer the planet.",
+        why: "Brings the original team together. Thor and Steve Rogers return in Doomsday."
+      },
+      {
+        title: "Avengers: Infinity War", type: "Movie", poster: "images/movie-poster/infinitywar.webp",
+        plot: "With the powerful Thanos on the verge of raining destruction upon the universe, the Avengers risk everything in the ultimate showdown of all time.",
+        why: "Thanos and the snap, which Doomsday directly continues."
+      },
+      {
+        title: "Avengers: Endgame", type: "Movie", poster: "images/movie-poster/endgame.webp",
+        plot: "After the devastating events of the Infinity War, the Avengers assemble once more to reverse Thanos' actions and restore balance to the universe.",
+        why: "Completes the Infinity Saga and sets up the Multiverse Saga."
+      },
+      {
+        title: "Shang-Chi and the Legend of the Ten Rings", type: "Movie", poster: "images/movie-poster/shangchi.webp",
+        plot: "Shang-Chi has tried to leave his father's criminal past behind, but he is pulled back into the world of the Ten Rings and must face the man who raised him.",
+        why: "Shang-Chi, the ring-equipped martial artist, appears in Doomsday."
+      },
+      {
+        title: "Spider-Man: No Way Home", type: "Movie", poster: "images/movie-poster/nowayhome.webp",
+        plot: "With his identity exposed, Peter Parker asks Doctor Strange for help. A spell goes wrong and brings dangerous enemies from other universes into his world.",
+        why: "A multiversal story that helps set up the Multiverse Saga."
+      },
+      {
+        title: "Doctor Strange in the Multiverse of Madness", type: "Movie", poster: "images/movie-poster/mofmad.webp",
+        plot: "Doctor Strange protects a young girl who can travel between universes, and their journey takes them through strange and dangerous parallel realities.",
+        why: "A key multiversal story."
+      },
+      {
+        title: "Black Panther: Wakanda Forever", type: "Movie", poster: "images/movie-poster/wakanda.webp",
+        plot: "Wakanda mourns its king while protecting itself from world powers. A new threat rises from the underwater kingdom of Talokan, led by Namor.",
+        why: "Covers the Wakandans, who appear in Doomsday."
+      },
+      {
+        title: "Deadpool & Wolverine", type: "Movie", poster: "images/movie-poster/dpw.webp",
+        plot: "Wade Wilson's quiet life is interrupted when the TVA recruits him. He teams up with a reluctant Wolverine to save everything he cares about.",
+        why: "A multiversal story featuring Gambit, who appears in Doomsday."
+      },
+      {
+        title: "Captain America: Brave New World", type: "Movie", poster: "images/movie-poster/brave.webp",
+        plot: "Sam Wilson, now Captain America, is pulled into an international incident and must find out who is behind a dangerous global plot.",
+        why: "Sam Wilson as Captain America, who appears in Doomsday."
+      },
+      {
+        title: "Thunderbolts*", type: "Movie", poster: "images/movie-poster/tbolts.webp",
+        plot: "A group of antiheroes and former villains is thrown into a deadly mission, and they must decide whether they can work as a team.",
+        why: "Introduces the New Avengers team, who appear in Doomsday."
+      },
+      {
+        title: "The Fantastic Four: First Steps", type: "Movie", poster: "images/movie-poster/f4fs.webp",
+        plot: "In a retro-futuristic 1960s world, Marvel's First Family must protect Earth from the planet-devouring Galactus while balancing life as a family.",
+        why: "Introduces the Fantastic Four, who appear in Doomsday."
+      },
+      {
+        title: "Loki", type: "Series", poster: "images/movie-poster/loki.webp",
+        plot: "After stealing the Tesseract, Loki is pulled out of time by the Time Variance Authority and given a choice: help fix the timeline or be erased. Season 2 follows him as he fights to save the TVA.",
+        why: "Season 1 explains the TVA and the multiverse rules. Season 2 brings in Kang."
+      }
+    ];
+
+    const STORAGE_KEY = "marvelHubWatchedTitles";
+    let watchedTitles = loadWatchedTitles();
+    let activeIndex = null;
+
+    function loadWatchedTitles() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return new Set(Array.isArray(saved) ? saved : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveWatchedTitles() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...watchedTitles]));
+      } catch (error) {
+        console.warn("Could not save watched titles in this browser.", error);
+      }
+    }
+
+    const list = document.getElementById("film-list");
+    const modal = document.getElementById("modal");
+    const modalContent = document.getElementById("modal-content");
+    const prepWatchedEl = document.getElementById("prep-watched");
+    const prepTotalEl = document.getElementById("prep-total");
+    const prepPercentEl = document.getElementById("prep-percent");
+    const prepRemainingEl = document.getElementById("prep-remaining");
+    const prepTrackEl = document.getElementById("prep-track");
+    const prepFillEl = document.getElementById("prep-fill");
+
+    function esc(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function updatePrepProgress() {
+      const total = films.length;
+      const watchedCount = films.filter(f => watchedTitles.has(f.title)).length;
+      const remaining = total - watchedCount;
+      const percent = total ? Math.round((watchedCount / total) * 100) : 0;
+
+      prepWatchedEl.textContent = watchedCount;
+      prepTotalEl.textContent = total;
+      prepPercentEl.textContent = `${percent}%`;
+      prepFillEl.style.width = `${percent}%`;
+      prepTrackEl.setAttribute("aria-valuenow", percent);
+      prepRemainingEl.textContent = remaining === 0
+        ? "All caught up for Doomsday!"
+        : `${remaining} remaining before Doomsday`;
+    }
+
+    function posterHTML(f, number) {
+      return `
+        <div class="poster">
+          <div class="placeholder">${esc(f.title)}</div>
+          <img src="${esc(f.poster)}" alt="${esc(f.title)} poster" loading="lazy" onerror="this.remove()">
+          ${number ? `<span class="film-number">${number}</span>` : ""}
+        </div>`;
+    }
+
+    function renderList() {
+      list.innerHTML = films.map((f, i) => `
+        <li>
+          <button class="film-card" type="button" data-index="${i}" aria-label="Show plot of ${esc(f.title)}">
+            ${posterHTML(f, i + 1)}
+            <div class="film-info">
+              <h3>${esc(f.title)}</h3>
+              <div class="badge-row">
+                <span class="tag ${f.type === "Series" ? "series" : ""}">${esc(f.type)}</span>
+                ${watchedTitles.has(f.title) ? `<span class="watched-tag">&#10003; Watched</span>` : ""}
+              </div>
+            </div>
+          </button>
+        </li>`).join("");
+    }
+
+    function openModal(index) {
+      const f = films[index];
+      if (!f) return;
+      activeIndex = index;
+      const isWatched = watchedTitles.has(f.title);
+
+      modalContent.innerHTML = `
+        <div class="detail">
+          ${posterHTML(f, 0)}
+          <div class="detail-text">
+            <h2 id="modal-title">${esc(f.title)}</h2>
+            <span class="tag ${f.type === "Series" ? "series" : ""}">${esc(f.type)}</span>
+            <h4>Plot</h4>
+            <p>${esc(f.plot)}</p>
+            <h4>Why watch it before Doomsday</h4>
+            <p>${esc(f.why)}</p>
+            <button class="watched-toggle" id="watched-toggle" type="button" data-index="${index}">
+              ${isWatched ? "Undo watched" : "Mark as watched"}
+            </button>
+          </div>
+        </div>`;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      activeIndex = null;
+    }
+
+    function toggleWatched(index) {
+      const f = films[index];
+      if (!f) return;
+      if (watchedTitles.has(f.title)) watchedTitles.delete(f.title);
+      else watchedTitles.add(f.title);
+      saveWatchedTitles();
+      updatePrepProgress();
+      renderList();
+      if (activeIndex === index) openModal(index);
+    }
+
+    list.addEventListener("click", e => {
+      const card = e.target.closest(".film-card");
+      if (card) openModal(Number(card.dataset.index));
+    });
+
+    modalContent.addEventListener("click", e => {
+      const btn = e.target.closest("#watched-toggle");
+      if (btn) toggleWatched(Number(btn.dataset.index));
+    });
+
+    document.getElementById("close").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+    window.addEventListener("storage", e => {
+      if (e.key === STORAGE_KEY) {
+        watchedTitles = loadWatchedTitles();
+        updatePrepProgress();
+        renderList();
+        if (activeIndex !== null) openModal(activeIndex);
+      }
+    });
+
+    updatePrepProgress();
+    renderList();
+  </script>
+  <script src="go-to-top.js"></script>
+</body>
+</html>
