@@ -38,8 +38,8 @@
   const PLATFORM_INFO = {
     jiohotstar: { name: "JioHotstar", logo: "images/ott/jiohotstar.png" },
     netflix: { name: "Netflix", logo: "images/ott/netflix.png" },
-    primevideo: { name: "Prime Video", logo: "images/ott/primevideo.png" },
-    appletv: { name: "Apple TV", logo: "images/ott/appletv.png" }
+    primevideo: { name: "Prime Video", logo: "images/ott/primevideo.webp" },
+    appletv: { name: "Apple TV", logo: "images/ott/apple.png" }
   };
 
   // DOM Elements
