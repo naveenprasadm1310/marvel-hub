@@ -380,6 +380,62 @@
       margin-top: 0;
     }
 
+    .xm-series-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.42);
+    }
+
+    .xm-season-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .xm-season-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .xm-season-item:hover {
+      border-color: var(--red);
+      background: rgba(230, 36, 41, 0.08);
+    }
+
+    .xm-season-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .xm-season-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .xm-season-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     @media (max-width: 1240px) {
       .xm-progress {
         margin-left: 18px;
@@ -428,6 +484,9 @@
     </button>
     <button class="xm-tab" type="button" data-era="deadpool">
       Deadpool &amp; Spin-Offs <span class="xm-tab-count" id="count-deadpool">0</span>
+    </button>
+    <button class="xm-tab" type="button" data-era="series">
+      TV Series <span class="xm-tab-count" id="count-series">0</span>
     </button>
   </nav>
 
@@ -498,8 +557,8 @@
       const PLATFORM_INFO = {
         jiohotstar: { name: "JioHotstar", logo: "images/ott/jiohotstar.png" },
         netflix: { name: "Netflix", logo: "images/ott/netflix.png" },
-        primevideo: { name: "Prime Video", logo: "images/ott/primevideo.webp" },
-        appletv: { name: "Apple TV", logo: "images/ott/apple.png" }
+        primevideo: { name: "Prime Video", logo: "images/ott/primevideo.png" },
+        appletv: { name: "Apple TV", logo: "images/ott/appletv.png" }
       };
 
       const XMEN_TITLES = [
@@ -514,8 +573,7 @@
           runtime: 104,
           poster: "images/movie-poster/xmen.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/x-men/1770000943" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0JXMCDTB1SXTKG27YZYU1EL7GN" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/x-men/1770000943" }
           ],
           plot: "In a world where mutants are feared and discriminated against, Wolverine and Rogue find refuge at Professor Charles Xavier's school while Magneto plots to mutate world leaders."
         },
@@ -530,8 +588,7 @@
           runtime: 134,
           poster: "images/movie-poster/x2.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/x-men-united/1770000775" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0OWK035HWILZUNCYXZ44FHHZYU" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/x-men-united/1770000775" }
           ],
           plot: "When anti-mutant colonel William Stryker attacks Xavier's Mansion and captures Professor X, the X-Men must ally with Magneto and Mystique to stop him."
         },
@@ -546,8 +603,7 @@
           runtime: 104,
           poster: "images/movie-poster/x3.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-the-last-stand/1770000804" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0FO2OYDFNBOYPHMBKN6QKXI821" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-the-last-stand/1770000804" }
           ],
           plot: "A pharmaceutical company develops a mutant 'cure,' sparking a war between Magneto's Brotherhood and the X-Men as Jean Grey awakens as the destructive Dark Phoenix."
         },
@@ -562,8 +618,7 @@
           runtime: 107,
           poster: "images/movie-poster/wolverine-origins.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-origins-wolverine/1770000667" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0QRN22EO9ZLU4H3NFYJEI0CTP2" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-origins-wolverine/1770000667" }
           ],
           plot: "Logan and his half-brother Victor Creed fight through wars before joining Stryker's Team X, leading to Logan's Adamantium bonding and clash with Weapon XI."
         },
@@ -578,8 +633,7 @@
           runtime: 131,
           poster: "images/movie-poster/first-class.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/x-men-first-class/1770000666" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0KEKSU74EC3LD40V9AX1GKQVBP" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/x-men-first-class/1770000666" }
           ],
           plot: "During the 1962 Cuban Missile Crisis, young Charles Xavier and Erik Lehnsherr recruit the first class of mutants to stop Sebastian Shaw and the Hellfire Club."
         },
@@ -594,8 +648,7 @@
           runtime: 126,
           poster: "images/movie-poster/the-wolverine.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/the-wolverine/1770000445" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0KAFO3BAPC5O65LI6B6LWFDZI5" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/the-wolverine/1770000445" }
           ],
           plot: "Haunted by Jean Grey's death, Logan travels to Japan where an old acquaintance offers to strip away his immortality, pulling him into a Yakuza and Silver Samurai conspiracy."
         },
@@ -610,8 +663,7 @@
           runtime: 132,
           poster: "images/movie-poster/dofp.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-days-of-future-past/1770000446" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0HG4XL34T5YVYGKGVAOJ7MBT9D" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-days-of-future-past/1770000446" }
           ],
           plot: "In a Sentinel-ravaged 2023, Wolverine's consciousness is sent back to 1973 to unite young Charles Xavier and Erik Lehnsherr and prevent Mystique from assassinating Bolivar Trask."
         },
@@ -626,8 +678,7 @@
           runtime: 108,
           poster: "images/movie-poster/deadpool.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/deadpool/1770003257" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0GM6BBN1M2GHBJFH84FR0IDGOV" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in" }
           ],
           plot: "Former mercenary Wade Wilson undergoes an experimental cure that leaves him disfigured with accelerated healing, hunting down Ajax as the wisecracking Deadpool."
         },
@@ -642,8 +693,7 @@
           runtime: 144,
           poster: "images/movie-poster/apocalypse.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-apocalypse/1770015391" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0GM6BBN1M2GHBJFH84FR0IDGOV" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-apocalypse/1770015391" }
           ],
           plot: "Awakening in 1983, the ancient first mutant En Sabah Nur recruits Magneto, Storm, Psylocke, and Angel as his Four Horsemen to cleanse humanity."
         },
@@ -658,8 +708,7 @@
           runtime: 137,
           poster: "images/movie-poster/logan.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/logan/1770016994" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0HG4TJTSVFPM8UUIDSFB0IJWVV" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in" }
           ],
           plot: "In 2029, an aging, weakened Logan cares for an ailing Professor X near the Mexican border until he must escort young mutant Laura (X-23) to safety."
         },
@@ -674,8 +723,7 @@
           runtime: 119,
           poster: "images/movie-poster/deadpool2.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/deadpool-2/1770020234" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0N0F2N8C0X9ZO2HDWZ4G4C3G5R" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/deadpool-2/1770020234" }
           ],
           plot: "Deadpool forms the X-Force to protect young mutant Russell Collins from time-traveling cyborg soldier Cable."
         },
@@ -690,8 +738,7 @@
           runtime: 114,
           poster: "images/movie-poster/dark-phoenix.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-dark-phoenix/1260017860" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0NYKQ7QOCH4UNYLBYKDMGZDTQ4" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/xmen-dark-phoenix/1260017860" }
           ],
           plot: "During a 1992 space rescue mission, Jean Grey absorbs a cosmic solar flare that amplifies her psychic powers and fractures the X-Men."
         },
@@ -706,10 +753,50 @@
           runtime: 94,
           poster: "images/movie-poster/new-mutants.webp",
           platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/the-new-mutants/1260057812" },
-            { id: "primevideo", url: "https://www.primevideo.com/detail/0PDQOO5KLMX33EORY5RFHQF0Y4" }
+            { id: "jiohotstar", url: "https://www.hotstar.com/in/movies/the-new-mutants/1260057812" }
           ],
           plot: "Five young mutants—Magik, Wolfsbane, Cannonball, Sunspot, and Mirage—fight to escape a secret Essex Corp facility while confronting their manifested fears."
+        },
+        {
+          id: "legion-series",
+          title: "Legion",
+          type: "series",
+          releaseYear: 2017,
+          releaseOrder: 14,
+          chronoOrder: 15,
+          inUniverseYear: "2017–2019 (Alternate Reality)",
+          era: "series",
+          runtime: 1366,
+          poster: "images/movie-poster/legion.webp",
+          platforms: [
+            { id: "jiohotstar", url: "https://www.hotstar.com/in" }
+          ],
+          plot: "Diagnosed with schizophrenia since childhood, David Haller—the mutant son of Charles Xavier—discovers his telepathic and reality-warping abilities while clashing with the Shadow King.",
+          seasons: [
+            { id: "s1", label: "Season 1", episodes: 8, year: 2017, runtime: 432 },
+            { id: "s2", label: "Season 2", episodes: 11, year: 2018, runtime: 550 },
+            { id: "s3", label: "Season 3", episodes: 8, year: 2019, runtime: 384 }
+          ]
+        },
+        {
+          id: "the-gifted-series",
+          title: "The Gifted",
+          type: "series",
+          releaseYear: 2017,
+          releaseOrder: 15,
+          chronoOrder: 16,
+          inUniverseYear: "2017–2019 (Alternate Timeline)",
+          era: "series",
+          runtime: 1276,
+          poster: "images/movie-poster/the-gifted.webp",
+          platforms: [
+            { id: "jiohotstar", url: "https://www.hotstar.com/in" }
+          ],
+          plot: "After the X-Men vanish, suburban parents Reed and Caitlin Strucker go on the run with the Mutant Underground when their children's mutant powers emerge.",
+          seasons: [
+            { id: "s1", label: "Season 1", episodes: 13, year: 2017, runtime: 572 },
+            { id: "s2", label: "Season 2", episodes: 16, year: 2018, runtime: 704 }
+          ]
         }
       ];
 
@@ -729,11 +816,17 @@
         deadpool: {
           title: "Deadpool & Spin-Offs",
           desc: "Wade Wilson's solo films and The New Mutants."
+        },
+        series: {
+          title: "X-Men Web & TV Series",
+          desc: "Legion (3 Seasons) and The Gifted (2 Seasons) with season-by-season tracking."
         }
       };
 
       const STORAGE_KEY = "marvelHubXmenWatched";
+      const SEASON_STORAGE_KEY = "marvelHubXmenSeasons";
       let watchedIds = loadWatched();
+      let seasonMap = loadSeasonMap();
       let activeEra = "all";
       let activeModalId = null;
 
@@ -751,6 +844,58 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify([...watchedIds]));
         } catch (err) {
           console.warn("Unable to save X-Men watch progress:", err);
+        }
+      }
+
+      function loadSeasonMap() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(SEASON_STORAGE_KEY) || "{}");
+          return raw && typeof raw === "object" ? raw : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveSeasonMap() {
+        try {
+          localStorage.setItem(SEASON_STORAGE_KEY, JSON.stringify(seasonMap));
+        } catch (err) {
+          console.warn("Unable to save X-Men season progress:", err);
+        }
+      }
+
+      function getWatchedSeasons(item) {
+        if (!Array.isArray(item.seasons)) return [];
+        const saved = Array.isArray(seasonMap[item.id]) ? seasonMap[item.id] : [];
+        const validIds = new Set(item.seasons.map(s => s.id));
+        return saved.filter(id => validIds.has(id));
+      }
+
+      function getItemWatchedRuntime(item) {
+        if (Array.isArray(item.seasons) && item.seasons.length > 0) {
+          const checked = new Set(getWatchedSeasons(item));
+          return item.seasons
+            .filter(s => checked.has(s.id))
+            .reduce((sum, s) => sum + s.runtime, 0);
+        }
+        return watchedIds.has(item.id) ? item.runtime : 0;
+      }
+
+      function isItemFullyWatched(item) {
+        if (Array.isArray(item.seasons) && item.seasons.length > 0) {
+          return getWatchedSeasons(item).length === item.seasons.length;
+        }
+        return watchedIds.has(item.id);
+      }
+
+      function syncItemWatchedFlag(item) {
+        if (Array.isArray(item.seasons) && item.seasons.length > 0) {
+          if (getWatchedSeasons(item).length === item.seasons.length) {
+            watchedIds.add(item.id);
+          } else {
+            watchedIds.delete(item.id);
+          }
+          saveWatched();
         }
       }
 
@@ -782,16 +927,16 @@
 
       function updateCounts() {
         document.getElementById("count-all").textContent = XMEN_TITLES.length;
-        ["original", "wolverine", "prequel", "deadpool"].forEach(era => {
+        ["original", "wolverine", "prequel", "deadpool", "series"].forEach(era => {
           document.getElementById(`count-${era}`).textContent =
             XMEN_TITLES.filter(t => t.era === era).length;
         });
 
         const totalCount = XMEN_TITLES.length;
-        const watchedList = XMEN_TITLES.filter(t => watchedIds.has(t.id));
+        const watchedList = XMEN_TITLES.filter(t => isItemFullyWatched(t));
         const watchedCount = watchedList.length;
         const totalMins = XMEN_TITLES.reduce((sum, t) => sum + t.runtime, 0);
-        const watchedMins = watchedList.reduce((sum, t) => sum + t.runtime, 0);
+        const watchedMins = XMEN_TITLES.reduce((sum, t) => sum + getItemWatchedRuntime(t), 0);
         const pct = totalCount ? Math.round((watchedCount / totalCount) * 100) : 0;
 
         document.getElementById("xm-percent").textContent = `${pct}%`;
@@ -804,10 +949,23 @@
       }
 
       function cardHTML(item, orderMode) {
-        const isWatched = watchedIds.has(item.id);
+        const hasSeasons = Array.isArray(item.seasons) && item.seasons.length > 0;
+        const watchedSeasons = hasSeasons ? getWatchedSeasons(item) : [];
+        const isWatched = isItemFullyWatched(item);
         const badgeNum = orderMode === "chronological"
           ? `#${item.chronoOrder} Story`
           : `#${item.releaseOrder}`;
+
+        let statusBadge = "";
+        if (isWatched) {
+          statusBadge = `<span class="watched-tag">&#10003; Watched</span>`;
+        } else if (hasSeasons && watchedSeasons.length > 0) {
+          statusBadge = `<span class="watched-tag">${watchedSeasons.length}/${item.seasons.length} Seasons</span>`;
+        }
+
+        const seriesPill = hasSeasons
+          ? `<span class="xm-series-pill">${item.seasons.length} Seasons</span>`
+          : "";
 
         return `
           <button class="xm-card" type="button" data-id="${esc(item.id)}" aria-label="View details for ${esc(item.title)}">
@@ -823,7 +981,7 @@
             <div class="xm-card-body">
               <h3>${esc(item.title)}</h3>
               <div class="xm-card-meta">${esc(item.inUniverseYear)} &bull; ${formatRuntime(item.runtime)}</div>
-              ${isWatched ? `<div class="xm-tags"><span class="watched-tag">&#10003; Watched</span></div>` : ""}
+              ${(seriesPill || statusBadge) ? `<div class="xm-tags">${seriesPill}${statusBadge}</div>` : ""}
             </div>
           </button>
         `;
@@ -838,8 +996,8 @@
         let filtered = XMEN_TITLES.filter(item => {
           if (activeEra !== "all" && item.era !== activeEra) return false;
           if (platform !== "all" && !(item.platforms || []).some(p => p.id === platform)) return false;
-          if (status === "watched" && !watchedIds.has(item.id)) return false;
-          if (status === "unwatched" && watchedIds.has(item.id)) return false;
+          if (status === "watched" && !isItemFullyWatched(item)) return false;
+          if (status === "unwatched" && isItemFullyWatched(item)) return false;
           if (q) {
             const hay = `${item.title} ${item.releaseYear} ${item.inUniverseYear} ${item.plot}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -864,7 +1022,7 @@
         emptyEl.hidden = true;
 
         if (activeEra === "all" && sort === "release" && !q && platform === "all" && status === "all") {
-          const eraOrder = ["original", "wolverine", "prequel", "deadpool"];
+          const eraOrder = ["original", "wolverine", "prequel", "deadpool", "series"];
           containerEl.innerHTML = eraOrder.map(eraKey => {
             const group = filtered.filter(item => item.era === eraKey);
             if (!group.length) return "";
@@ -897,7 +1055,9 @@
         const item = XMEN_TITLES.find(t => t.id === id);
         if (!item) return;
         activeModalId = id;
-        const isWatched = watchedIds.has(id);
+        const hasSeasons = Array.isArray(item.seasons) && item.seasons.length > 0;
+        const watchedSeasons = hasSeasons ? new Set(getWatchedSeasons(item)) : new Set();
+        const isWatched = isItemFullyWatched(item);
 
         const ottButtons = (item.platforms || []).map(p => {
           const info = PLATFORM_INFO[p.id];
@@ -910,6 +1070,29 @@
           `;
         }).join("");
 
+        const seasonsHTML = hasSeasons ? `
+          <h4>Seasons (${watchedSeasons.size} / ${item.seasons.length} Watched)</h4>
+          <div class="xm-season-list">
+            ${item.seasons.map(s => `
+              <label class="xm-season-item">
+                <span class="xm-season-left">
+                  <input
+                    type="checkbox"
+                    class="xm-season-check"
+                    data-series-id="${esc(item.id)}"
+                    data-season-id="${esc(s.id)}"
+                    ${watchedSeasons.has(s.id) ? "checked" : ""}
+                  >
+                  <span>
+                    <strong>${esc(s.label)}</strong>
+                    <span class="xm-season-meta"> (${s.year} &bull; ${s.episodes} eps &bull; ${formatRuntime(s.runtime)})</span>
+                  </span>
+                </span>
+              </label>
+            `).join("")}
+          </div>
+        ` : "";
+
         modalContentEl.innerHTML = `
           <div class="detail xm-detail-box">
             <div class="poster">
@@ -921,10 +1104,11 @@
               <p class="meta">Timeline: ${esc(item.inUniverseYear)} &bull; Runtime: ${formatRuntime(item.runtime)}</p>
               <h4>Synopsis</h4>
               <p>${esc(item.plot)}</p>
+              ${seasonsHTML}
               ${ottButtons ? `<h4>Where to Watch</h4><div class="ott-list">${ottButtons}</div>` : ""}
               <div class="xm-modal-actions">
                 <button class="btn watched-toggle" id="xm-watch-toggle" type="button" data-id="${esc(item.id)}">
-                  ${isWatched ? "Undo Watched" : "Mark as Watched"}
+                  ${isWatched ? "Undo Watched" : (hasSeasons ? "Mark All Seasons Watched" : "Mark as Watched")}
                 </button>
               </div>
             </div>
@@ -968,13 +1152,44 @@
         if (card) openModal(card.dataset.id);
       });
 
+      modalContentEl.addEventListener("change", e => {
+        const cb = e.target.closest(".xm-season-check");
+        if (!cb) return;
+        const seriesId = cb.dataset.seriesId;
+        const seasonId = cb.dataset.seasonId;
+        const item = XMEN_TITLES.find(t => t.id === seriesId);
+        if (!item || !Array.isArray(item.seasons)) return;
+
+        const current = new Set(getWatchedSeasons(item));
+        if (cb.checked) current.add(seasonId);
+        else current.delete(seasonId);
+
+        seasonMap[seriesId] = [...current];
+        saveSeasonMap();
+        syncItemWatchedFlag(item);
+        updateCounts();
+        render();
+        if (activeModalId === seriesId) openModal(seriesId);
+      });
+
       modalContentEl.addEventListener("click", e => {
         const toggle = e.target.closest("#xm-watch-toggle");
         if (!toggle) return;
         const id = toggle.dataset.id;
-        if (watchedIds.has(id)) watchedIds.delete(id);
-        else watchedIds.add(id);
-        saveWatched();
+        const item = XMEN_TITLES.find(t => t.id === id);
+        if (!item) return;
+
+        if (Array.isArray(item.seasons) && item.seasons.length > 0) {
+          const allChecked = isItemFullyWatched(item);
+          seasonMap[id] = allChecked ? [] : item.seasons.map(s => s.id);
+          saveSeasonMap();
+          syncItemWatchedFlag(item);
+        } else {
+          if (watchedIds.has(id)) watchedIds.delete(id);
+          else watchedIds.add(id);
+          saveWatched();
+        }
+
         updateCounts();
         render();
         if (activeModalId === id) openModal(id);
