@@ -5,11 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A fan-made guide to Marvel movies, series, television specials, and shorts.">
   <title>Marvel Hub</title>
-  <link rel="icon" type="image/jpeg" href="/images/favicon/spidey.jpg?v=2">
+  <link rel="icon" type="image/jpg" href="images/favicon/spidey.jpg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cursor.css">
+  <style>
+    .mcu-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px 0;
+    }
+    .mcu-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #35353b;
+      background: #18181c;
+      color: #f2f2f2;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .mcu-back-link:hover {
+      border-color: var(--red);
+      background: #25252b;
+      transform: translateX(-2px);
+    }
+    .mcu-bottom-back {
+      text-align: center;
+      margin: 28px auto 10px;
+    }
+  </style>
 </head>
 <body>
+
+  <nav class="mcu-top-nav" aria-label="Primary navigation">
+    <a href="index.html" class="mcu-back-link">&larr; Back to Marvel Hub</a>
+  </nav>
 
   <header>
     <h1>MARVEL <span>HUB</span></h1>
@@ -108,6 +147,10 @@
     </div>
   </div>
 
+  <div class="mcu-bottom-back">
+    <a href="index.html" class="mcu-back-link">&larr; Back to Marvel Hub</a>
+  </div>
+
   <footer>
     <p>This is a fan-made, non-commercial website. Not affiliated with, endorsed by, or sponsored by Marvel or Disney.</p>
     <p>All characters, titles and artwork belong to their respective owners.</p>
@@ -115,6 +158,112 @@
 
   <script src="data.js"></script>
   <script src="script.js"></script>
+  <!-- Mjolnir Top-to-Bottom Bolt Strike (2-3 Bold Bolts) on Click -->
+  <script>
+    (function () {
+      if (window.__mjolnirBoltInitialized) return;
+      window.__mjolnirBoltInitialized = true;
+
+      const canvas = document.createElement("canvas");
+      Object.assign(canvas.style, {
+        position: "fixed",
+        inset: "0",
+        width: "100vw",
+        height: "100vh",
+        pointerEvents: "none",
+        zIndex: "9999"
+      });
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext("2d");
+      let bolts = [];
+      let animId = null;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function buildJaggedSegment(x1, y1, x2, y2, displace) {
+        const pts = [];
+        function subdivide(ax, ay, bx, by, disp) {
+          if (disp < 4) {
+            pts.push({ x: bx, y: by });
+            return;
+          }
+          const midX = (ax + bx) / 2 + (Math.random() - 0.5) * disp;
+          const midY = (ay + by) / 2 + (Math.random() - 0.5) * disp;
+          subdivide(ax, ay, midX, midY, disp / 2);
+          subdivide(midX, midY, bx, by, disp / 2);
+        }
+        pts.push({ x: x1, y: y1 });
+        subdivide(x1, y1, x2, y2, displace);
+        return pts;
+      }
+
+      function spawnMjolnirBolts(x, y) {
+        const boltCount = 2 + Math.floor(Math.random() * 2); // 2 or 3 bolts
+
+        for (let i = 0; i < boltCount; i++) {
+          const offsetX = i === 0 ? 0 : (Math.random() - 0.5) * 90;
+          const targetX = x + offsetX;
+          const topX = targetX + (Math.random() - 0.5) * 160;
+          const bottomX = targetX + (Math.random() - 0.5) * 160;
+
+          const topSeg = buildJaggedSegment(topX, 0, targetX, y, 58);
+          const bottomSeg = buildJaggedSegment(targetX, y, bottomX, canvas.height, 58);
+          const fullPath = topSeg.concat(bottomSeg.slice(1));
+
+          bolts.push({
+            points: fullPath,
+            lineWidth: i === 0 ? 4.4 : 3.4,
+            alpha: 1
+          });
+        }
+
+        if (!animId) renderBolts();
+      }
+
+      function renderBolts() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = bolts.length - 1; i >= 0; i--) {
+          const b = bolts[i];
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(b.points[0].x, b.points[0].y);
+          for (let j = 1; j < b.points.length; j++) {
+            ctx.lineTo(b.points[j].x, b.points[j].y);
+          }
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = `rgba(225, 247, 255, ${b.alpha})`;
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 22;
+          ctx.lineWidth = b.lineWidth;
+          ctx.stroke();
+          ctx.restore();
+
+          b.alpha -= 0.075;
+          if (b.alpha <= 0) bolts.splice(i, 1);
+        }
+
+        if (bolts.length > 0) {
+          animId = requestAnimationFrame(renderBolts);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          animId = null;
+        }
+      }
+
+      document.addEventListener("pointerdown", e => {
+        spawnMjolnirBolts(e.clientX, e.clientY);
+      });
+    })();
+  </script>
+
   <script src="go-to-top.js"></script>
 </body>
 </html>
