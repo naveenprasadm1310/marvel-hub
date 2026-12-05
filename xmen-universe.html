@@ -1061,10 +1061,6 @@
           era: "series",
           runtime: 1366,
           poster: "images/movie-poster/legion4.webp",
-          platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in" }
-          ],
-          plot: "Diagnosed with schizophrenia since childhood, David Haller—the mutant son of Charles Xavier—discovers his telepathic and reality-warping abilities while clashing with the Shadow King.",
           seasons: [
             {
               id: "s1",
@@ -1146,10 +1142,6 @@
           era: "series",
           runtime: 1281,
           poster: "images/movie-poster/the-gifted.webp",
-          platforms: [
-            { id: "jiohotstar", url: "https://www.hotstar.com/in" }
-          ],
-          plot: "After the X-Men vanish, suburban parents Reed and Caitlin Strucker go on the run with the Mutant Underground when their children's mutant powers emerge.",
           seasons: [
             {
               id: "s1",
@@ -1327,6 +1319,31 @@
         return item.seasons.filter(s => isSeasonWatched(item.id, s)).length;
       }
 
+      function getAllPlatforms(item) {
+        const list = [...(item.platforms || [])];
+        if (Array.isArray(item.seasons)) {
+          item.seasons.forEach(s => {
+            if (Array.isArray(s.platforms)) list.push(...s.platforms);
+          });
+        }
+        return list;
+      }
+
+      function getSearchText(item) {
+        const parts = [
+          item.title,
+          item.releaseDate || item.releaseYear,
+          item.inUniverseYear,
+          item.plot || ""
+        ];
+        if (Array.isArray(item.seasons)) {
+          item.seasons.forEach(s => {
+            parts.push(s.label || "", s.releaseDate || s.year || "", s.plot || "");
+          });
+        }
+        return parts.join(" ").toLowerCase();
+      }
+
       function esc(str) {
         return String(str ?? "")
           .replace(/&/g, "&amp;")
@@ -1428,12 +1445,11 @@
 
         let filtered = XMEN_TITLES.filter(item => {
           if (activeEra !== "all" && item.era !== activeEra) return false;
-          if (platform !== "all" && !(item.platforms || []).some(p => p.id === platform)) return false;
+          if (platform !== "all" && !getAllPlatforms(item).some(p => p.id === platform)) return false;
           if (status === "watched" && !isItemFullyWatched(item)) return false;
           if (status === "unwatched" && isItemFullyWatched(item)) return false;
           if (q) {
-            const hay = `${item.title} ${item.releaseDate || item.releaseYear} ${item.inUniverseYear} ${item.plot}`.toLowerCase();
-            if (!hay.includes(q)) return false;
+            if (!getSearchText(item).includes(q)) return false;
           }
           return true;
         });
@@ -1512,7 +1528,7 @@
         activeDrawerSeriesId = seriesId;
 
         drawerTitleEl.textContent = `${series.title} (${series.releaseDate || series.releaseYear})`;
-        drawerDescEl.textContent = `Select a season poster below to view episodes, check off watch progress, and open streaming links.`;
+        drawerDescEl.textContent = `Select a season poster below to view season details, check off episode progress, and open streaming links.`;
 
         drawerBodyEl.innerHTML = `
           <div class="xm-season-poster-grid">
