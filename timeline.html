@@ -1438,9 +1438,43 @@
         }
       }
 
+      let tapStart = null;
+      const TAP_MOVE_THRESHOLD = 10; // px — ignore scrolling/sliding gestures on touch devices
+
       document.addEventListener("pointerdown", e => {
-        spawnMjolnirBolts(e.clientX, e.clientY);
-      });
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        tapStart = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          time: performance.now()
+        };
+      }, { passive: true });
+
+      document.addEventListener("pointermove", e => {
+        if (!tapStart || e.pointerId !== tapStart.id) return;
+        const dx = Math.abs(e.clientX - tapStart.x);
+        const dy = Math.abs(e.clientY - tapStart.y);
+        if (dx > TAP_MOVE_THRESHOLD || dy > TAP_MOVE_THRESHOLD) {
+          tapStart = null; // User is sliding/scrolling, cancel bolt
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointerup", e => {
+        if (!tapStart || e.pointerId !== tapStart.id) return;
+        const dx = Math.abs(e.clientX - tapStart.x);
+        const dy = Math.abs(e.clientY - tapStart.y);
+        const elapsed = performance.now() - tapStart.time;
+        tapStart = null;
+
+        if (dx <= TAP_MOVE_THRESHOLD && dy <= TAP_MOVE_THRESHOLD && elapsed < 500) {
+          spawnMjolnirBolts(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointercancel", () => {
+        tapStart = null;
+      }, { passive: true });
     })();
   </script>
 
