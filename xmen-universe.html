@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Complete X-Men Universe movie guide — Original X-Men Trilogy, Wolverine Trilogy, First Class Prequels, and Deadpool & Spin-Offs.">
+  <meta name="description" content="Complete X-Men Universe movie & series guide — Original X-Men Trilogy, Wolverine Trilogy, First Class Prequels, Deadpool & Spin-Offs, and TV Series.">
   <title>X-Men Universe | Marvel Hub</title>
   <link rel="icon" type="image/jpg" href="images/favicon/spidey.jpg">
   <link rel="stylesheet" href="style.css">
@@ -355,31 +355,6 @@
       margin-top: 2px;
     }
 
-    .xm-detail-box h4 {
-      margin: 14px 0 6px;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #ff7b7f;
-    }
-
-    .xm-detail-box p {
-      margin: 0;
-      color: #e4e4e7;
-    }
-
-    .xm-modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .xm-modal-actions .watched-toggle {
-      margin-top: 0;
-    }
-
     .xm-series-pill {
       display: inline-block;
       padding: 2px 8px;
@@ -393,47 +368,321 @@
       border: 1px solid rgba(168, 85, 247, 0.42);
     }
 
-    .xm-season-list {
+    /* ---------- Right Slide-In Season Posters Drawer ---------- */
+    .xm-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .xm-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .xm-season-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(740px, 96vw);
+      background: linear-gradient(165deg, #1b1b21, #101014);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.75);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .xm-season-drawer.open {
+      transform: translateX(0);
+    }
+
+    .xm-drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      background: rgba(20, 20, 25, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+
+    .xm-drawer-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .xm-drawer-header p {
+      margin: 6px 0 0;
+      color: #c4c4ce;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .xm-drawer-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .xm-drawer-close:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .xm-drawer-body {
+      padding: 20px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .xm-season-poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
+    }
+
+    .xm-season-poster-card {
+      display: flex;
+      flex-direction: column;
+      background: rgba(28, 28, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .xm-season-poster-card:hover,
+    .xm-season-poster-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: var(--red);
+      box-shadow: 0 12px 28px rgba(230, 36, 41, 0.34);
+      outline: none;
+    }
+
+    .xm-season-poster-top {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: linear-gradient(155deg, #320b12, #141419);
+    }
+
+    .xm-season-poster-top .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .xm-season-poster-top .placeholder small {
+      font-size: 0.76rem;
+      color: #ff9a9e;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .xm-season-poster-top img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .xm-season-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      z-index: 1;
+    }
+
+    .xm-season-poster-info {
+      padding: 12px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .xm-season-poster-info h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .xm-season-poster-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .xm-mini-progress {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .xm-mini-progress > div {
+      height: 100%;
+      background: var(--red);
+      transition: width 0.25s ease;
+    }
+
+    /* ---------- Episode Popup Modal Styles ---------- */
+    .xm-detail-box h4 {
+      margin: 14px 0 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ff7b7f;
+    }
+
+    .xm-detail-box p {
+      margin: 0;
+      color: #e4e4e7;
+    }
+
+    .xm-ep-progress-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .xm-ep-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .xm-ep-progress-box .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #season-ep-fill {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), #ff5257);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .xm-ep-list {
+      overflow-anchor: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
-    .xm-season-item {
+    .xm-ep-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       cursor: pointer;
       transition: border-color 0.18s, background 0.18s;
     }
 
-    .xm-season-item:hover {
+    .xm-ep-row:hover {
       border-color: var(--red);
       background: rgba(230, 36, 41, 0.08);
     }
 
-    .xm-season-left {
+    .xm-ep-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
-    .xm-season-left input[type="checkbox"] {
+    .xm-ep-left input[type="checkbox"] {
       width: 17px;
       height: 17px;
       accent-color: var(--red);
+      flex-shrink: 0;
       cursor: pointer;
     }
 
-    .xm-season-meta {
+    .xm-ep-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f4f4f6;
+    }
+
+    .xm-ep-dur {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: #b4b4be;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .xm-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .xm-modal-actions .watched-toggle {
+      margin-top: 0;
     }
 
     @media (max-width: 1240px) {
@@ -452,6 +701,10 @@
         margin: 14px 12px;
         padding: 14px;
       }
+      .xm-season-poster-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
     }
   </style>
 </head>
@@ -465,7 +718,7 @@
   <header class="xm-hero">
     <span class="xm-eyebrow">Earth-10005</span>
     <h1>X-Men <span>Universe</span></h1>
-    <p>Every Fox X-Men, Wolverine, and Deadpool film—organized by trilogy, era, release order, and chronological story timeline.</p>
+    <p>Every Fox X-Men, Wolverine, Deadpool film, and live-action series—organized by trilogy, era, release order, and chronological story timeline.</p>
   </header>
 
   <!-- Era Navigation Tabs -->
@@ -539,7 +792,20 @@
 
   <p id="xm-empty" class="empty" hidden>No X-Men titles match your search or filter. Click Reset to view all.</p>
 
-  <!-- Details Modal -->
+  <!-- Slide-In Right Drawer for Series Seasons (Season 1 to Season 3 / Season 2) -->
+  <div id="season-drawer-backdrop" class="xm-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="season-drawer" class="xm-season-drawer" aria-modal="true" aria-labelledby="drawer-series-title" hidden>
+    <div class="xm-drawer-header">
+      <div>
+        <h2 id="drawer-series-title">Series Seasons</h2>
+        <p id="drawer-series-desc"></p>
+      </div>
+      <button id="drawer-close" class="xm-drawer-close" type="button" aria-label="Close seasons panel">&times;</button>
+    </div>
+    <div id="drawer-body" class="xm-drawer-body"></div>
+  </aside>
+
+  <!-- Details / Season Episode Modal -->
   <div id="modal" class="modal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button id="close" class="close" type="button" aria-label="Close">&times;</button>
@@ -767,15 +1033,75 @@
           inUniverseYear: "2017–2019 (Alternate Reality)",
           era: "series",
           runtime: 1366,
-          poster: "images/movie-poster/legion.webp",
+          poster: "images/movie-poster/legion4.webp",
           platforms: [
             { id: "jiohotstar", url: "https://www.hotstar.com/in" }
           ],
           plot: "Diagnosed with schizophrenia since childhood, David Haller—the mutant son of Charles Xavier—discovers his telepathic and reality-warping abilities while clashing with the Shadow King.",
           seasons: [
-            { id: "s1", label: "Season 1", episodes: 8, year: 2017, runtime: 432 },
-            { id: "s2", label: "Season 2", episodes: 11, year: 2018, runtime: 550 },
-            { id: "s3", label: "Season 3", episodes: 8, year: 2019, runtime: 384 }
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 2017,
+              runtime: 432,
+              poster: "images/movie-poster/legion.webp",
+              plot: "David Haller is treated at Clockworks Psychiatric Hospital and meets Syd Barrett before uncovering a government division hunting his mind.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in" }],
+              episodes: [
+                { id: "e1", title: "Chapter 1", duration: 67 },
+                { id: "e2", title: "Chapter 2", duration: 54 },
+                { id: "e3", title: "Chapter 3", duration: 53 },
+                { id: "e4", title: "Chapter 4", duration: 51 },
+                { id: "e5", title: "Chapter 5", duration: 51 },
+                { id: "e6", title: "Chapter 6", duration: 51 },
+                { id: "e7", title: "Chapter 7", duration: 54 },
+                { id: "e8", title: "Chapter 8", duration: 55 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              label: "Season 2",
+              year: 2018,
+              runtime: 550,
+              poster: "images/movie-poster/legion2.webp",
+              plot: "Following David's abduction, Division 3 forms an uneasy alliance with him to track down Amahl Farouk's original body.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in" }],
+              episodes: [
+                { id: "e1", title: "Chapter 9", duration: 61 },
+                { id: "e2", title: "Chapter 10", duration: 50 },
+                { id: "e3", title: "Chapter 11", duration: 48 },
+                { id: "e4", title: "Chapter 12", duration: 46 },
+                { id: "e5", title: "Chapter 13", duration: 47 },
+                { id: "e6", title: "Chapter 14", duration: 47 },
+                { id: "e7", title: "Chapter 15", duration: 47 },
+                { id: "e8", title: "Chapter 16", duration: 49 },
+                { id: "e9", title: "Chapter 17", duration: 48 },
+                { id: "e10", title: "Chapter 18", duration: 46 },
+                { id: "e11", title: "Chapter 19", duration: 60 }
+              ]
+            },
+            {
+              id: "s3",
+              seasonNumber: 3,
+              label: "Season 3",
+              year: 2019,
+              runtime: 384,
+              poster: "images/movie-poster/legion3.webp",
+              plot: "David leads a new movement with time-traveler Switch to confront his past, Charles Xavier, and the Shadow King.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in" }],
+              episodes: [
+                { id: "e1", title: "Chapter 20", duration: 50 },
+                { id: "e2", title: "Chapter 21", duration: 47 },
+                { id: "e3", title: "Chapter 22", duration: 48 },
+                { id: "e4", title: "Chapter 23", duration: 47 },
+                { id: "e5", title: "Chapter 24", duration: 46 },
+                { id: "e6", title: "Chapter 25", duration: 46 },
+                { id: "e7", title: "Chapter 26", duration: 46 },
+                { id: "e8", title: "Chapter 27", duration: 54 }
+              ]
+            }
           ]
         },
         {
@@ -794,8 +1120,59 @@
           ],
           plot: "After the X-Men vanish, suburban parents Reed and Caitlin Strucker go on the run with the Mutant Underground when their children's mutant powers emerge.",
           seasons: [
-            { id: "s1", label: "Season 1", episodes: 13, year: 2017, runtime: 572 },
-            { id: "s2", label: "Season 2", episodes: 16, year: 2018, runtime: 704 }
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 2017,
+              runtime: 572,
+              poster: "images/movie-poster/the-gifted2.webp",
+              plot: "Mutant prosecutor Reed Strucker and Caitlin go underground with Lauren and Andy as Sentinel Services closes in.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in" }],
+              episodes: [
+                { id: "e1", title: "eXposed", duration: 44 },
+                { id: "e2", title: "rX", duration: 44 },
+                { id: "e3", title: "eXodus", duration: 44 },
+                { id: "e4", title: "eXit strategy", duration: 44 },
+                { id: "e5", title: "boXed in", duration: 44 },
+                { id: "e6", title: "got your siX", duration: 44 },
+                { id: "e7", title: "eXtreme measures", duration: 44 },
+                { id: "e8", title: "threat of eXtinction", duration: 44 },
+                { id: "e9", title: "outfoX", duration: 44 },
+                { id: "e10", title: "eXploited", duration: 44 },
+                { id: "e11", title: "3 X 1", duration: 44 },
+                { id: "e12", title: "eXtraction", duration: 44 },
+                { id: "e13", title: "X-roads", duration: 44 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              label: "Season 2",
+              year: 2018,
+              runtime: 704,
+              poster: "images/movie-poster/the-gifted3.webp",
+              plot: "A split in mutant ideology divides the Mutant Underground from the Hellfire Club's Inner Circle.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in" }],
+              episodes: [
+                { id: "e1", title: "eMergence", duration: 44 },
+                { id: "e2", title: "unMoored", duration: 44 },
+                { id: "e3", title: "coMplications", duration: 44 },
+                { id: "e4", title: "outMatched", duration: 44 },
+                { id: "e5", title: "afterMath", duration: 44 },
+                { id: "e6", title: "iMprint", duration: 44 },
+                { id: "e7", title: "noMeRcY", duration: 44 },
+                { id: "e8", title: "the dreaM", duration: 44 },
+                { id: "e9", title: "gaMe changer", duration: 44 },
+                { id: "e10", title: "hoMe", duration: 44 },
+                { id: "e11", title: "meMento", duration: 44 },
+                { id: "e12", title: "hoMecoming", duration: 44 },
+                { id: "e13", title: "gates of eDen", duration: 44 },
+                { id: "e14", title: "teMpest", duration: 44 },
+                { id: "e15", title: "calaMity", duration: 44 },
+                { id: "e16", title: "oMens", duration: 44 }
+              ]
+            }
           ]
         }
       ];
@@ -819,16 +1196,17 @@
         },
         series: {
           title: "X-Men Web & TV Series",
-          desc: "Legion (3 Seasons) and The Gifted (2 Seasons) with season-by-season tracking."
+          desc: "Click a series poster to slide open Season 1–3 posters, then click any season for episode progress."
         }
       };
 
       const STORAGE_KEY = "marvelHubXmenWatched";
-      const SEASON_STORAGE_KEY = "marvelHubXmenSeasons";
+      const EPISODE_STORAGE_KEY = "marvelHubXmenEpisodes";
       let watchedIds = loadWatched();
-      let seasonMap = loadSeasonMap();
+      let episodeMap = loadEpisodeMap();
       let activeEra = "all";
-      let activeModalId = null;
+      let activeDrawerSeriesId = null;
+      let activeModalTarget = null; // { type: "movie", id } or { type: "season", seriesId, seasonId }
 
       function loadWatched() {
         try {
@@ -847,56 +1225,73 @@
         }
       }
 
-      function loadSeasonMap() {
+      function loadEpisodeMap() {
         try {
-          const raw = JSON.parse(localStorage.getItem(SEASON_STORAGE_KEY) || "{}");
+          const raw = JSON.parse(localStorage.getItem(EPISODE_STORAGE_KEY) || "{}");
           return raw && typeof raw === "object" ? raw : {};
         } catch {
           return {};
         }
       }
 
-      function saveSeasonMap() {
+      function saveEpisodeMap() {
         try {
-          localStorage.setItem(SEASON_STORAGE_KEY, JSON.stringify(seasonMap));
+          localStorage.setItem(EPISODE_STORAGE_KEY, JSON.stringify(episodeMap));
         } catch (err) {
-          console.warn("Unable to save X-Men season progress:", err);
+          console.warn("Unable to save X-Men episode progress:", err);
         }
       }
 
-      function getWatchedSeasons(item) {
-        if (!Array.isArray(item.seasons)) return [];
-        const saved = Array.isArray(seasonMap[item.id]) ? seasonMap[item.id] : [];
-        const validIds = new Set(item.seasons.map(s => s.id));
-        return saved.filter(id => validIds.has(id));
+      function epKey(seriesId, seasonId) {
+        return `${seriesId}__${seasonId}`;
+      }
+
+      function getWatchedEpisodeIds(seriesId, season) {
+        if (!season || !Array.isArray(season.episodes)) return [];
+        const saved = Array.isArray(episodeMap[epKey(seriesId, season.id)])
+          ? episodeMap[epKey(seriesId, season.id)]
+          : [];
+        const valid = new Set(season.episodes.map(e => e.id));
+        return saved.filter(id => valid.has(id));
+      }
+
+      function isSeasonWatched(seriesId, season) {
+        if (!season || !Array.isArray(season.episodes) || season.episodes.length === 0) return false;
+        return getWatchedEpisodeIds(seriesId, season).length === season.episodes.length;
+      }
+
+      function getSeasonWatchedRuntime(seriesId, season) {
+        if (!season || !Array.isArray(season.episodes)) return 0;
+        const checked = new Set(getWatchedEpisodeIds(seriesId, season));
+        return season.episodes
+          .filter(ep => checked.has(ep.id))
+          .reduce((sum, ep) => sum + (Number(ep.duration) || 0), 0);
       }
 
       function getItemWatchedRuntime(item) {
         if (Array.isArray(item.seasons) && item.seasons.length > 0) {
-          const checked = new Set(getWatchedSeasons(item));
-          return item.seasons
-            .filter(s => checked.has(s.id))
-            .reduce((sum, s) => sum + s.runtime, 0);
+          return item.seasons.reduce((sum, s) => sum + getSeasonWatchedRuntime(item.id, s), 0);
         }
         return watchedIds.has(item.id) ? item.runtime : 0;
       }
 
       function isItemFullyWatched(item) {
         if (Array.isArray(item.seasons) && item.seasons.length > 0) {
-          return getWatchedSeasons(item).length === item.seasons.length;
+          return item.seasons.every(s => isSeasonWatched(item.id, s));
         }
         return watchedIds.has(item.id);
       }
 
-      function syncItemWatchedFlag(item) {
-        if (Array.isArray(item.seasons) && item.seasons.length > 0) {
-          if (getWatchedSeasons(item).length === item.seasons.length) {
-            watchedIds.add(item.id);
-          } else {
-            watchedIds.delete(item.id);
-          }
-          saveWatched();
-        }
+      function syncSeriesWatchedFlag(item) {
+        if (!Array.isArray(item.seasons) || item.seasons.length === 0) return;
+        if (isItemFullyWatched(item)) watchedIds.add(item.id);
+        else watchedIds.delete(item.id);
+        saveWatched();
+      }
+
+      function getWatchedSeasonsCount(item) {
+        if (!Array.isArray(item.seasons)) return 0;
+        return item.seasons.filter(s => isSeasonWatched(item.id, s)).length;
       }
 
       function esc(str) {
@@ -922,6 +1317,11 @@
       const containerEl = document.getElementById("xm-container");
       const emptyEl = document.getElementById("xm-empty");
       const countLabelEl = document.getElementById("xm-count-label");
+      const drawerBackdropEl = document.getElementById("season-drawer-backdrop");
+      const drawerEl = document.getElementById("season-drawer");
+      const drawerTitleEl = document.getElementById("drawer-series-title");
+      const drawerDescEl = document.getElementById("drawer-series-desc");
+      const drawerBodyEl = document.getElementById("drawer-body");
       const modalEl = document.getElementById("modal");
       const modalContentEl = document.getElementById("modal-content");
 
@@ -950,7 +1350,7 @@
 
       function cardHTML(item, orderMode) {
         const hasSeasons = Array.isArray(item.seasons) && item.seasons.length > 0;
-        const watchedSeasons = hasSeasons ? getWatchedSeasons(item) : [];
+        const watchedSeasonsCount = hasSeasons ? getWatchedSeasonsCount(item) : 0;
         const isWatched = isItemFullyWatched(item);
         const badgeNum = orderMode === "chronological"
           ? `#${item.chronoOrder} Story`
@@ -959,12 +1359,12 @@
         let statusBadge = "";
         if (isWatched) {
           statusBadge = `<span class="watched-tag">&#10003; Watched</span>`;
-        } else if (hasSeasons && watchedSeasons.length > 0) {
-          statusBadge = `<span class="watched-tag">${watchedSeasons.length}/${item.seasons.length} Seasons</span>`;
+        } else if (hasSeasons && watchedSeasonsCount > 0) {
+          statusBadge = `<span class="watched-tag">${watchedSeasonsCount}/${item.seasons.length} Seasons</span>`;
         }
 
         const seriesPill = hasSeasons
-          ? `<span class="xm-series-pill">${item.seasons.length} Seasons</span>`
+          ? `<span class="xm-series-pill">${item.seasons.length} Seasons &rarr;</span>`
           : "";
 
         return `
@@ -1051,15 +1451,87 @@
         }
       }
 
-      function openModal(id) {
-        const item = XMEN_TITLES.find(t => t.id === id);
-        if (!item) return;
-        activeModalId = id;
-        const hasSeasons = Array.isArray(item.seasons) && item.seasons.length > 0;
-        const watchedSeasons = hasSeasons ? new Set(getWatchedSeasons(item)) : new Set();
-        const isWatched = isItemFullyWatched(item);
+      function syncSeasonDrawerUI(seriesId) {
+        const series = XMEN_TITLES.find(t => t.id === seriesId && Array.isArray(t.seasons));
+        if (!series) return;
+        series.seasons.forEach(s => {
+          const card = drawerBodyEl.querySelector(
+            `.xm-season-poster-card[data-series-id="${CSS.escape(seriesId)}"][data-season-id="${CSS.escape(s.id)}"]`
+          );
+          if (!card) return;
+          const checkedCount = getWatchedEpisodeIds(series.id, s).length;
+          const totalEps = s.episodes.length;
+          const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+          const done = checkedCount === totalEps && totalEps > 0;
+          const subs = card.querySelectorAll(".xm-season-poster-sub");
+          if (subs[1]) {
+            subs[1].innerHTML = done ? "&#10003; Completed" : `${checkedCount}/${totalEps} Episodes (${pct}%)`;
+          }
+          const bar = card.querySelector(".xm-mini-progress > div");
+          if (bar) bar.style.width = `${pct}%`;
+        });
+      }
 
-        const ottButtons = (item.platforms || []).map(p => {
+      /* ---------- Right Slide-In Drawer for Series Seasons ---------- */
+      function openSeasonDrawer(seriesId) {
+        const series = XMEN_TITLES.find(t => t.id === seriesId && Array.isArray(t.seasons));
+        if (!series) return;
+        activeDrawerSeriesId = seriesId;
+
+        drawerTitleEl.textContent = `${series.title} (${series.releaseYear})`;
+        drawerDescEl.textContent = `Select a season poster below to view episodes, check off watch progress, and open streaming links.`;
+
+        drawerBodyEl.innerHTML = `
+          <div class="xm-season-poster-grid">
+            ${series.seasons.map(s => {
+              const checkedCount = getWatchedEpisodeIds(series.id, s).length;
+              const totalEps = s.episodes.length;
+              const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+              const done = checkedCount === totalEps && totalEps > 0;
+              return `
+                <button
+                  class="xm-season-poster-card"
+                  type="button"
+                  data-series-id="${esc(series.id)}"
+                  data-season-id="${esc(s.id)}"
+                  aria-label="Open ${esc(series.title)} ${esc(s.label)}"
+                >
+                  <div class="xm-season-poster-top">
+                    <div class="placeholder">
+                      <span>${esc(series.title)}</span>
+                      <small>${esc(s.label)} &bull; ${esc(s.year)}</small>
+                    </div>
+                    <img src="${esc(s.poster || series.poster)}" alt="${esc(series.title)} ${esc(s.label)} poster" loading="lazy" onerror="this.remove()">
+                    <span class="xm-season-badge">S${esc(s.seasonNumber)}</span>
+                  </div>
+                  <div class="xm-season-poster-info">
+                    <h3>${esc(s.label)}</h3>
+                    <div class="xm-season-poster-sub">${totalEps} Episodes &bull; ${formatRuntime(s.runtime)}</div>
+                    <div class="xm-season-poster-sub">${done ? "&#10003; Completed" : `${checkedCount}/${totalEps} Episodes (${pct}%)`}</div>
+                    <div class="xm-mini-progress"><div style="width: ${pct}%;"></div></div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        drawerEl.hidden = false;
+        drawerBackdropEl.classList.add("open");
+        requestAnimationFrame(() => drawerEl.classList.add("open"));
+      }
+
+      function closeSeasonDrawer() {
+        drawerEl.classList.remove("open");
+        drawerBackdropEl.classList.remove("open");
+        activeDrawerSeriesId = null;
+        setTimeout(() => {
+          if (!drawerEl.classList.contains("open")) drawerEl.hidden = true;
+        }, 340);
+      }
+
+      function renderOTTButtons(platforms) {
+        return (platforms || []).map(p => {
           const info = PLATFORM_INFO[p.id];
           if (!info) return "";
           return `
@@ -1069,29 +1541,111 @@
             </a>
           `;
         }).join("");
+      }
 
-        const seasonsHTML = hasSeasons ? `
-          <h4>Seasons (${watchedSeasons.size} / ${item.seasons.length} Watched)</h4>
-          <div class="xm-season-list">
-            ${item.seasons.map(s => `
-              <label class="xm-season-item">
-                <span class="xm-season-left">
-                  <input
-                    type="checkbox"
-                    class="xm-season-check"
-                    data-series-id="${esc(item.id)}"
-                    data-season-id="${esc(s.id)}"
-                    ${watchedSeasons.has(s.id) ? "checked" : ""}
-                  >
-                  <span>
-                    <strong>${esc(s.label)}</strong>
-                    <span class="xm-season-meta"> (${s.year} &bull; ${s.episodes} eps &bull; ${formatRuntime(s.runtime)})</span>
-                  </span>
-                </span>
-              </label>
-            `).join("")}
+      /* ---------- Episode Popup Modal for a Selected Season ---------- */
+      function syncSeasonModalUI(series, season) {
+        const watchedEpIds = new Set(getWatchedEpisodeIds(series.id, season));
+        const totalEps = season.episodes.length;
+        const checkedCount = watchedEpIds.size;
+        const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+        const allWatched = totalEps > 0 && checkedCount === totalEps;
+
+        const progLabel = document.getElementById("season-ep-progress-label");
+        const progPct = document.getElementById("season-ep-progress-pct");
+        const progFill = document.getElementById("season-ep-fill");
+        const headingEl = document.getElementById("season-ep-heading");
+        const toggleBtn = document.getElementById("xm-season-mark-toggle");
+
+        if (progLabel) progLabel.textContent = `Episode Watch Progress: ${checkedCount} / ${totalEps}`;
+        if (progPct) progPct.textContent = `${pct}%`;
+        if (progFill) progFill.style.width = `${pct}%`;
+        if (headingEl) headingEl.textContent = `Episodes (${checkedCount}/${totalEps} Watched)`;
+        if (toggleBtn) toggleBtn.textContent = allWatched ? "Undo Watched" : "Mark Season as Watched";
+
+        modalContentEl.querySelectorAll(".xm-ep-checkbox").forEach(cb => {
+          cb.checked = watchedEpIds.has(cb.dataset.epId);
+        });
+      }
+
+      function openSeasonModal(seriesId, seasonId) {
+        const series = XMEN_TITLES.find(t => t.id === seriesId);
+        if (!series || !Array.isArray(series.seasons)) return;
+        const season = series.seasons.find(s => s.id === seasonId);
+        if (!season) return;
+
+        activeModalTarget = { type: "season", seriesId, seasonId };
+        const watchedEpIds = new Set(getWatchedEpisodeIds(seriesId, season));
+        const totalEps = season.episodes.length;
+        const checkedCount = watchedEpIds.size;
+        const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+        const allWatched = totalEps > 0 && checkedCount === totalEps;
+        const ottButtons = renderOTTButtons(season.platforms && season.platforms.length ? season.platforms : series.platforms);
+
+        modalContentEl.innerHTML = `
+          <div class="detail xm-detail-box">
+            <div class="poster">
+              <div class="placeholder">${esc(series.title)} — ${esc(season.label)}</div>
+              <img src="${esc(season.poster || series.poster)}" alt="${esc(series.title)} ${esc(season.label)} poster" onerror="this.remove()">
+            </div>
+            <div class="detail-text">
+              <h2 id="modal-title">${esc(series.title)} &mdash; ${esc(season.label)} (${esc(season.year)})</h2>
+              <p class="meta">${totalEps} Episodes &bull; Total Duration: ${formatRuntime(season.runtime)}</p>
+              <h4>Season Overview</h4>
+              <p>${esc(season.plot || series.plot)}</p>
+
+              <div class="xm-ep-progress-box">
+                <div class="xm-ep-progress-head">
+                  <span id="season-ep-progress-label">Episode Watch Progress: ${checkedCount} / ${totalEps}</span>
+                  <span id="season-ep-progress-pct">${pct}%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="season-ep-fill" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+
+              <h4 id="season-ep-heading">Episodes (${checkedCount}/${totalEps} Watched)</h4>
+              <div class="xm-ep-list">
+                ${season.episodes.map((ep, idx) => `
+                  <label class="xm-ep-row">
+                    <span class="xm-ep-left">
+                      <input
+                        type="checkbox"
+                        class="xm-ep-checkbox"
+                        data-series-id="${esc(seriesId)}"
+                        data-season-id="${esc(seasonId)}"
+                        data-ep-id="${esc(ep.id)}"
+                        ${watchedEpIds.has(ep.id) ? "checked" : ""}
+                      >
+                      <span class="xm-ep-title">Ep ${idx + 1}: ${esc(ep.title)}</span>
+                    </span>
+                    <span class="xm-ep-dur">${esc(ep.duration)} min</span>
+                  </label>
+                `).join("")}
+              </div>
+
+              ${ottButtons ? `<h4>Where to Watch</h4><div class="ott-list">${ottButtons}</div>` : ""}
+
+              <div class="xm-modal-actions">
+                <button class="btn watched-toggle" id="xm-season-mark-toggle" type="button" data-series-id="${esc(seriesId)}" data-season-id="${esc(seasonId)}">
+                  ${allWatched ? "Undo Watched" : "Mark Season as Watched"}
+                </button>
+              </div>
+            </div>
           </div>
-        ` : "";
+        `;
+
+        modalEl.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      /* ---------- Movie Modal ---------- */
+      function openMovieModal(id) {
+        const item = XMEN_TITLES.find(t => t.id === id);
+        if (!item) return;
+        activeModalTarget = { type: "movie", id };
+        const isWatched = watchedIds.has(id);
+        const ottButtons = renderOTTButtons(item.platforms);
 
         modalContentEl.innerHTML = `
           <div class="detail xm-detail-box">
@@ -1104,16 +1658,16 @@
               <p class="meta">Timeline: ${esc(item.inUniverseYear)} &bull; Runtime: ${formatRuntime(item.runtime)}</p>
               <h4>Synopsis</h4>
               <p>${esc(item.plot)}</p>
-              ${seasonsHTML}
               ${ottButtons ? `<h4>Where to Watch</h4><div class="ott-list">${ottButtons}</div>` : ""}
               <div class="xm-modal-actions">
-                <button class="btn watched-toggle" id="xm-watch-toggle" type="button" data-id="${esc(item.id)}">
-                  ${isWatched ? "Undo Watched" : (hasSeasons ? "Mark All Seasons Watched" : "Mark as Watched")}
+                <button class="btn watched-toggle" id="xm-movie-mark-toggle" type="button" data-id="${esc(item.id)}">
+                  ${isWatched ? "Undo Watched" : "Mark as Watched"}
                 </button>
               </div>
             </div>
           </div>
         `;
+
         modalEl.hidden = false;
         document.body.style.overflow = "hidden";
       }
@@ -1121,7 +1675,7 @@
       function closeModal() {
         modalEl.hidden = true;
         document.body.style.overflow = "";
-        activeModalId = null;
+        activeModalTarget = null;
       }
 
       tabsEl.addEventListener("click", e => {
@@ -1149,55 +1703,95 @@
 
       containerEl.addEventListener("click", e => {
         const card = e.target.closest(".xm-card");
-        if (card) openModal(card.dataset.id);
-      });
-
-      modalContentEl.addEventListener("change", e => {
-        const cb = e.target.closest(".xm-season-check");
-        if (!cb) return;
-        const seriesId = cb.dataset.seriesId;
-        const seasonId = cb.dataset.seasonId;
-        const item = XMEN_TITLES.find(t => t.id === seriesId);
-        if (!item || !Array.isArray(item.seasons)) return;
-
-        const current = new Set(getWatchedSeasons(item));
-        if (cb.checked) current.add(seasonId);
-        else current.delete(seasonId);
-
-        seasonMap[seriesId] = [...current];
-        saveSeasonMap();
-        syncItemWatchedFlag(item);
-        updateCounts();
-        render();
-        if (activeModalId === seriesId) openModal(seriesId);
-      });
-
-      modalContentEl.addEventListener("click", e => {
-        const toggle = e.target.closest("#xm-watch-toggle");
-        if (!toggle) return;
-        const id = toggle.dataset.id;
-        const item = XMEN_TITLES.find(t => t.id === id);
+        if (!card) return;
+        const item = XMEN_TITLES.find(t => t.id === card.dataset.id);
         if (!item) return;
 
         if (Array.isArray(item.seasons) && item.seasons.length > 0) {
-          const allChecked = isItemFullyWatched(item);
-          seasonMap[id] = allChecked ? [] : item.seasons.map(s => s.id);
-          saveSeasonMap();
-          syncItemWatchedFlag(item);
+          openSeasonDrawer(item.id);
         } else {
+          openMovieModal(item.id);
+        }
+      });
+
+      drawerBodyEl.addEventListener("click", e => {
+        const sCard = e.target.closest(".xm-season-poster-card");
+        if (!sCard) return;
+        openSeasonModal(sCard.dataset.seriesId, sCard.dataset.seasonId);
+      });
+
+      document.getElementById("drawer-close").addEventListener("click", closeSeasonDrawer);
+      drawerBackdropEl.addEventListener("click", closeSeasonDrawer);
+
+      modalContentEl.addEventListener("change", e => {
+        const cb = e.target.closest(".xm-ep-checkbox");
+        if (!cb) return;
+        const seriesId = cb.dataset.seriesId;
+        const seasonId = cb.dataset.seasonId;
+        const epId = cb.dataset.epId;
+
+        const series = XMEN_TITLES.find(t => t.id === seriesId);
+        const season = series && Array.isArray(series.seasons)
+          ? series.seasons.find(s => s.id === seasonId)
+          : null;
+        if (!series || !season) return;
+
+        const key = epKey(seriesId, seasonId);
+        const current = new Set(getWatchedEpisodeIds(seriesId, season));
+        if (cb.checked) current.add(epId);
+        else current.delete(epId);
+
+        episodeMap[key] = [...current];
+        saveEpisodeMap();
+        syncSeriesWatchedFlag(series);
+        updateCounts();
+        render();
+        if (activeDrawerSeriesId === seriesId) syncSeasonDrawerUI(seriesId);
+        syncSeasonModalUI(series, season);
+      });
+
+      modalContentEl.addEventListener("click", e => {
+        const seasonToggle = e.target.closest("#xm-season-mark-toggle");
+        if (seasonToggle) {
+          const seriesId = seasonToggle.dataset.seriesId;
+          const seasonId = seasonToggle.dataset.seasonId;
+          const series = XMEN_TITLES.find(t => t.id === seriesId);
+          const season = series && Array.isArray(series.seasons)
+            ? series.seasons.find(s => s.id === seasonId)
+            : null;
+          if (!series || !season) return;
+
+          const allDone = isSeasonWatched(seriesId, season);
+          episodeMap[epKey(seriesId, seasonId)] = allDone ? [] : season.episodes.map(ep => ep.id);
+          saveEpisodeMap();
+          syncSeriesWatchedFlag(series);
+          updateCounts();
+          render();
+          if (activeDrawerSeriesId === seriesId) syncSeasonDrawerUI(seriesId);
+          syncSeasonModalUI(series, season);
+          return;
+        }
+
+        const movieToggle = e.target.closest("#xm-movie-mark-toggle");
+        if (movieToggle) {
+          const id = movieToggle.dataset.id;
           if (watchedIds.has(id)) watchedIds.delete(id);
           else watchedIds.add(id);
           saveWatched();
+          updateCounts();
+          render();
+          movieToggle.textContent = watchedIds.has(id) ? "Undo Watched" : "Mark as Watched";
         }
-
-        updateCounts();
-        render();
-        if (activeModalId === id) openModal(id);
       });
 
       document.getElementById("close").addEventListener("click", closeModal);
       modalEl.addEventListener("click", e => { if (e.target === modalEl) closeModal(); });
-      document.addEventListener("keydown", e => { if (e.key === "Escape" && !modalEl.hidden) closeModal(); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (!modalEl.hidden) closeModal();
+          else if (drawerEl.classList.contains("open")) closeSeasonDrawer();
+        }
+      });
 
       updateCounts();
       render();
