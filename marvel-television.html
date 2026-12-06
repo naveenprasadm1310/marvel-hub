@@ -695,10 +695,10 @@
   <script>
     (function () {
       // Builds a list of generic episodes: eps(count, averageMinutes)
-      function eps(count, avg) {
-        return Array.from({ length: count }, (_, i) => ({
+      function eps(titles, avg) {
+        return titles.map((title, i) => ({
           id: "e" + (i + 1),
-          title: "Episode " + (i + 1),
+          title,
           duration: avg
         }));
       }
@@ -731,25 +731,25 @@
           seasons: [
             { id: "s1", label: "Season 1", date: "2013-09-24", poster: "images/movie-poster/agents-of-shield-s1.webp",
               plot: "Coulson assembles a new team after the Battle of New York while a rising threat called Centipede and a hidden HYDRA conspiracy close in.",
-              episodes: eps(22, 43) },
+              episodes: eps(["Pilot", "0-8-4", "The Asset", "Eye Spy", "Girl in the Flower Dress", "FZZT", "The Hub", "The Well", "Repairs", "The Bridge", "The Magical Place", "Seeds", "T.R.A.C.K.S.", "T.A.H.I.T.I.", "Yes Men", "End of the Beginning", "Turn, Turn, Turn", "Providence", "The Only Light in the Darkness", "Nothing Personal", "Ragtag", "Beginning of the End"], 43) },
             { id: "s2", label: "Season 2", date: "2014-09-23", poster: "images/movie-poster/agents-of-shield-s2.webp",
               plot: "With S.H.I.E.L.D. in ruins, Coulson rebuilds the organization as a mysterious alien discovery and a new wave of powered people emerges.",
-              episodes: eps(22, 43) },
+              episodes: eps(["Shadows", "Heavy Is the Head", "Making Friends and Influencing People", "Face My Enemy", "A Hen in the Wolf House", "A Fractured House", "The Writing on the Wall", "The Things We Bury", "...Ye Who Enter Here", "What They Become", "Aftershocks", "Who You Really Are", "One of Us", "Love in the Time of Hydra", "One Door Closes", "Afterlife", "Melinda", "The Frenemy of My Enemy", "The Dirty Half Dozen", "Scars", "S.O.S. Part One", "S.O.S. Part Two"], 43) },
             { id: "s3", label: "Season 3", date: "2015-09-29", poster: "images/movie-poster/agents-of-shield-s3.webp",
               plot: "The team deals with the growing number of Inhumans and a dangerous ancient threat tied to a hidden alien world.",
-              episodes: eps(22, 43) },
+              episodes: eps(["Laws of Nature", "Purpose in the Machine", "A Wanted (Inhu)man", "Devils You Know", "4,722 Hours", "Among Us Hide...", "Chaos Theory", "Many Heads, One Tale", "Closure", "Maveth", "Bouncing Back", "The Inside Man", "Parting Shot", "Watchdogs", "Spacetime", "Paradise Lost", "The Team", "The Singularity", "Failed Experiments", "Emancipation", "Absolution", "Ascension"], 43) },
             { id: "s4", label: "Season 4", date: "2016-09-20", poster: "images/movie-poster/agents-of-shield-s4.webp",
               plot: "Ghost Rider, robotic Life Model Decoys and a virtual world called the Framework put the team to the test.",
-              episodes: eps(22, 43) },
+              episodes: eps(["The Ghost", "Meet the New Boss", "Uprising", "Let Me Stand Next to Your Fire", "Lockup", "The Good Samaritan", "Deals with Our Devils", "The Laws of Inferno Dynamics", "Broken Promises", "The Patriot", "Wake Up", "Hot Potato Soup", "BOOM", "The Man Behind the Shield", "Self Control", "What If...", "Identity and Change", "No Regrets", "All the Madame's Men", "Farewell, Cruel World!", "The Return", "World's End"], 43) },
             { id: "s5", label: "Season 5", date: "2017-12-01", poster: "images/movie-poster/agents-of-shield-s5.webp",
               plot: "The team is thrown into the far future, then returns to fight to save the Earth from destruction.",
-              episodes: eps(22, 43) },
+              episodes: eps(["Orientation (Part One)", "Orientation (Part Two)", "A Life Spent", "A Life Earned", "Rewind", "Fun & Games", "Together or Not at All", "The Last Day", "Best Laid Plans", "Past Life", "All the Comforts of Home", "The Real Deal", "Principia", "The Devil Complex", "Rise and Shine", "Inside Voices", "The Honeymoon", "All Roads Lead...", "Option Two", "The One Who Will Save Us All", "The Force of Gravity", "The End"], 43) },
             { id: "s6", label: "Season 6", date: "2019-05-10", poster: "images/movie-poster/agents-of-shield-s6.webp",
               plot: "The agents face a deep-space mission, a dangerous new enemy and the fight to keep their team together.",
-              episodes: eps(13, 43) },
+              episodes: eps(["Missing Pieces", "Window of Opportunity", "Fear and Loathing on the Planet of Kitson", "Code Yellow", "The Other Thing", "Inescapable", "Toldja", "Collision Course (Part One)", "Collision Course (Part Two)", "Leap", "From the Ashes", "The Sign", "New Life"], 43) },
             { id: "s7", label: "Season 7", date: "2020-06-27", poster: "images/movie-poster/agents-of-shield-s7.webp",
               plot: "In the final season, the team travels through time to stop the Chronicoms from rewriting history.",
-              episodes: eps(13, 43) }
+              episodes: eps(["The New Deal", "Know Your Onions", "Alien Commies from the Future!", "Out of the Past", "A Trout in the Milk", "Adapt or Die", "The Totally Excellent Adventures of Mack and The D", "After, Before", "As I Have Always Been", "Stolen", "Brand New Day", "The End Is at Hand", "What We're Fighting For"], 43) }
           ]
         },
         {
@@ -763,10 +763,10 @@
           seasons: [
             { id: "s1", label: "Season 1", date: "2015-01-06", poster: "images/movie-poster/agent-carter-s1.webp",
               plot: "In New York, Peggy secretly helps Howard Stark clear his name while hiding her activities from her SSR colleagues.",
-              episodes: eps(8, 43) },
+              episodes: eps(["Now Is Not the End", "Bridge and Tunnel", "Time and Tide", "The Blitzkrieg Button", "The Iron Ceiling", "A Sin to Err", "SNAFU", "Valediction"], 43) },
             { id: "s2", label: "Season 2", date: "2016-01-19", poster: "images/movie-poster/agent-carter-s2.webp",
               plot: "Peggy heads to Los Angeles in 1947 to investigate a mysterious substance known as Zero Matter and the people chasing it.",
-              episodes: eps(10, 43) }
+              episodes: eps(["The Lady in the Lake", "A View in the Dark", "Better Angels", "Smoke and Mirrors", "The Atomic Job", "Life of the Party", "Monsters", "The Edge of Mystery", "A Little Song and Dance", "Hollywood Ending"], 43) }
           ]
         },
         {
@@ -780,7 +780,7 @@
           seasons: [
             { id: "s1", label: "Season 1", date: "2017-09-29", poster: "images/movie-poster/inhumans-s01.webp",
               plot: "After a coup by Maximus, the royal family escapes to Earth and must find each other and fight to reclaim their home.",
-              episodes: eps(8, 43) }
+              episodes: eps(["Behold... The Inhumans", "Those Who Would Destroy Us", "Divide and Conquer", "Make Way for... Medusa", "Something Inhuman This Way Comes", "The Gentleman's Name Is Gorgon", "Havoc in the Hidden Land", "...And Finally: Black Bolt"], 43) }
           ]
         },
         {
@@ -794,13 +794,13 @@
           seasons: [
             { id: "s1", label: "Season 1", date: "2017-11-21", poster: "images/movie-poster/runaways-s1.webp",
               plot: "Six Los Angeles teens learn their parents are part of a secret group known as Pride, and the discovery changes their lives.",
-              episodes: eps(10, 48) },
+              episodes: eps(["Reunion", "Rewind", "Destiny", "Fifteen", "Kingdom", "Metamorphosis", "Refraction", "Tsunami", "Doomsday", "Hostile"], 48) },
             { id: "s2", label: "Season 2", date: "2018-12-21", poster: "images/movie-poster/runaways-s2.webp",
               plot: "The teens go on the run and try to stay one step ahead of Pride while dealing with the powers they have found.",
-              episodes: eps(13, 48) },
+              episodes: eps(["Gimmie Shelter", "Radio On", "Double Zeros", "Old School", "Rock Bottom", "Bury Another", "Last Rites", "Past Life", "Big Shot", "Hostile Takeover", "Last Waltz", "Earth Angel", "Split Up"], 48) },
             { id: "s3", label: "Season 3", date: "2019-12-13", poster: "images/movie-poster/runaways-s3.webp",
               plot: "In the final season, the Runaways face new threats, including Morgan le Fay, as the series comes to a close.",
-              episodes: eps(10, 48) }
+              episodes: eps(["Smoke and Mirrors", "The Great Escape", "Lord of Lies", "Rite of Thunder", "Enter the Dreamland", "Merry Meet Again", "Left-Hand Path", "Devil's Torture Chamber", "The Broken Circle", "Cheat the Gallows"], 48) }
           ]
         },
         {
@@ -814,10 +814,10 @@
           seasons: [
             { id: "s1", label: "Season 1", date: "2018-06-07", poster: "images/movie-poster/cloak-and-dagger-s1.jpg",
               plot: "Tandy and Tyrone, strangers brought together by a shared past, develop powers that complement each other in New Orleans.",
-              episodes: eps(10, 45) },
+              episodes: eps(["First Light", "Suicide Sprints", "Stained Glass", "Call/Response", "Princeton Offense", "Funhouse Mirrors", "Lotus Eaters", "Ghost Stories", "Back Breaker", "Colony Collapse"], 45) },
             { id: "s2", label: "Season 2", date: "2019-04-04", poster: "images/movie-poster/cloak-and-dagger-s2.jpg",
               plot: "Tandy and Tyrone keep learning to control their powers as new threats emerge in New Orleans.",
-              episodes: eps(10, 45) }
+              episodes: eps(["Restless Energy", "White Lines", "Shadow Selves", "Rabbit Hole", "Alignment Chart", "B Sides", "Vikingtown Sound", "Two Player", "Blue Note", "Level Up"], 45) }
           ]
         },
         {
@@ -831,7 +831,7 @@
           seasons: [
             { id: "s1", label: "Season 1", date: "2020-10-16", poster: "images/movie-poster/helstrom-s1.webp",
               plot: "Daimon, a spiritual exorcist, and Ana, an expert on the dark side of humanity, face a mysterious threat tied to their family's past.",
-              episodes: eps(10, 45) }
+              episodes: eps(["Mother's Little Helpers", "Viaticum", "The One Who Got Away", "Containment", "Committed", "Leviathan", "Scars", "Underneath", "Vessels", "Hell Storm"], 45) }
           ]
         }
       ];
