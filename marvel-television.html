@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Marvel ABC, Freeform and Hulu series guide — Agent Carter, Agents of S.H.I.E.L.D., Inhumans, Cloak & Dagger, Runaways and Helstrom with episode watch tracking.">
+  <meta name="description" content="Marvel ABC, Freeform, Hulu and Animation series guide — Agent Carter, Agents of S.H.I.E.L.D., Inhumans, Cloak & Dagger, Runaways, Helstrom, Hit-Monkey and M.O.D.O.K. with OTT links and episode watch tracking.">
   <title>Marvel Television Series | Marvel Hub</title>
   <link rel="icon" type="image/jpg" href="images/favicon/spidey.jpg">
   <link rel="stylesheet" href="style.css">
@@ -488,7 +488,74 @@
 
     .mt-mini-progress > div { height: 100%; background: var(--red); transition: width 0.25s ease; }
 
-    /* ---------- Season Modal ---------- */
+    /* ---------- Season Modal & Auto-Detected OTT Logo Buttons ---------- */
+    .mt-ott-box {
+      margin-top: 14px;
+    }
+
+    .mt-ott-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ff7b7f;
+    }
+
+    .mt-ott-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mt-ott-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 10px 22px 10px 12px;
+      border-radius: 12px;
+      background: #2b2b30;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .mt-ott-btn:hover {
+      background: #34343b;
+      border-color: var(--ott-accent, var(--red));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .mt-ott-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: #070709;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .mt-ott-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mt-ott-logo svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
     .mt-detail-box h4 {
       margin: 14px 0 8px;
       font-size: 0.8rem;
@@ -603,7 +670,7 @@
   <header class="mt-hero">
     <span class="mt-eyebrow">ABC &bull; Freeform &bull; Hulu</span>
     <h1>Marvel <span>Television</span></h1>
-    <p>Agent Carter, Agents of S.H.I.E.L.D., Inhumans, Cloak &amp; Dagger, Runaways and Helstrom &mdash; season by season with episode progress tracking.</p>
+    <p>Agent Carter, Agents of S.H.I.E.L.D., Inhumans, Cloak &amp; Dagger, Runaways, Helstrom, Hit-Monkey and M.O.D.O.K. &mdash; season by season with OTT streaming links and episode progress tracking.</p>
     <small>Episode runtimes are approximate averages per season.</small>
   </header>
 
@@ -620,6 +687,9 @@
     </button>
     <button class="mt-tab" type="button" data-group="helstrom">
       Helstrom <span class="mt-tab-count" id="count-helstrom">0</span>
+    </button>
+    <button class="mt-tab" type="button" data-group="animation">
+      Marvel Animation <span class="mt-tab-count" id="count-animation">0</span>
     </button>
   </nav>
 
@@ -703,6 +773,98 @@
         }));
       }
 
+      // Put your 4 OTT logo files in images/ott/ (jiohotstar.png, primevideo.webp, apple.png, netflix.png).
+      // You can pass EITHER:
+      //   1. A URL string: "https://www.hotstar.com/..."
+      //   2. A platform name string: "jio hotstar" (automatically links to JioHotstar & shows the JioHotstar icon!)
+      //   3. An object: { platform: "jio hotstar", url: "https://www.hotstar.com/..." }
+      function resolveOttProvider(entry) {
+        const rawStr = typeof entry === "string" ? entry.trim() : "";
+        const isUrl = /^https?:\/\//i.test(rawStr);
+        const explicitPlatform = typeof entry === "object" && entry ? (entry.platform || "") : (!isUrl ? rawStr : "");
+        const url = isUrl ? rawStr : (typeof entry === "object" && entry ? (entry.url || "") : "");
+        const check = `${explicitPlatform} ${url}`.toLowerCase();
+
+        if (check.includes("hotstar") || check.includes("jio hotstar") || check.includes("jiohotstar")) {
+          return {
+            name: "JioHotstar",
+            url: url || "https://www.hotstar.com/in",
+            accent: "#1f80e0",
+            iconSrc: "images/ott/jiohotstar.png",
+            fallbackSvg: `
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+                <defs>
+                  <linearGradient id="jhBg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0ea5e9"/>
+                    <stop offset="50%" stop-color="#3b82f6"/>
+                    <stop offset="100%" stop-color="#ec4899"/>
+                  </linearGradient>
+                </defs>
+                <rect width="36" height="36" fill="url(#jhBg)"/>
+                <path d="M18 5L20.3 12.2L27.5 12.8L21.9 17.5L23.7 24.6L18 20.6L12.3 24.6L14.1 17.5L8.5 12.8L15.7 12.2L18 5Z" fill="#ffffff"/>
+                <text x="18" y="31.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="6.2">JioHotstar</text>
+              </svg>`
+          };
+        }
+
+        if (check.includes("prime") || check.includes("amazon")) {
+          return {
+            name: "Prime Video",
+            url: url || "https://www.primevideo.com",
+            accent: "#00a8e1",
+            iconSrc: "images/ott/primevideo.webp",
+            fallbackSvg: `
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+                <rect width="36" height="36" fill="#0073ff"/>
+                <text x="18" y="14.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="8.2">prime</text>
+                <text x="18" y="23.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="8.2">video</text>
+                <path d="M9 27.5C14.5 31 21.5 31 27 27.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                <path d="M24.8 26.2L27.5 27.3L26.2 29.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>`
+          };
+        }
+
+        if (check.includes("apple")) {
+          return {
+            name: "Apple TV",
+            url: url || "https://tv.apple.com",
+            accent: "#ffffff",
+            iconSrc: "images/ott/apple.png",
+            fallbackSvg: `
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+                <rect width="36" height="36" fill="#000000"/>
+                <path d="M13.2 22.8c-.5.8-1.1 1.6-2 1.6-.9 0-1.2-.5-2.1-.5s-1.3.5-2.1.5c-.9 0-1.5-.9-2-1.6-1.1-1.6-1.9-4.5-.8-6.4.6-1 1.6-1.6 2.7-1.6.8 0 1.6.6 2.1.6.5 0 1.5-.7 2.5-.6.4 0 1.6.2 2.4 1.3-.1 0-1.4.8-1.4 2.5 0 2 1.7 2.6 1.7 2.6 0 .1-.3 1-.9 1.6M11.4 14.2c.4-.5.7-1.3.6-2-.6 0-1.4.4-1.8.9-.4.5-.7 1.2-.6 1.9.7.1 1.4-.3 1.8-.8z" fill="#ffffff"/>
+                <text x="24.5" y="23.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="11.5">tv</text>
+              </svg>`
+          };
+        }
+
+        if (check.includes("netflix")) {
+          return {
+            name: "Netflix",
+            url: url || "https://www.netflix.com",
+            accent: "#e50914",
+            iconSrc: "images/ott/netflix.png",
+            fallbackSvg: `
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+                <rect width="36" height="36" fill="#000000"/>
+                <path d="M11 7h4.2l5.8 13.8V7H25v22h-4.1L15 15V29H11V7z" fill="#e50914"/>
+              </svg>`
+          };
+        }
+
+        return {
+          name: explicitPlatform || "Streaming",
+          url,
+          accent: "#e62429",
+          iconSrc: "",
+          fallbackSvg: `
+            <svg viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="8,5 19,12 8,19"/>
+            </svg>`
+        };
+      }
+
       const GROUP_META = {
         abc: {
           title: "Marvel ABC Series",
@@ -715,10 +877,15 @@
         helstrom: {
           title: "Helstrom",
           desc: "The dark, supernatural Hulu series."
+        },
+        animation: {
+          title: "Marvel Animation (Hulu)",
+          desc: "Adult animated Marvel Television series — M.O.D.O.K. and Hit-Monkey."
         }
       };
 
       // To add a poster, put it in images/movie-poster/ using the file names below.
+      // Simply paste your Hotstar (or any OTT) URL inside `ott: ["https://..."]` — the logo & name are detected automatically!
       const TV_SERIES = [
         {
           id: "agents-of-shield",
@@ -727,6 +894,7 @@
           group: "abc",
           date: "2013-09-24",
           poster: "images/movie-poster/agents-of-shield.webp",
+          ott: ["https://www.hotstar.com/in/shows/marvels-agents-of-shield/1260027620"],
           plot: "Phil Coulson leads a team of S.H.I.E.L.D. agents who protect the world from strange, superhuman and alien threats.",
           seasons: [
             { id: "s1", label: "Season 1", date: "2013-09-24", poster: "images/movie-poster/agents-of-shield-s1.webp",
@@ -743,7 +911,7 @@
               episodes: eps(["The Ghost", "Meet the New Boss", "Uprising", "Let Me Stand Next to Your Fire", "Lockup", "The Good Samaritan", "Deals with Our Devils", "The Laws of Inferno Dynamics", "Broken Promises", "The Patriot", "Wake Up", "Hot Potato Soup", "BOOM", "The Man Behind the Shield", "Self Control", "What If...", "Identity and Change", "No Regrets", "All the Madame's Men", "Farewell, Cruel World!", "The Return", "World's End"], 43) },
             { id: "s5", label: "Season 5", date: "2017-12-01", poster: "images/movie-poster/agents-of-shield-s5.webp",
               plot: "The team is thrown into the far future, then returns to fight to save the Earth from destruction.",
-              episodes: eps(["Orientation (Part One)", "Orientation (Part Two)", "A Life Spent", "A Life Earned", "Rewind", "Fun & Games", "Together or Not at All", "The Last Day", "Best Laid Plans", "Past Life", "All the Comforts of Home", "The Real Deal", "Principia", "The Devil Complex", "Rise and Shine", "Inside Voices", "The Honeymoon", "All Roads Lead...", "Option Two", "The One Who Will Save Us All", "The Force of Gravity", "The End"], 43) },
+              episodes: eps(["Orientation (Part One)", "Orientation (Part Two)", "A Life Spent", "A Life Earned", "Rewind", "Fun & Games", "Together or Not All", "The Last Day", "Best Laid Plans", "Past Life", "All the Comforts of Home", "The Real Deal", "Principia", "The Devil Complex", "Rise and Shine", "Inside Voices", "The Honeymoon", "All Roads Lead...", "Option Two", "The One Who Will Save Us All", "The Force of Gravity", "The End"], 43) },
             { id: "s6", label: "Season 6", date: "2019-05-10", poster: "images/movie-poster/agents-of-shield-s6.webp",
               plot: "The agents face a deep-space mission, a dangerous new enemy and the fight to keep their team together.",
               episodes: eps(["Missing Pieces", "Window of Opportunity", "Fear and Loathing on the Planet of Kitson", "Code Yellow", "The Other Thing", "Inescapable", "Toldja", "Collision Course (Part One)", "Collision Course (Part Two)", "Leap", "From the Ashes", "The Sign", "New Life"], 43) },
@@ -759,6 +927,7 @@
           group: "abc",
           date: "2015-01-06",
           poster: "images/movie-poster/agent-carter.webp",
+          ott: ["https://www.hotstar.com/in/shows/marvels-agent-carter/1260027615"],
           plot: "In 1946, Peggy Carter balances work at the Strategic Scientific Reserve with secret missions for Howard Stark in the post-war world.",
           seasons: [
             { id: "s1", label: "Season 1", date: "2015-01-06", poster: "images/movie-poster/agent-carter-s1.webp",
@@ -776,6 +945,7 @@
           group: "abc",
           date: "2017-09-29",
           poster: "images/movie-poster/inhumans.webp",
+          ott: ["https://www.hotstar.com/in/shows/marvel-s-inhumans/1260027596"],
           plot: "The Inhuman royal family, led by the silent king Black Bolt, is scattered to Hawaii after a coup in Attilan.",
           seasons: [
             { id: "s1", label: "Season 1", date: "2017-09-29", poster: "images/movie-poster/inhumans-s01.webp",
@@ -790,6 +960,7 @@
           group: "ya",
           date: "2017-11-21",
           poster: "images/movie-poster/runaways.webp",
+          ott: ["https://tv.apple.com/ca/show/marvels-runaways/umc.cmc.76ibbkr6zc4w3j1smhvfa1tcd"],
           plot: "Six teenagers discover that their parents belong to a secret criminal organization and decide to stop them.",
           seasons: [
             { id: "s1", label: "Season 1", date: "2017-11-21", poster: "images/movie-poster/runaways-s1.webp",
@@ -810,6 +981,7 @@
           group: "ya",
           date: "2018-06-07",
           poster: "images/movie-poster/cloak-and-dagger.webp",
+          ott: ["https://www.hotstar.com/in/shows/marvel-s-cloak-dagger/1260027851"],
           plot: "Two teenagers from different backgrounds, Tandy Bowen and Tyrone Johnson, find that their powers are linked as they navigate life in New Orleans.",
           seasons: [
             { id: "s1", label: "Season 1", date: "2018-06-07", poster: "images/movie-poster/cloak-and-dagger-s1.jpg",
@@ -827,11 +999,93 @@
           group: "helstrom",
           date: "2020-10-16",
           poster: "images/movie-poster/helstrom.webp",
+          ott: ["https://www.primevideo.com/detail/0JPD9LPBN7880A9PEOW4B82S5L"],
           plot: "Siblings Daimon and Ana Helstrom, children of a powerful serial killer, hunt down the world's darkest evils.",
           seasons: [
             { id: "s1", label: "Season 1", date: "2020-10-16", poster: "images/movie-poster/helstrom-s1.webp",
               plot: "Daimon, a spiritual exorcist, and Ana, an expert on the dark side of humanity, face a mysterious threat tied to their family's past.",
               episodes: eps(["Mother's Little Helpers", "Viaticum", "The One Who Got Away", "Containment", "Committed", "Leviathan", "Scars", "Underneath", "Vessels", "Hell Storm"], 45) }
+          ]
+        },
+        {
+          id: "modok",
+          title: "M.O.D.O.K.",
+          network: "Hulu",
+          group: "animation",
+          date: "2021-05-21",
+          poster: "images/movie-poster/modok.jpg",
+          ott: ["https://www.primevideo.com/detail/0INAZUDKW1DLJG3DA6CNB2FF3M"],
+          plot: "Megalomaniacal supervillain M.O.D.O.K. tries to maintain control of his crumbling evil organization A.I.M. while juggling a mid-life crisis and his demanding suburban family.",
+          seasons: [
+            {
+              id: "s1",
+              label: "Season 1",
+              date: "2021-05-21",
+              poster: "images/movie-poster/modok-s1.webp",
+              plot: "After A.I.M. is bought out by tech giant GRUMBL and his wife Jodie files for divorce, M.O.D.O.K. fights to reclaim his empire and his family.",
+              episodes: [
+                { id: "e1", title: "If This Be... M.O.D.O.K.!", duration: 25 },
+                { id: "e2", title: "The M.O.D.O.K. That Time Forgot!", duration: 24 },
+                { id: "e3", title: "Beware What from Portal Comes!", duration: 24 },
+                { id: "e4", title: "If Saturday Be for... The Boys!", duration: 24 },
+                { id: "e5", title: "If Bureaucracy Be... Thy Death!", duration: 23 },
+                { id: "e6", title: "Tales from the Great Bar-Mitzvah War!", duration: 25 },
+                { id: "e7", title: "This Man... This Makeover!", duration: 24 },
+                { id: "e8", title: "O, Were Blood Thicker Than Robot Juice!", duration: 23 },
+                { id: "e9", title: "What Menace Doth the Mailman Deliver!", duration: 24 },
+                { id: "e10", title: "Days of Future M.O.D.O.K.s!", duration: 25 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "hit-monkey",
+          title: "Hit-Monkey",
+          network: "Hulu",
+          group: "animation",
+          date: "2021-11-17",
+          poster: "images/movie-poster/hit-monkey.webp",
+          ott: ["https://www.hotstar.com/in/shows/hit-monkey/1260080063"],
+          plot: "Mentored by the ghost of an American assassin, a wronged Japanese snow monkey wages a brutal war against Tokyo's criminal underworld and later New York's deadliest killers.",
+          seasons: [
+            {
+              id: "s1",
+              label: "Season 1",
+              date: "2021-11-17",
+              poster: "images/movie-poster/hit-monkey-s1.webp",
+              plot: "After his tribe is slaughtered in the Japanese Alps, Monkey teams up with the spirit of hitman Bryce Fowler to hunt down the Yakuza and corrupt officials in Tokyo.",
+              episodes: [
+                { id: "e1", title: "Pilot", duration: 28 },
+                { id: "e2", title: "Bright Lights, Big City", duration: 26 },
+                { id: "e3", title: "Legend of the Drunken Monkey", duration: 24 },
+                { id: "e4", title: "The Code", duration: 25 },
+                { id: "e5", title: "Run Monkey Run", duration: 22 },
+                { id: "e6", title: "The Long Goodbye", duration: 23 },
+                { id: "e7", title: "Sayonara Monkey", duration: 26 },
+                { id: "e8", title: "Home Sweet Home", duration: 25 },
+                { id: "e9", title: "The End: Part One", duration: 24 },
+                { id: "e10", title: "The End: Part Two", duration: 27 }
+              ]
+            },
+            {
+              id: "s2",
+              label: "Season 2",
+              date: "2024-07-15",
+              poster: "images/movie-poster/hit-monkey-s2.webp",
+              plot: "Now operating in New York City, Monkey tries to escape his violent path while Bryce attempts to make amends with his estranged daughter amid a battle with the Assassin's Cooperative.",
+              episodes: [
+                { id: "e1", title: "Chapter One: Return to Sender", duration: 25 },
+                { id: "e2", title: "Chapter Two: Guess Who's Coming To Dinner?", duration: 24 },
+                { id: "e3", title: "Chapter Three: The Rope", duration: 25 },
+                { id: "e4", title: "Chapter Four: Never Too Late", duration: 24 },
+                { id: "e5", title: "Chapter Five: Akiko", duration: 25 },
+                { id: "e6", title: "Chapter Six: The Estate", duration: 25 },
+                { id: "e7", title: "Chapter Seven: The Last Supper", duration: 24 },
+                { id: "e8", title: "Chapter Eight: Mind Mall", duration: 25 },
+                { id: "e9", title: "Chapter Nine: The Concrete Jungle", duration: 25 },
+                { id: "e10", title: "Chapter Ten: History Lessons", duration: 27 }
+              ]
+            }
           ]
         }
       ];
@@ -904,9 +1158,6 @@
         if (watched === 0) return "unwatched";
         return watched === total ? "watched" : "in-progress";
       }
-      function getWatchedSeasonsCount(series) {
-        return series.seasons.filter(s => isSeasonWatched(series.id, s)).length;
-      }
       function syncSeriesWatchedFlag(series) {
         if (getSeriesStatus(series) === "watched") watchedIds.add(series.id);
         else watchedIds.delete(series.id);
@@ -950,7 +1201,7 @@
 
       function updateCounts() {
         document.getElementById("count-all").textContent = TV_SERIES.length;
-        ["abc", "ya", "helstrom"].forEach(g => {
+        ["abc", "ya", "helstrom", "animation"].forEach(g => {
           document.getElementById(`count-${g}`).textContent =
             TV_SERIES.filter(s => s.group === g).length;
         });
@@ -1036,7 +1287,7 @@
         }
         emptyEl.hidden = true;
 
-        const groupKeys = ["abc", "ya", "helstrom"];
+        const groupKeys = ["abc", "ya", "helstrom", "animation"];
         containerEl.innerHTML = groupKeys.map(key => {
           const group = filtered.filter(s => s.group === key);
           if (!group.length) return "";
@@ -1168,6 +1419,9 @@
         const allWatched = total > 0 && checked === total;
         const seasonNo = series.seasons.indexOf(season) + 1;
 
+        const ottEntries = (Array.isArray(season.ott) && season.ott.length ? season.ott : series.ott) || [];
+        const resolvedOtt = ottEntries.map(resolveOttProvider).filter(p => p.url);
+
         modalContentEl.innerHTML = `
           <div class="detail mt-detail-box">
             <div class="poster">
@@ -1179,6 +1433,24 @@
               <p class="meta">${esc(series.network)} &bull; Released ${esc(formatDate(season.date))} &bull; Season ${seasonNo} &bull; ${total} Episodes &bull; ${formatRuntime(season.runtime)}</p>
               <h4>Season Overview</h4>
               <p>${esc(season.plot)}</p>
+
+              ${resolvedOtt.length ? `
+                <div class="mt-ott-box">
+                  <h4>Where to Watch</h4>
+                  <div class="mt-ott-links">
+                    ${resolvedOtt.map(provider => `
+                      <a class="mt-ott-btn" href="${esc(provider.url)}" target="_blank" rel="noopener noreferrer" style="--ott-accent: ${esc(provider.accent)};">
+                        <span class="mt-ott-logo" aria-hidden="true">
+                          ${provider.iconSrc
+                            ? `<img src="${esc(provider.iconSrc)}" alt="${esc(provider.name)}" onerror="this.parentElement.innerHTML=this.dataset.fallback" data-fallback="${esc(provider.fallbackSvg)}">`
+                            : provider.fallbackSvg}
+                        </span>
+                        <span>Watch on ${esc(provider.name)}</span>
+                      </a>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
 
               <div class="mt-ep-progress-box">
                 <div class="mt-ep-progress-head">
@@ -1258,7 +1530,6 @@
         if (!card) return;
         const series = TV_SERIES.find(t => t.id === card.dataset.id);
         if (!series) return;
-        // A series with a single season skips the drawer and opens the episodes directly
         if (series.seasons.length === 1) openSeasonModal(series.id, series.seasons[0].id);
         else openSeasonDrawer(series.id);
       });
