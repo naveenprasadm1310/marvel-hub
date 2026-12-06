@@ -3,303 +3,1318 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Marvel Hub — Central portal for the MCU Sagas, Chronological Timeline, X-Men Universe, Marvel Television, and Avengers: Doomsday.">
-  <title>Marvel Hub | Multiverse Portal</title>
+  <meta name="description" content="Marvel ABC, Freeform and Hulu series guide — Agent Carter, Agents of S.H.I.E.L.D., Inhumans, Cloak & Dagger, Runaways and Helstrom with episode watch tracking.">
+  <title>Marvel Television Series | Marvel Hub</title>
   <link rel="icon" type="image/jpg" href="images/favicon/spidey.jpg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cursor.css">
   <style>
-    /* ---------- Hub Portal Page Specific Styles ---------- */
-    .hub-section {
+    /* ---------- Marvel Television Page Styles ---------- */
+    .mt-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       max-width: 1240px;
-      margin: 44px auto;
-      padding: 0 20px;
+      margin: 0 auto;
+      padding: 16px 20px;
     }
 
-    .hub-section-header {
-      margin-bottom: 24px;
-      border-left: 4px solid var(--red);
-      padding-left: 14px;
+    .mt-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #35353b;
+      background: rgba(24, 24, 28, 0.85);
+      color: #f2f2f2;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
 
-    .hub-section-header h2 {
+    .mt-back-link:hover {
+      border-color: var(--red);
+      background: #25252b;
+      transform: translateX(-2px);
+    }
+
+    .mt-nav-brand {
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 1.05rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .mt-nav-brand span {
+      background: var(--red);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .mt-hero {
+      text-align: center;
+      padding: 26px 16px 24px;
+      background: transparent;
+    }
+
+    .mt-eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(230, 36, 41, 0.18);
+      border: 1px solid rgba(230, 36, 41, 0.45);
+      color: #ff8a8e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .mt-hero h1 {
       margin: 0;
-      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .mt-hero h1 span {
+      background: var(--red);
+      color: #fff;
+      padding: 0 12px;
+      border-radius: 6px;
+    }
+
+    .mt-hero p {
+      max-width: 740px;
+      margin: 12px auto 0;
+      color: #d4d4dc;
+      font-size: 1rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .mt-hero small {
+      display: block;
+      margin-top: 8px;
+      color: #9a9aa3;
+      font-size: 0.8rem;
+    }
+
+    .mt-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 1240px;
+      margin: 10px auto 12px;
+      padding: 0 16px;
+    }
+
+    .mt-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid #35353c;
+      background: rgba(22, 22, 26, 0.88);
+      color: #d4d4d8;
+      font-size: 0.9rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .mt-tab:hover {
+      border-color: var(--red);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .mt-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .mt-tab-count {
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.78rem;
+    }
+
+    .mt-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(12, 12, 15, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 15;
+    }
+
+    .mt-controls input,
+    .mt-controls select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #333338;
+      background: #1b1b1e;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .mt-controls input {
+      flex: 1 1 240px;
+      max-width: 380px;
+    }
+
+    .mt-controls select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f2f2f2' d='M2.2 4.2a.75.75 0 0 1 1.06 0L6 6.94l2.74-2.74a.75.75 0 1 1 1.06 1.06L6.53 8.53a.75.75 0 0 1-1.06 0L2.2 5.26a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px 12px;
+    }
+
+    .mt-progress {
+      max-width: 1204px;
+      margin: 20px auto 10px;
+      padding: 18px 20px;
+      background: rgba(22, 22, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .mt-main {
+      max-width: 1240px;
+      margin: 10px auto 40px;
+      padding: 0 18px;
+    }
+
+    .mt-group-block { margin-top: 28px; }
+
+    .mt-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, rgba(230, 36, 41, 0.2), rgba(20, 20, 24, 0.88));
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    .mt-group-header h2 { margin: 0; font-size: 1.3rem; letter-spacing: 0.4px; }
+    .mt-group-header p { margin: 3px 0 0; color: #c2c2ca; font-size: 0.88rem; }
+
+    .mt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .mt-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(22, 22, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .mt-card:hover,
+    .mt-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: 0 10px 26px rgba(230, 36, 41, 0.32);
+      outline: none;
+    }
+
+    .mt-card-top {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: linear-gradient(155deg, #3a0b0d, #141418);
+    }
+
+    .mt-card-top .placeholder,
+    .mt-season-poster-top .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #f2f2f2;
+      gap: 8px;
+    }
+
+    .mt-card-top .placeholder small,
+    .mt-season-poster-top .placeholder small {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ff8a8e;
       letter-spacing: 1px;
       text-transform: uppercase;
     }
 
-    .hub-section-header p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 0.96rem;
+    .mt-card-top img,
+    .mt-season-poster-top img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+    .mt-order-badge,
+    .mt-season-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      z-index: 1;
     }
 
-    .hub-card {
-      position: relative;
+    .mt-network-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e4e4e7;
+      font-size: 0.7rem;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    .mt-card-body {
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 22px;
-      background: linear-gradient(145deg, #1d1d21, #141417);
-      border: 1px solid #2b2b31;
-      border-radius: 14px;
-      text-decoration: none;
-      color: var(--text);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      gap: 6px;
     }
 
-    .hub-card:hover,
-    .hub-card:focus-visible {
-      transform: translateY(-4px);
+    .mt-card-body h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+    .mt-card-meta { font-size: 0.82rem; color: var(--muted); }
+
+    .mt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .mt-series-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.42);
+    }
+
+    /* ---------- Season Drawer ---------- */
+    .mt-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .mt-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .mt-season-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(740px, 96vw);
+      background: linear-gradient(165deg, #1b1b21, #101014);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.75);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .mt-season-drawer.open { transform: translateX(0); }
+
+    .mt-drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      background: rgba(20, 20, 25, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+
+    .mt-drawer-header h2 { margin: 0; font-size: 1.5rem; letter-spacing: 0.5px; }
+    .mt-drawer-header p { margin: 6px 0 0; color: #c4c4ce; font-size: 0.9rem; line-height: 1.45; }
+
+    .mt-drawer-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .mt-drawer-close:hover { background: var(--red); border-color: var(--red); }
+
+    .mt-drawer-body {
+      padding: 20px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mt-season-poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 16px;
+    }
+
+    .mt-season-poster-card {
+      display: flex;
+      flex-direction: column;
+      background: rgba(28, 28, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .mt-season-poster-card:hover,
+    .mt-season-poster-card:focus-visible {
+      transform: translateY(-5px);
       border-color: var(--red);
-      box-shadow: 0 14px 30px rgba(230, 36, 41, 0.25);
+      box-shadow: 0 12px 28px rgba(230, 36, 41, 0.34);
       outline: none;
     }
 
-    .hub-card-top {
+    .mt-season-poster-top {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: linear-gradient(155deg, #320b12, #141419);
+    }
+
+    .mt-season-poster-info {
+      padding: 12px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mt-season-poster-info h3 { margin: 0; font-size: 1rem; }
+    .mt-season-poster-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .mt-mini-progress {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .mt-mini-progress > div { height: 100%; background: var(--red); transition: width 0.25s ease; }
+
+    /* ---------- Season Modal ---------- */
+    .mt-detail-box h4 {
+      margin: 14px 0 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ff7b7f;
+    }
+
+    .mt-detail-box p { margin: 0; color: #e4e4e7; }
+    .mt-detail-box p.meta { color: var(--muted); margin-bottom: 12px; }
+
+    .mt-ep-progress-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mt-ep-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mt-ep-progress-box .progress-track {
+      width: 100%;
+      height: 10px;
+      margin: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #season-ep-fill {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), #ff5257);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .mt-ep-list {
+      overflow-anchor: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .mt-ep-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
     }
 
-    .hub-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      background: rgba(230, 36, 41, 0.16);
-      color: #ff8c90;
-      border: 1px solid rgba(230, 36, 41, 0.35);
+    .mt-ep-row:hover { border-color: var(--red); background: rgba(230, 36, 41, 0.08); }
+
+    .mt-ep-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .mt-ep-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--red);
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
-    .hub-badge.live {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.35);
-    }
+    .mt-ep-title { font-size: 0.9rem; font-weight: 600; color: #f4f4f6; }
+    .mt-ep-dur { font-size: 0.8rem; color: #b4b4be; white-space: nowrap; flex-shrink: 0; }
 
-    .hub-badge.soon {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .hub-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-      color: #fff;
-    }
-
-    .hub-card p {
-      margin: 0 0 18px;
-      color: #b8b8c0;
-      font-size: 0.92rem;
-      line-height: 1.48;
-    }
-
-    .hub-card-cta {
-      display: inline-flex;
+    .mt-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--red);
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
+      gap: 10px;
+      margin-top: 16px;
     }
 
-    /* Coming Soon Cards */
-    .hub-card.is-upcoming {
-      border-style: dashed;
-      border-color: #36363e;
-      opacity: 0.88;
-      cursor: default;
+    .mt-modal-actions .watched-toggle { margin-top: 0; }
+
+    @media (max-width: 1240px) {
+      .mt-progress { margin-left: 18px; margin-right: 18px; }
     }
 
-    .hub-card.is-upcoming:hover {
-      transform: none;
-      border-color: #52525c;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .hub-card.is-upcoming .hub-card-cta {
-      color: var(--muted);
-    }
-
-    @media (max-width: 600px) {
-      .hub-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 520px) {
+      .mt-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .mt-progress { margin: 14px 12px; padding: 14px; }
+      .mt-season-poster-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Full-screen Doomsday Countdown & Primary Quick Links -->
-  <section class="hero" id="hero">
-    <div class="hero-brand">MARVEL <span>HUB</span></div>
+  <nav class="mt-top-nav" aria-label="Primary navigation">
+    <a href="index.html" class="mt-back-link">&larr; Back to Marvel Hub</a>
+    <a href="index.html" class="mt-nav-brand">MARVEL <span>HUB</span></a>
+  </nav>
 
-    <div class="hero-content">
-      <p class="hero-label" id="cd-label"></p>
-      <h2 class="hero-title" id="cd-title"></h2>
+  <header class="mt-hero">
+    <span class="mt-eyebrow">ABC &bull; Freeform &bull; Hulu</span>
+    <h1>Marvel <span>Television</span></h1>
+    <p>Agent Carter, Agents of S.H.I.E.L.D., Inhumans, Cloak &amp; Dagger, Runaways and Helstrom &mdash; season by season with episode progress tracking.</p>
+    <small>Episode runtimes are approximate averages per season.</small>
+  </header>
 
-      <div class="timer" id="cd-timer">
-        <div class="time-box"><strong id="cd-days">0</strong><span>Days</span></div>
-        <div class="time-box"><strong id="cd-hours">00</strong><span>Hours</span></div>
-        <div class="time-box"><strong id="cd-minutes">00</strong><span>Minutes</span></div>
-        <div class="time-box"><strong id="cd-seconds">00</strong><span>Seconds</span></div>
-      </div>
+  <!-- Group Tabs -->
+  <nav class="mt-tabs" id="mt-tabs" aria-label="Filter by series group">
+    <button class="mt-tab active" type="button" data-group="all">
+      All Series <span class="mt-tab-count" id="count-all">0</span>
+    </button>
+    <button class="mt-tab" type="button" data-group="abc">
+      Marvel ABC Series <span class="mt-tab-count" id="count-abc">0</span>
+    </button>
+    <button class="mt-tab" type="button" data-group="ya">
+      Young Adult Series <span class="mt-tab-count" id="count-ya">0</span>
+    </button>
+    <button class="mt-tab" type="button" data-group="helstrom">
+      Helstrom <span class="mt-tab-count" id="count-helstrom">0</span>
+    </button>
+  </nav>
 
-      <p class="hero-done" id="cd-done" hidden></p>
+  <section class="mt-controls" aria-label="Filter Marvel television series">
+    <input id="mt-search" type="search" placeholder="Search series, season, or character...">
 
-    </div>
+    <select id="mt-status" aria-label="Filter by watch status">
+      <option value="all">All Status</option>
+      <option value="watched">Watched</option>
+      <option value="in-progress">In Progress</option>
+      <option value="unwatched">Unwatched</option>
+    </select>
 
-    <a class="scroll-down" href="#universes">
-      <span>Explore All Marvel Universes &amp; Series</span>
-      <i aria-hidden="true">&#8595;</i>
-    </a>
+    <select id="mt-sort" aria-label="Sort series">
+      <option value="release">Release Order</option>
+      <option value="az">Title A–Z</option>
+    </select>
+
+    <button id="mt-reset" class="control-btn" type="button">Reset</button>
   </section>
 
-  <!-- Main Hub Directory -->
-  <main id="universes">
+  <section class="mt-progress" aria-label="Marvel television watch progress">
+    <div class="progress-heading">
+      <h2>Your Marvel Television Watch Progress</h2>
+      <span id="mt-percent">0%</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Marvel television watch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mt-track">
+      <div id="progress-fill"></div>
+    </div>
+    <div class="progress-stats">
+      <span><strong id="mt-watched-time">0h 0m</strong> watched</span>
+      <span><strong id="mt-total-time">0h 0m</strong> total runtime</span>
+      <span><strong id="mt-watched-eps">0</strong> / <strong id="mt-total-eps">0</strong> episodes watched</span>
+    </div>
+  </section>
 
-    <!-- 1. Core MCU Pages -->
-    <section class="hub-section" aria-label="Marvel Cinematic Universe">
-      <div class="hub-section-header">
-        <h2>Marvel Cinematic Universe</h2>
-        <p>Browse the complete MCU catalog by saga, watch order, and Doomsday prep guides.</p>
+  <p id="mt-count-label" class="count"></p>
+
+  <main class="mt-main" id="mt-container"></main>
+
+  <p id="mt-empty" class="empty" hidden>No series match your search or filter. Click Reset to view all.</p>
+
+  <!-- Season Drawer -->
+  <div id="season-drawer-backdrop" class="mt-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="season-drawer" class="mt-season-drawer" aria-modal="true" aria-labelledby="drawer-series-title" hidden>
+    <div class="mt-drawer-header">
+      <div>
+        <h2 id="drawer-series-title">Series Seasons</h2>
+        <p id="drawer-series-desc"></p>
       </div>
+      <button id="drawer-close" class="mt-drawer-close" type="button" aria-label="Close seasons panel">&times;</button>
+    </div>
+    <div id="drawer-body" class="mt-drawer-body"></div>
+  </aside>
 
-      <div class="hub-grid">
-        <a href="mcu.html" class="hub-card">
-          <div>
-            <div class="hub-card-top">
-              <span class="hub-badge live">Available</span>
-              <span class="hub-badge">Phases 1 – 7</span>
-            </div>
-            <h3>MCU Sagas Catalog</h3>
-            <p>Explore the Infinity Saga, Multiverse Saga, and Mutant Saga with episode checklists, OTT links, and watch-time tracking.</p>
-          </div>
-          <span class="hub-card-cta">Open MCU Catalog &rarr;</span>
-        </a>
+  <!-- Season Episode Modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="close" class="close" type="button" aria-label="Close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
 
-        <a href="timeline.html" class="hub-card">
-          <div>
-            <div class="hub-card-top">
-              <span class="hub-badge live">Available</span>
-              <span class="hub-badge">Story Order</span>
-            </div>
-            <h3>MCU Chronological Timeline</h3>
-            <p>Follow every MCU movie, series, special, and One-Shot in exact in-universe story order from ancient Wakanda to Doomsday.</p>
-          </div>
-          <span class="hub-card-cta">Explore Timeline &rarr;</span>
-        </a>
-
-        <a href="films-before-doomsday.html" class="hub-card">
-          <div>
-            <div class="hub-card-top">
-              <span class="hub-badge live">Available</span>
-              <span class="hub-badge">15 Titles</span>
-            </div>
-            <h3>Films Before Doomsday</h3>
-            <p>Disney's essential 15-title watchlist leading into Avengers: Doomsday with plot summaries and prep progress tracking.</p>
-          </div>
-          <span class="hub-card-cta">Start Prep Watchlist &rarr;</span>
-        </a>
-
-        <a href="trailers.html" class="hub-card">
-          <div>
-            <div class="hub-card-top">
-              <span class="hub-badge live">Available</span>
-              <span class="hub-badge">YouTube Previews</span>
-            </div>
-            <h3>Avengers: Doomsday Trailers</h3>
-            <p>Watch all official Avengers: Doomsday teasers, special looks, and final trailers right inside the hub.</p>
-          </div>
-          <span class="hub-card-cta">Watch Trailers &rarr;</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 2. Multiverse & Legacy Marvel Universes / Series -->
-    <section class="hub-section" aria-label="Multiverse & Marvel Television Universes">
-      <div class="hub-section-header">
-        <h2>X-Men Universe &amp; Marvel Television</h2>
-        <p>Dedicated universe guides for mutants, street-level defenders, and classic Marvel series.</p>
-      </div>
-
-      <div class="hub-grid">
-        <a href="xmen-universe.html" class="hub-card">
-          <div>
-            <div class="hub-card-top">
-              <span class="hub-badge live">Available</span>
-              <span class="hub-badge">Fox X-Men</span>
-            </div>
-            <h3>X-Men Universe</h3>
-            <p>Original X-Men Trilogy, Wolverine Trilogy, First Class timeline, and Deadpool films in release and story order.</p>
-          </div>
-          <span class="hub-card-cta">Open X-Men Universe &rarr;</span>
-        </a>
-
-        <a href="marvel-netflix.html" class="hub-card">
-          <div>
-            <div class="hub-card-top">
-              <span class="hub-badge live">Available</span>
-              <span class="hub-badge">Defenders Saga</span>
-            </div>
-            <h3>Marvel Netflix Series</h3>
-            <p>Daredevil, Jessica Jones, Luke Cage, Iron Fist, The Defenders, and The Punisher in watch order.</p>
-          </div>
-          <span class="hub-card-cta">Open Netflix Series &rarr;</span>
-        </a>
-
-        <div class="hub-card is-upcoming" aria-disabled="true">
-          <div>
-            <div class="hub-card-top">
-              <span class="hub-badge soon">Coming Soon</span>
-              <span class="hub-badge">ABC / S.H.I.E.L.D.</span>
-            </div>
-            <h3>Agents of S.H.I.E.L.D. &amp; Agent Carter</h3>
-            <p>Season-by-season episode guides and MCU movie tie-ins for Phil Coulson and Peggy Carter's missions.</p>
-          </div>
-          <span class="hub-card-cta">Planned Section</span>
-        </div>
-
-        <div class="hub-card is-upcoming" aria-disabled="true">
-          <div>
-            <div class="hub-card-top">
-              <span class="hub-badge soon">Coming Soon</span>
-              <span class="hub-badge">Hulu / Freeform</span>
-            </div>
-            <h3>Runaways &amp; Cloak &amp; Dagger</h3>
-            <p>Complete episode guide and crossover timeline for Marvel's young heroes series.</p>
-          </div>
-          <span class="hub-card-cta">Planned Section</span>
-        </div>
-      </div>
-    </section>
-
-  </main>
+  <div style="text-align:center; margin: 10px auto 10px;">
+    <a href="index.html" class="mt-back-link">&larr; Back to Marvel Hub</a>
+  </div>
 
   <footer>
     <p>This is a fan-made, non-commercial website. Not affiliated with, endorsed by, or sponsored by Marvel or Disney.</p>
     <p>All characters, titles and artwork belong to their respective owners.</p>
   </footer>
 
-  <script src="countdown.js"></script>
+  <script>
+    (function () {
+      // Builds a list of generic episodes: eps(count, averageMinutes)
+      function eps(count, avg) {
+        return Array.from({ length: count }, (_, i) => ({
+          id: "e" + (i + 1),
+          title: "Episode " + (i + 1),
+          duration: avg
+        }));
+      }
+
+      const GROUP_META = {
+        abc: {
+          title: "Marvel ABC Series",
+          desc: "Agent Carter, Agents of S.H.I.E.L.D. and Inhumans."
+        },
+        ya: {
+          title: "Young Adult Series",
+          desc: "Cloak & Dagger (Freeform) and Runaways (Hulu)."
+        },
+        helstrom: {
+          title: "Helstrom",
+          desc: "The dark, supernatural Hulu series."
+        }
+      };
+
+      // To add a poster, put it in images/movie-poster/ using the file names below.
+      const TV_SERIES = [
+        {
+          id: "agents-of-shield",
+          title: "Agents of S.H.I.E.L.D.",
+          network: "ABC",
+          group: "abc",
+          date: "2013-09-24",
+          poster: "images/movie-poster/agents-of-shield.webp",
+          plot: "Phil Coulson leads a team of S.H.I.E.L.D. agents who protect the world from strange, superhuman and alien threats.",
+          seasons: [
+            { id: "s1", label: "Season 1", date: "2013-09-24", poster: "images/movie-poster/agents-of-shield-s1.webp",
+              plot: "Coulson assembles a new team after the Battle of New York while a rising threat called Centipede and a hidden HYDRA conspiracy close in.",
+              episodes: eps(22, 43) },
+            { id: "s2", label: "Season 2", date: "2014-09-23", poster: "images/movie-poster/agents-of-shield-s2.webp",
+              plot: "With S.H.I.E.L.D. in ruins, Coulson rebuilds the organization as a mysterious alien discovery and a new wave of powered people emerges.",
+              episodes: eps(22, 43) },
+            { id: "s3", label: "Season 3", date: "2015-09-29", poster: "images/movie-poster/agents-of-shield-s3.webp",
+              plot: "The team deals with the growing number of Inhumans and a dangerous ancient threat tied to a hidden alien world.",
+              episodes: eps(22, 43) },
+            { id: "s4", label: "Season 4", date: "2016-09-20", poster: "images/movie-poster/agents-of-shield-s4.webp",
+              plot: "Ghost Rider, robotic Life Model Decoys and a virtual world called the Framework put the team to the test.",
+              episodes: eps(22, 43) },
+            { id: "s5", label: "Season 5", date: "2017-12-01", poster: "images/movie-poster/agents-of-shield-s5.webp",
+              plot: "The team is thrown into the far future, then returns to fight to save the Earth from destruction.",
+              episodes: eps(22, 43) },
+            { id: "s6", label: "Season 6", date: "2019-05-10", poster: "images/movie-poster/agents-of-shield-s6.webp",
+              plot: "The agents face a deep-space mission, a dangerous new enemy and the fight to keep their team together.",
+              episodes: eps(13, 43) },
+            { id: "s7", label: "Season 7", date: "2020-06-27", poster: "images/movie-poster/agents-of-shield-s7.webp",
+              plot: "In the final season, the team travels through time to stop the Chronicoms from rewriting history.",
+              episodes: eps(13, 43) }
+          ]
+        },
+        {
+          id: "agent-carter",
+          title: "Agent Carter",
+          network: "ABC",
+          group: "abc",
+          date: "2015-01-06",
+          poster: "images/movie-poster/agent-carter.webp",
+          plot: "In 1946, Peggy Carter balances work at the Strategic Scientific Reserve with secret missions for Howard Stark in the post-war world.",
+          seasons: [
+            { id: "s1", label: "Season 1", date: "2015-01-06", poster: "images/movie-poster/agent-carter-s1.webp",
+              plot: "In New York, Peggy secretly helps Howard Stark clear his name while hiding her activities from her SSR colleagues.",
+              episodes: eps(8, 43) },
+            { id: "s2", label: "Season 2", date: "2016-01-19", poster: "images/movie-poster/agent-carter-s2.webp",
+              plot: "Peggy heads to Los Angeles in 1947 to investigate a mysterious substance known as Zero Matter and the people chasing it.",
+              episodes: eps(10, 43) }
+          ]
+        },
+        {
+          id: "inhumans",
+          title: "Inhumans",
+          network: "ABC",
+          group: "abc",
+          date: "2017-09-29",
+          poster: "images/movie-poster/inhumans.webp",
+          plot: "The Inhuman royal family, led by the silent king Black Bolt, is scattered to Hawaii after a coup in Attilan.",
+          seasons: [
+            { id: "s1", label: "Season 1", date: "2017-09-29", poster: "images/movie-poster/inhumans.webp",
+              plot: "After a coup by Maximus, the royal family escapes to Earth and must find each other and fight to reclaim their home.",
+              episodes: eps(8, 43) }
+          ]
+        },
+        {
+          id: "runaways",
+          title: "Runaways",
+          network: "Hulu",
+          group: "ya",
+          date: "2017-11-21",
+          poster: "images/movie-poster/runaways.webp",
+          plot: "Six teenagers discover that their parents belong to a secret criminal organization and decide to stop them.",
+          seasons: [
+            { id: "s1", label: "Season 1", date: "2017-11-21", poster: "images/movie-poster/runaways-s1.webp",
+              plot: "Six Los Angeles teens learn their parents are part of a secret group known as Pride, and the discovery changes their lives.",
+              episodes: eps(10, 48) },
+            { id: "s2", label: "Season 2", date: "2018-12-21", poster: "images/movie-poster/runaways-s2.webp",
+              plot: "The teens go on the run and try to stay one step ahead of Pride while dealing with the powers they have found.",
+              episodes: eps(13, 48) },
+            { id: "s3", label: "Season 3", date: "2019-12-13", poster: "images/movie-poster/runaways-s3.webp",
+              plot: "In the final season, the Runaways face new threats, including Morgan le Fay, as the series comes to a close.",
+              episodes: eps(10, 48) }
+          ]
+        },
+        {
+          id: "cloak-and-dagger",
+          title: "Cloak & Dagger",
+          network: "Freeform",
+          group: "ya",
+          date: "2018-06-07",
+          poster: "images/movie-poster/cloak-and-dagger.webp",
+          plot: "Two teenagers from different backgrounds, Tandy Bowen and Tyrone Johnson, find that their powers are linked as they navigate life in New Orleans.",
+          seasons: [
+            { id: "s1", label: "Season 1", date: "2018-06-07", poster: "images/movie-poster/cloak-and-dagger-s1.webp",
+              plot: "Tandy and Tyrone, strangers brought together by a shared past, develop powers that complement each other in New Orleans.",
+              episodes: eps(10, 45) },
+            { id: "s2", label: "Season 2", date: "2019-04-04", poster: "images/movie-poster/cloak-and-dagger-s2.webp",
+              plot: "Tandy and Tyrone keep learning to control their powers as new threats emerge in New Orleans.",
+              episodes: eps(10, 45) }
+          ]
+        },
+        {
+          id: "helstrom",
+          title: "Helstrom",
+          network: "Hulu",
+          group: "helstrom",
+          date: "2020-10-16",
+          poster: "images/movie-poster/helstrom.webp",
+          plot: "Siblings Daimon and Ana Helstrom, children of a powerful serial killer, hunt down the world's darkest evils.",
+          seasons: [
+            { id: "s1", label: "Season 1", date: "2020-10-16", poster: "images/movie-poster/helstrom.webp",
+              plot: "Daimon, a spiritual exorcist, and Ana, an expert on the dark side of humanity, face a mysterious threat tied to their family's past.",
+              episodes: eps(10, 45) }
+          ]
+        }
+      ];
+
+      // Compute runtimes and release order
+      TV_SERIES.forEach(series => {
+        series.seasons.forEach(s => {
+          s.runtime = s.episodes.reduce((sum, ep) => sum + ep.duration, 0);
+        });
+        series.runtime = series.seasons.reduce((sum, s) => sum + s.runtime, 0);
+      });
+      [...TV_SERIES].sort((a, b) => a.date.localeCompare(b.date))
+        .forEach((series, i) => { series.releaseOrder = i + 1; });
+
+      const STORAGE_KEY = "marvelHubTvWatched";
+      const EPISODE_STORAGE_KEY = "marvelHubTvEpisodes";
+      let watchedIds = loadWatched();
+      let episodeMap = loadEpisodeMap();
+      let activeGroup = "all";
+      let activeDrawerSeriesId = null;
+
+      function loadWatched() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return new Set(Array.isArray(raw) ? raw : []);
+        } catch { return new Set(); }
+      }
+      function saveWatched() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...watchedIds])); }
+        catch (err) { console.warn("Unable to save TV watch progress:", err); }
+      }
+      function loadEpisodeMap() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(EPISODE_STORAGE_KEY) || "{}");
+          return raw && typeof raw === "object" ? raw : {};
+        } catch { return {}; }
+      }
+      function saveEpisodeMap() {
+        try { localStorage.setItem(EPISODE_STORAGE_KEY, JSON.stringify(episodeMap)); }
+        catch (err) { console.warn("Unable to save TV episode progress:", err); }
+      }
+
+      function epKey(seriesId, seasonId) { return `${seriesId}__${seasonId}`; }
+
+      function getWatchedEpisodeIds(seriesId, season) {
+        const saved = Array.isArray(episodeMap[epKey(seriesId, season.id)])
+          ? episodeMap[epKey(seriesId, season.id)] : [];
+        const valid = new Set(season.episodes.map(e => e.id));
+        return saved.filter(id => valid.has(id));
+      }
+      function isSeasonWatched(seriesId, season) {
+        return season.episodes.length > 0 &&
+          getWatchedEpisodeIds(seriesId, season).length === season.episodes.length;
+      }
+      function getSeasonWatchedRuntime(seriesId, season) {
+        const checked = new Set(getWatchedEpisodeIds(seriesId, season));
+        return season.episodes.filter(ep => checked.has(ep.id))
+          .reduce((sum, ep) => sum + ep.duration, 0);
+      }
+      function getSeriesEpisodeCounts(series) {
+        let total = 0, watched = 0;
+        series.seasons.forEach(s => {
+          total += s.episodes.length;
+          watched += getWatchedEpisodeIds(series.id, s).length;
+        });
+        return { total, watched };
+      }
+      function getSeriesStatus(series) {
+        const { total, watched } = getSeriesEpisodeCounts(series);
+        if (watched === 0) return "unwatched";
+        return watched === total ? "watched" : "in-progress";
+      }
+      function getWatchedSeasonsCount(series) {
+        return series.seasons.filter(s => isSeasonWatched(series.id, s)).length;
+      }
+      function syncSeriesWatchedFlag(series) {
+        if (getSeriesStatus(series) === "watched") watchedIds.add(series.id);
+        else watchedIds.delete(series.id);
+        saveWatched();
+      }
+      function getSearchText(series) {
+        const parts = [series.title, series.network, series.plot];
+        series.seasons.forEach(s => parts.push(s.label, s.plot));
+        return parts.join(" ").toLowerCase();
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function formatRuntime(mins) {
+        return `${Math.floor(mins / 60)}h ${mins % 60}m`;
+      }
+      function formatDate(dateStr) {
+        const d = new Date(dateStr + "T00:00:00");
+        if (Number.isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      const tabsEl = document.getElementById("mt-tabs");
+      const searchEl = document.getElementById("mt-search");
+      const statusEl = document.getElementById("mt-status");
+      const sortEl = document.getElementById("mt-sort");
+      const resetEl = document.getElementById("mt-reset");
+      const containerEl = document.getElementById("mt-container");
+      const emptyEl = document.getElementById("mt-empty");
+      const countLabelEl = document.getElementById("mt-count-label");
+      const drawerBackdropEl = document.getElementById("season-drawer-backdrop");
+      const drawerEl = document.getElementById("season-drawer");
+      const drawerTitleEl = document.getElementById("drawer-series-title");
+      const drawerDescEl = document.getElementById("drawer-series-desc");
+      const drawerBodyEl = document.getElementById("drawer-body");
+      const modalEl = document.getElementById("modal");
+      const modalContentEl = document.getElementById("modal-content");
+
+      function updateCounts() {
+        document.getElementById("count-all").textContent = TV_SERIES.length;
+        ["abc", "ya", "helstrom"].forEach(g => {
+          document.getElementById(`count-${g}`).textContent =
+            TV_SERIES.filter(s => s.group === g).length;
+        });
+
+        let totalEps = 0, watchedEps = 0, totalMins = 0, watchedMins = 0;
+        TV_SERIES.forEach(series => {
+          series.seasons.forEach(season => {
+            totalEps += season.episodes.length;
+            watchedEps += getWatchedEpisodeIds(series.id, season).length;
+            totalMins += season.runtime;
+            watchedMins += getSeasonWatchedRuntime(series.id, season);
+          });
+        });
+        const pct = totalEps ? Math.round((watchedEps / totalEps) * 100) : 0;
+
+        document.getElementById("mt-percent").textContent = `${pct}%`;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+        document.getElementById("mt-track").setAttribute("aria-valuenow", pct);
+        document.getElementById("mt-watched-time").textContent = formatRuntime(watchedMins);
+        document.getElementById("mt-total-time").textContent = formatRuntime(totalMins);
+        document.getElementById("mt-watched-eps").textContent = watchedEps;
+        document.getElementById("mt-total-eps").textContent = totalEps;
+      }
+
+      function cardHTML(series) {
+        const status = getSeriesStatus(series);
+        const { total, watched } = getSeriesEpisodeCounts(series);
+        const seasonCount = series.seasons.length;
+
+        let statusBadge = "";
+        if (status === "watched") {
+          statusBadge = `<span class="watched-tag">&#10003; Watched</span>`;
+        } else if (status === "in-progress") {
+          statusBadge = `<span class="watched-tag partial-tag">${watched}/${total} eps</span>`;
+        }
+
+        return `
+          <button class="mt-card" type="button" data-id="${esc(series.id)}" aria-label="View seasons for ${esc(series.title)}">
+            <div class="mt-card-top">
+              <div class="placeholder">
+                <span>${esc(series.title)}</span>
+                <small>${esc(series.date.slice(0, 4))}</small>
+              </div>
+              <img src="${esc(series.poster)}" alt="${esc(series.title)} poster" loading="lazy" onerror="this.remove()">
+              <span class="mt-order-badge">#${series.releaseOrder}</span>
+              <span class="mt-network-badge">${esc(series.network)}</span>
+            </div>
+            <div class="mt-card-body">
+              <h3>${esc(series.title)}</h3>
+              <div class="mt-card-meta">${esc(formatDate(series.date))} &bull; ${total} Episodes &bull; ${formatRuntime(series.runtime)}</div>
+              <div class="mt-tags">
+                <span class="mt-series-pill">${seasonCount} ${seasonCount === 1 ? "Season" : "Seasons"} &rarr;</span>
+                ${statusBadge}
+              </div>
+            </div>
+          </button>
+        `;
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const status = statusEl.value;
+        const sort = sortEl.value;
+
+        const filtered = TV_SERIES.filter(series => {
+          if (activeGroup !== "all" && series.group !== activeGroup) return false;
+          if (status !== "all" && getSeriesStatus(series) !== status) return false;
+          if (q && !getSearchText(series).includes(q)) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (sort === "az") return a.title.localeCompare(b.title);
+          return a.date.localeCompare(b.date);
+        });
+
+        countLabelEl.textContent = `Showing ${filtered.length} of ${TV_SERIES.length} Marvel television series`;
+
+        if (filtered.length === 0) {
+          containerEl.innerHTML = "";
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+
+        const groupKeys = ["abc", "ya", "helstrom"];
+        containerEl.innerHTML = groupKeys.map(key => {
+          const group = filtered.filter(s => s.group === key);
+          if (!group.length) return "";
+          const meta = GROUP_META[key];
+          return `
+            <section class="mt-group-block">
+              <div class="mt-group-header">
+                <div>
+                  <h2>${esc(meta.title)}</h2>
+                  <p>${esc(meta.desc)}</p>
+                </div>
+                <span class="saga-pill">${group.length} ${group.length === 1 ? "Series" : "Series"}</span>
+              </div>
+              <div class="mt-grid">${group.map(cardHTML).join("")}</div>
+            </section>
+          `;
+        }).join("");
+      }
+
+      function syncSeasonDrawerUI(seriesId) {
+        const series = TV_SERIES.find(t => t.id === seriesId);
+        if (!series) return;
+        series.seasons.forEach(s => {
+          const card = drawerBodyEl.querySelector(
+            `.mt-season-poster-card[data-series-id="${CSS.escape(seriesId)}"][data-season-id="${CSS.escape(s.id)}"]`
+          );
+          if (!card) return;
+          const checked = getWatchedEpisodeIds(series.id, s).length;
+          const total = s.episodes.length;
+          const pct = total ? Math.round((checked / total) * 100) : 0;
+          const subs = card.querySelectorAll(".mt-season-poster-sub");
+          if (subs[2]) {
+            subs[2].innerHTML = checked === total && total > 0
+              ? "&#10003; Completed" : `${checked}/${total} Episodes (${pct}%)`;
+          }
+          const bar = card.querySelector(".mt-mini-progress > div");
+          if (bar) bar.style.width = `${pct}%`;
+        });
+      }
+
+      function openSeasonDrawer(seriesId) {
+        const series = TV_SERIES.find(t => t.id === seriesId);
+        if (!series) return;
+        activeDrawerSeriesId = seriesId;
+
+        drawerTitleEl.textContent = `${series.title} (${series.network}, ${series.date.slice(0, 4)})`;
+        drawerDescEl.textContent = series.plot;
+
+        drawerBodyEl.innerHTML = `
+          <div class="mt-season-poster-grid">
+            ${series.seasons.map((s, idx) => {
+              const checked = getWatchedEpisodeIds(series.id, s).length;
+              const total = s.episodes.length;
+              const pct = total ? Math.round((checked / total) * 100) : 0;
+              const done = checked === total && total > 0;
+              return `
+                <button class="mt-season-poster-card" type="button"
+                  data-series-id="${esc(series.id)}" data-season-id="${esc(s.id)}"
+                  aria-label="Open ${esc(series.title)} ${esc(s.label)}">
+                  <div class="mt-season-poster-top">
+                    <div class="placeholder">
+                      <span>${esc(series.title)}</span>
+                      <small>${esc(s.label)}</small>
+                    </div>
+                    <img src="${esc(s.poster || series.poster)}" alt="${esc(series.title)} ${esc(s.label)} poster" loading="lazy" onerror="this.remove()">
+                    <span class="mt-season-badge">S${idx + 1}</span>
+                  </div>
+                  <div class="mt-season-poster-info">
+                    <h3>${esc(s.label)}</h3>
+                    <div class="mt-season-poster-sub">Released: ${esc(formatDate(s.date))}</div>
+                    <div class="mt-season-poster-sub">${total} Episodes &bull; ${formatRuntime(s.runtime)}</div>
+                    <div class="mt-season-poster-sub">${done ? "&#10003; Completed" : `${checked}/${total} Episodes (${pct}%)`}</div>
+                    <div class="mt-mini-progress"><div style="width: ${pct}%;"></div></div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        drawerEl.hidden = false;
+        drawerBackdropEl.classList.add("open");
+        requestAnimationFrame(() => drawerEl.classList.add("open"));
+      }
+
+      function closeSeasonDrawer() {
+        drawerEl.classList.remove("open");
+        drawerBackdropEl.classList.remove("open");
+        activeDrawerSeriesId = null;
+        setTimeout(() => {
+          if (!drawerEl.classList.contains("open")) drawerEl.hidden = true;
+        }, 340);
+      }
+
+      function syncSeasonModalUI(series, season) {
+        const watchedEpIds = new Set(getWatchedEpisodeIds(series.id, season));
+        const total = season.episodes.length;
+        const checked = watchedEpIds.size;
+        const pct = total ? Math.round((checked / total) * 100) : 0;
+        const allWatched = total > 0 && checked === total;
+
+        const label = document.getElementById("season-ep-progress-label");
+        const pctEl = document.getElementById("season-ep-progress-pct");
+        const fill = document.getElementById("season-ep-fill");
+        const heading = document.getElementById("season-ep-heading");
+        const toggle = document.getElementById("mt-season-mark-toggle");
+
+        if (label) label.textContent = `Episode Watch Progress: ${checked} / ${total}`;
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (fill) fill.style.width = `${pct}%`;
+        if (heading) heading.textContent = `Episodes (${checked}/${total} Watched)`;
+        if (toggle) toggle.textContent = allWatched ? "Undo Watched" : "Mark Season as Watched";
+
+        modalContentEl.querySelectorAll(".mt-ep-checkbox").forEach(cb => {
+          cb.checked = watchedEpIds.has(cb.dataset.epId);
+        });
+      }
+
+      function openSeasonModal(seriesId, seasonId) {
+        const series = TV_SERIES.find(t => t.id === seriesId);
+        if (!series) return;
+        const season = series.seasons.find(s => s.id === seasonId);
+        if (!season) return;
+
+        const watchedEpIds = new Set(getWatchedEpisodeIds(seriesId, season));
+        const total = season.episodes.length;
+        const checked = watchedEpIds.size;
+        const pct = total ? Math.round((checked / total) * 100) : 0;
+        const allWatched = total > 0 && checked === total;
+        const seasonNo = series.seasons.indexOf(season) + 1;
+
+        modalContentEl.innerHTML = `
+          <div class="detail mt-detail-box">
+            <div class="poster">
+              <div class="placeholder">${esc(series.title)} — ${esc(season.label)}</div>
+              <img src="${esc(season.poster || series.poster)}" alt="${esc(series.title)} ${esc(season.label)} poster" onerror="this.remove()">
+            </div>
+            <div class="detail-text">
+              <h2 id="modal-title">${esc(series.title)} &mdash; ${esc(season.label)}</h2>
+              <p class="meta">${esc(series.network)} &bull; Released ${esc(formatDate(season.date))} &bull; Season ${seasonNo} &bull; ${total} Episodes &bull; ${formatRuntime(season.runtime)}</p>
+              <h4>Season Overview</h4>
+              <p>${esc(season.plot)}</p>
+
+              <div class="mt-ep-progress-box">
+                <div class="mt-ep-progress-head">
+                  <span id="season-ep-progress-label">Episode Watch Progress: ${checked} / ${total}</span>
+                  <span id="season-ep-progress-pct">${pct}%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="season-ep-fill" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+
+              <h4 id="season-ep-heading">Episodes (${checked}/${total} Watched)</h4>
+              <div class="mt-ep-list">
+                ${season.episodes.map(ep => `
+                  <label class="mt-ep-row">
+                    <span class="mt-ep-left">
+                      <input type="checkbox" class="mt-ep-checkbox"
+                        data-series-id="${esc(seriesId)}" data-season-id="${esc(seasonId)}"
+                        data-ep-id="${esc(ep.id)}" ${watchedEpIds.has(ep.id) ? "checked" : ""}>
+                      <span class="mt-ep-title">${esc(ep.title)}</span>
+                    </span>
+                    <span class="mt-ep-dur">~${esc(ep.duration)} m</span>
+                  </label>
+                `).join("")}
+              </div>
+
+              <div class="mt-modal-actions">
+                <button class="btn watched-toggle" id="mt-season-mark-toggle" type="button"
+                  data-series-id="${esc(seriesId)}" data-season-id="${esc(seasonId)}">
+                  ${allWatched ? "Undo Watched" : "Mark Season as Watched"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        modalEl.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modalEl.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      function refreshAfterChange(series, season) {
+        syncSeriesWatchedFlag(series);
+        updateCounts();
+        render();
+        if (activeDrawerSeriesId === series.id) syncSeasonDrawerUI(series.id);
+        syncSeasonModalUI(series, season);
+      }
+
+      tabsEl.addEventListener("click", e => {
+        const btn = e.target.closest(".mt-tab");
+        if (!btn) return;
+        activeGroup = btn.dataset.group;
+        tabsEl.querySelectorAll(".mt-tab").forEach(t => t.classList.toggle("active", t === btn));
+        render();
+      });
+
+      searchEl.addEventListener("input", render);
+      statusEl.addEventListener("change", render);
+      sortEl.addEventListener("change", render);
+
+      resetEl.addEventListener("click", () => {
+        activeGroup = "all";
+        tabsEl.querySelectorAll(".mt-tab").forEach(t => t.classList.toggle("active", t.dataset.group === "all"));
+        searchEl.value = "";
+        statusEl.value = "all";
+        sortEl.value = "release";
+        render();
+      });
+
+      containerEl.addEventListener("click", e => {
+        const card = e.target.closest(".mt-card");
+        if (!card) return;
+        const series = TV_SERIES.find(t => t.id === card.dataset.id);
+        if (!series) return;
+        // A series with a single season skips the drawer and opens the episodes directly
+        if (series.seasons.length === 1) openSeasonModal(series.id, series.seasons[0].id);
+        else openSeasonDrawer(series.id);
+      });
+
+      drawerBodyEl.addEventListener("click", e => {
+        const sCard = e.target.closest(".mt-season-poster-card");
+        if (!sCard) return;
+        openSeasonModal(sCard.dataset.seriesId, sCard.dataset.seasonId);
+      });
+
+      document.getElementById("drawer-close").addEventListener("click", closeSeasonDrawer);
+      drawerBackdropEl.addEventListener("click", closeSeasonDrawer);
+
+      modalContentEl.addEventListener("change", e => {
+        const cb = e.target.closest(".mt-ep-checkbox");
+        if (!cb) return;
+        const series = TV_SERIES.find(t => t.id === cb.dataset.seriesId);
+        const season = series ? series.seasons.find(s => s.id === cb.dataset.seasonId) : null;
+        if (!series || !season) return;
+
+        const current = new Set(getWatchedEpisodeIds(series.id, season));
+        if (cb.checked) current.add(cb.dataset.epId);
+        else current.delete(cb.dataset.epId);
+
+        episodeMap[epKey(series.id, season.id)] = [...current];
+        saveEpisodeMap();
+        refreshAfterChange(series, season);
+      });
+
+      modalContentEl.addEventListener("click", e => {
+        const toggle = e.target.closest("#mt-season-mark-toggle");
+        if (!toggle) return;
+        const series = TV_SERIES.find(t => t.id === toggle.dataset.seriesId);
+        const season = series ? series.seasons.find(s => s.id === toggle.dataset.seasonId) : null;
+        if (!series || !season) return;
+
+        const allDone = isSeasonWatched(series.id, season);
+        episodeMap[epKey(series.id, season.id)] = allDone ? [] : season.episodes.map(ep => ep.id);
+        saveEpisodeMap();
+        refreshAfterChange(series, season);
+      });
+
+      document.getElementById("close").addEventListener("click", closeModal);
+      modalEl.addEventListener("click", e => { if (e.target === modalEl) closeModal(); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (!modalEl.hidden) closeModal();
+          else if (drawerEl.classList.contains("open")) closeSeasonDrawer();
+        }
+      });
+
+      updateCounts();
+      render();
+    })();
+  </script>
+
   <!-- Mjolnir Top-to-Bottom Bolt Strike (2-3 Bold Bolts) on Click -->
   <script>
     (function () {
@@ -346,7 +1361,7 @@
       }
 
       function spawnMjolnirBolts(x, y) {
-        const boltCount = 2 + Math.floor(Math.random() * 2); // 2 or 3 bolts
+        const boltCount = 2 + Math.floor(Math.random() * 2);
 
         for (let i = 0; i < boltCount; i++) {
           const offsetX = i === 0 ? 0 : (Math.random() - 0.5) * 90;
@@ -401,25 +1416,18 @@
       }
 
       let tapStart = null;
-      const TAP_MOVE_THRESHOLD = 10; // px — ignore scrolling/sliding gestures on touch devices
+      const TAP_MOVE_THRESHOLD = 10;
 
       document.addEventListener("pointerdown", e => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        tapStart = {
-          id: e.pointerId,
-          x: e.clientX,
-          y: e.clientY,
-          time: performance.now()
-        };
+        tapStart = { id: e.pointerId, x: e.clientX, y: e.clientY, time: performance.now() };
       }, { passive: true });
 
       document.addEventListener("pointermove", e => {
         if (!tapStart || e.pointerId !== tapStart.id) return;
         const dx = Math.abs(e.clientX - tapStart.x);
         const dy = Math.abs(e.clientY - tapStart.y);
-        if (dx > TAP_MOVE_THRESHOLD || dy > TAP_MOVE_THRESHOLD) {
-          tapStart = null; // User is sliding/scrolling, cancel bolt
-        }
+        if (dx > TAP_MOVE_THRESHOLD || dy > TAP_MOVE_THRESHOLD) tapStart = null;
       }, { passive: true });
 
       document.addEventListener("pointerup", e => {
@@ -434,9 +1442,7 @@
         }
       }, { passive: true });
 
-      document.addEventListener("pointercancel", () => {
-        tapStart = null;
-      }, { passive: true });
+      document.addEventListener("pointercancel", () => { tapStart = null; }, { passive: true });
     })();
   </script>
 
