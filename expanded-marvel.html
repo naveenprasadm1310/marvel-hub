@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete Expanded Marvel guide — Spider-Man Trilogy, Sony's Spider-Man Universe & Spider-Noir, Fantastic Four, Blade, Ghost Rider Duology, Punisher Trilogy, Solo Films, and Animated Series.">
+  <title>Expanded Marvel Universe | Marvel Hub</title>
+  <link rel="icon" type="image/jpg" href="images/favicon/spidey.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cursor.css">
+<style>
+    /* ---------- X-Men Universe Page Specific Styles ---------- */
+    .em-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .em-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #35353b;
+      background: rgba(24, 24, 28, 0.85);
+      color: #f2f2f2;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .em-back-link:hover {
+      border-color: var(--red);
+      background: #25252b;
+      transform: translateX(-2px);
+    }
+
+    .em-nav-brand {
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 1.05rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .em-nav-brand span {
+      background: var(--red);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .em-hero {
+      text-align: center;
+      padding: 26px 16px 24px;
+      background: transparent;
+    }
+
+    .em-eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(230, 36, 41, 0.18);
+      border: 1px solid rgba(230, 36, 41, 0.45);
+      color: #ff8a8e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .em-hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .em-hero h1 span {
+      background: var(--red);
+      color: #fff;
+      padding: 0 12px;
+      border-radius: 6px;
+    }
+
+    .em-hero p {
+      max-width: 700px;
+      margin: 12px auto 0;
+      color: #d4d4dc;
+      font-size: 1rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Era Filter Tabs */
+    .em-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 1240px;
+      margin: 10px auto 12px;
+      padding: 0 16px;
+    }
+
+    .em-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid #35353c;
+      background: rgba(22, 22, 26, 0.88);
+      color: #d4d4d8;
+      font-size: 0.9rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .em-tab:hover {
+      border-color: var(--red);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .em-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .em-tab-count {
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.78rem;
+    }
+
+    /* Controls Bar */
+    .em-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(12, 12, 15, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 15;
+    }
+
+    .em-controls input,
+    .em-controls select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #333338;
+      background: #1b1b1e;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .em-controls input {
+      flex: 1 1 240px;
+      max-width: 380px;
+    }
+
+    .em-controls select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f2f2f2' d='M2.2 4.2a.75.75 0 0 1 1.06 0L6 6.94l2.74-2.74a.75.75 0 1 1 1.06 1.06L6.53 8.53a.75.75 0 0 1-1.06 0L2.2 5.26a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px 12px;
+    }
+
+    /* Watch Progress Box */
+    .em-progress {
+      max-width: 1204px;
+      margin: 20px auto 10px;
+      padding: 18px 20px;
+      background: rgba(22, 22, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .em-main {
+      max-width: 1240px;
+      margin: 10px auto 40px;
+      padding: 0 18px;
+    }
+
+    .em-era-block {
+      margin-top: 28px;
+    }
+
+    .em-era-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, rgba(230, 36, 41, 0.2), rgba(20, 20, 24, 0.88));
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    .em-era-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: 0.4px;
+    }
+
+    .em-era-header p {
+      margin: 3px 0 0;
+      color: #c2c2ca;
+      font-size: 0.88rem;
+    }
+
+    .em-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .em-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(22, 22, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .em-card:hover,
+    .em-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: 0 10px 26px rgba(230, 36, 41, 0.32);
+      outline: none;
+    }
+
+    .em-card-top {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: linear-gradient(155deg, #3a0b0d, #141418);
+    }
+
+    .em-card-top .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #f2f2f2;
+      gap: 8px;
+    }
+
+    .em-card-top .placeholder small {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ff8a8e;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .em-card-top img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .em-order-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      z-index: 1;
+    }
+
+    .em-timeline-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e4e4e7;
+      font-size: 0.7rem;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    .em-card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .em-card-body h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .em-card-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .em-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .em-series-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.42);
+    }
+
+    /* ---------- Right Slide-In Season Posters Drawer ---------- */
+    .em-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .em-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .em-season-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(740px, 96vw);
+      background: linear-gradient(165deg, #1b1b21, #101014);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.75);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .em-season-drawer.open {
+      transform: translateX(0);
+    }
+
+    .em-drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      background: rgba(20, 20, 25, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+
+    .em-drawer-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .em-drawer-header p {
+      margin: 6px 0 0;
+      color: #c4c4ce;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .em-drawer-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .em-drawer-close:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .em-drawer-body {
+      padding: 20px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .em-season-poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 16px;
+    }
+
+    .em-season-poster-card {
+      display: flex;
+      flex-direction: column;
+      background: rgba(28, 28, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .em-season-poster-card:hover,
+    .em-season-poster-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: var(--red);
+      box-shadow: 0 12px 28px rgba(230, 36, 41, 0.34);
+      outline: none;
+    }
+
+    .em-season-poster-top {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: linear-gradient(155deg, #320b12, #141419);
+    }
+
+    .em-season-poster-top .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .em-season-poster-top .placeholder small {
+      font-size: 0.76rem;
+      color: #ff9a9e;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .em-season-poster-top img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .em-season-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      z-index: 1;
+    }
+
+    .em-season-poster-info {
+      padding: 12px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .em-season-poster-info h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .em-season-poster-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .em-mini-progress {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .em-mini-progress > div {
+      height: 100%;
+      background: var(--red);
+      transition: width 0.25s ease;
+    }
+
+    /* ---------- Episode Popup Modal Styles ---------- */
+    .em-detail-box h4 {
+      margin: 14px 0 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ff7b7f;
+    }
+
+    .em-detail-box p {
+      margin: 0;
+      color: #e4e4e7;
+    }
+
+    .em-ep-progress-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .em-ep-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .em-ep-progress-box .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #season-ep-fill {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), #ff5257);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .em-ep-list {
+      overflow-anchor: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .em-ep-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .em-ep-row:hover {
+      border-color: var(--red);
+      background: rgba(230, 36, 41, 0.08);
+    }
+
+    .em-ep-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .em-ep-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--red);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .em-ep-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f4f4f6;
+    }
+
+    .em-ep-dur {
+      font-size: 0.8rem;
+      color: #b4b4be;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .em-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .em-modal-actions .watched-toggle {
+      margin-top: 0;
+    }
+
+    @media (max-width: 1240px) {
+      .em-progress {
+        margin-left: 18px;
+        margin-right: 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .em-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .em-progress {
+        margin: 14px 12px;
+        padding: 14px;
+      }
+      .em-season-poster-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+  </style>
+  <style>
+    .em-ott-placeholder {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: #b8b8c4;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="em-top-nav" aria-label="Primary navigation">
+    <a href="index.html" class="em-back-link">&larr; Back to Marvel Hub</a>
+    <a href="index.html" class="em-nav-brand">MARVEL <span>HUB</span></a>
+  </nav>
+
+  <header class="em-hero">
+    <span class="em-eyebrow">Multiverse &amp; Legacy</span>
+    <h1>Expanded <span>Marvel</span></h1>
+    <p>Spider-Man Trilogy, Amazing Spider-Man, Spider-Verse, Sony's Spider-Man Universe (with Spider-Noir), Fantastic Four, Blade, Ghost Rider Duology, Punisher Trilogy, Solo Marvel Films, and Animated Series.</p>
+  </header>
+
+  <!-- Category Navigation Tabs -->
+  <nav class="em-tabs" id="em-tabs" aria-label="Filter by Expanded Marvel Category">
+    <button class="em-tab active" type="button" data-cat="all">
+      All Titles <span class="em-tab-count" id="count-all">0</span>
+    </button>
+    <button class="em-tab" type="button" data-cat="spiderman">
+      Spider-Man &amp; Spider-Verse <span class="em-tab-count" id="count-spiderman">0</span>
+    </button>
+    <button class="em-tab" type="button" data-cat="ssu">
+      Sony's Spider-Man Universe <span class="em-tab-count" id="count-ssu">0</span>
+    </button>
+    <button class="em-tab" type="button" data-cat="fantastic4">
+      Fantastic Four <span class="em-tab-count" id="count-fantastic4">0</span>
+    </button>
+    <button class="em-tab" type="button" data-cat="blade">
+      Blade Trilogy &amp; Series <span class="em-tab-count" id="count-blade">0</span>
+    </button>
+    <button class="em-tab" type="button" data-cat="ghostrider">
+      Ghost Rider Duology <span class="em-tab-count" id="count-ghostrider">0</span>
+    </button>
+    <button class="em-tab" type="button" data-cat="punisher">
+      Punisher Trilogy <span class="em-tab-count" id="count-punisher">0</span>
+    </button>
+    <button class="em-tab" type="button" data-cat="solo">
+      Solo Movies <span class="em-tab-count" id="count-solo">0</span>
+    </button>
+    <button class="em-tab" type="button" data-cat="animated">
+      Animated Series <span class="em-tab-count" id="count-animated">0</span>
+    </button>
+  </nav>
+
+  <!-- Search, OTT, Status & Sort Controls -->
+  <section class="em-controls" aria-label="Filter Expanded Marvel titles">
+    <input id="em-search" type="search" placeholder="Search title, universe, or plot...">
+
+    <select id="em-platform" aria-label="Filter by streaming platform">
+      <option value="all">All Platforms</option>
+      <option value="jiohotstar">JioHotstar</option>
+      <option value="netflix">Netflix</option>
+      <option value="primevideo">Prime Video</option>
+      <option value="sonyliv">SonyLIV</option>
+      <option value="appletv">Apple TV</option>
+    </select>
+
+    <select id="em-status" aria-label="Filter by watch status">
+      <option value="all">All Status</option>
+      <option value="watched">Watched</option>
+      <option value="unwatched">Unwatched</option>
+    </select>
+
+    <select id="em-sort" aria-label="Sort Expanded Marvel titles">
+      <option value="release">Release Order (1986 – Present)</option>
+      <option value="year-desc">Newest First</option>
+      <option value="az">Title A–Z</option>
+    </select>
+
+    <button id="em-reset" class="control-btn" type="button">Reset</button>
+  </section>
+
+  <!-- Personal Watch Progress -->
+  <section class="em-progress" aria-label="Expanded Marvel watch progress">
+    <div class="progress-heading">
+      <h2>Your Expanded Marvel Watch Progress</h2>
+      <span id="em-percent">0%</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Expanded Marvel watch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="em-track">
+      <div id="progress-fill"></div>
+    </div>
+    <div class="progress-stats">
+      <span><strong id="em-watched-time">0h 0m</strong> watched</span>
+      <span><strong id="em-total-time">0h 0m</strong> total runtime</span>
+      <span><strong id="em-watched-count">0</strong> / <strong id="em-total-count">0</strong> titles watched</span>
+    </div>
+  </section>
+
+  <p id="em-count-label" class="count"></p>
+
+  <main class="em-main" id="em-container"></main>
+
+  <p id="em-empty" class="empty" hidden>No Expanded Marvel titles match your search or filter. Click Reset to view all.</p>
+
+  <!-- Slide-In Right Drawer for Series Seasons -->
+  <div id="season-drawer-backdrop" class="em-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="season-drawer" class="em-season-drawer" aria-modal="true" aria-labelledby="drawer-series-title" hidden>
+    <div class="em-drawer-header">
+      <div>
+        <h2 id="drawer-series-title">Series Seasons</h2>
+        <p id="drawer-series-desc"></p>
+      </div>
+      <button id="drawer-close" class="em-drawer-close" type="button" aria-label="Close seasons panel">&times;</button>
+    </div>
+    <div id="drawer-body" class="em-drawer-body"></div>
+  </aside>
+
+  <!-- Details / Season Episode Modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="close" class="close" type="button" aria-label="Close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>This is a fan-made, non-commercial website. Not affiliated with, endorsed by, or sponsored by Marvel, Sony, or Disney.</p>
+    <p>All characters, titles and artwork belong to their respective owners.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const PLATFORM_INFO = {
+        jiohotstar: { name: "JioHotstar", logo: "images/ott/jiohotstar.png", defaultUrl: "https://www.hotstar.com/in" },
+        netflix: { name: "Netflix", logo: "images/ott/netflix.png", defaultUrl: "https://www.netflix.com" },
+        primevideo: { name: "Prime Video", logo: "images/ott/primevideo.webp", defaultUrl: "https://www.primevideo.com" },
+        sonyliv: { name: "SonyLIV", logo: "images/ott/sonyliv.png", defaultUrl: "https://www.sonyliv.com" },
+        appletv: { name: "Apple TV", logo: "images/ott/apple.png", defaultUrl: "https://tv.apple.com" }
+      };
+
+      function normalizePlatformEntry(entry) {
+        if (!entry) return null;
+        if (typeof entry === "string") {
+          const raw = entry.trim();
+          const isUrl = /^https?:\/\//i.test(raw);
+          const lower = raw.toLowerCase();
+          let id = "";
+          if (lower.includes("hotstar")) id = "jiohotstar";
+          else if (lower.includes("netflix")) id = "netflix";
+          else if (lower.includes("prime") || lower.includes("amazon")) id = "primevideo";
+          else if (lower.includes("sonyliv") || lower.includes("sony liv")) id = "sonyliv";
+          else if (lower.includes("apple")) id = "appletv";
+          if (!id || !PLATFORM_INFO[id]) return null;
+          return { id, url: isUrl ? raw : PLATFORM_INFO[id].defaultUrl };
+        }
+        if (typeof entry === "object" && entry.id && PLATFORM_INFO[entry.id]) {
+          return {
+            id: entry.id,
+            url: entry.url || PLATFORM_INFO[entry.id].defaultUrl
+          };
+        }
+        return null;
+      }
+
+      const EXPANDED_TITLES = [
+        {
+          id: "spider-man-2002",
+          title: "Spider-Man",
+          releaseYear: 2002,
+          releaseDate: "May 3, 2002",
+          releaseOrder: 6,
+          chronoOrder: 6,
+          inUniverseYear: "2002 (Earth-96283)",
+          category: "spiderman",
+          runtime: 121,
+          poster: "images/movie-poster/spider-man-2002.webp",
+          platforms: [],
+          plot: "After being bitten by a genetically altered spider, shy high-school student Peter Parker gains arachnid abilities and becomes Spider-Man to face the ruthless Green Goblin."
+        },
+        {
+          id: "spider-man-2-2004",
+          title: "Spider-Man 2",
+          releaseYear: 2004,
+          releaseDate: "Jun 30, 2004",
+          releaseOrder: 10,
+          chronoOrder: 10,
+          inUniverseYear: "2004 (Earth-96283)",
+          category: "spiderman",
+          runtime: 127,
+          poster: "images/movie-poster/spider-man-2.webp",
+          platforms: [],
+          plot: "Struggling to balance his personal life with his duties as Spider-Man, Peter Parker must stop brilliant scientist Dr. Otto Octavius after a fusion experiment turns him into Doctor Octopus."
+        },
+        {
+          id: "spider-man-3-2007",
+          title: "Spider-Man 3",
+          releaseYear: 2007,
+          releaseDate: "May 4, 2007",
+          releaseOrder: 15,
+          chronoOrder: 15,
+          inUniverseYear: "2007 (Earth-96283)",
+          category: "spiderman",
+          runtime: 139,
+          poster: "images/movie-poster/spider-man-3.webp",
+          platforms: [],
+          plot: "Bonded with an alien black symbiote that amplifies his darkest impulses, Peter Parker faces Sandman, New Goblin, and Eddie Brock's monstrous Venom."
+        },
+        {
+          id: "amazing-spider-man-2012",
+          title: "The Amazing Spider-Man",
+          releaseYear: 2012,
+          releaseDate: "Jul 3, 2012",
+          releaseOrder: 19,
+          chronoOrder: 19,
+          inUniverseYear: "2012 (Earth-120703)",
+          category: "spiderman",
+          runtime: 136,
+          poster: "images/movie-poster/amazing-spider-man.webp",
+          platforms: [],
+          plot: "Investigating his parents' disappearance at Oscorp, Peter Parker gains spider powers and confronts Dr. Curt Connors after a serum transforms him into the Lizard."
+        },
+        {
+          id: "amazing-spider-man-2-2014",
+          title: "The Amazing Spider-Man 2",
+          releaseYear: 2014,
+          releaseDate: "May 2, 2014",
+          releaseOrder: 20,
+          chronoOrder: 20,
+          inUniverseYear: "2014 (Earth-120703)",
+          category: "spiderman",
+          runtime: 142,
+          poster: "images/movie-poster/amazing-spider-man-2.webp",
+          platforms: [],
+          plot: "Peter Parker's promise to keep Gwen Stacy safe is tested as Oscorp unleashes the high-voltage Electro and Harry Osborn becomes the Green Goblin."
+        },
+        {
+          id: "into-the-spider-verse-2018",
+          title: "Spider-Man: Into the Spider-Verse",
+          releaseYear: 2018,
+          releaseDate: "Dec 14, 2018",
+          releaseOrder: 23,
+          chronoOrder: 23,
+          inUniverseYear: "2018 (Earth-1610B)",
+          category: "spiderman",
+          runtime: 117,
+          poster: "images/movie-poster/into-the-spider-verse.webp",
+          platforms: [],
+          plot: "Brooklyn teenager Miles Morales becomes the new Spider-Man and teams up with Spider-Heroes from alternate dimensions to stop Kingpin's reality-shattering collider."
+        },
+        {
+          id: "across-the-spider-verse-2023",
+          title: "Spider-Man: Across the Spider-Verse",
+          releaseYear: 2023,
+          releaseDate: "Jun 2, 2023",
+          releaseOrder: 26,
+          chronoOrder: 26,
+          inUniverseYear: "2023 (Multiverse)",
+          category: "spiderman",
+          runtime: 140,
+          poster: "images/movie-poster/across-the-spider-verse.webp",
+          platforms: [],
+          plot: "Miles Morales catapults across the Multiverse and clashes with Miguel O'Hara's Spider-Society over how to handle the dimension-hopping Spot."
+        },
+        {
+          id: "venom-2018",
+          title: "Venom",
+          releaseYear: 2018,
+          releaseDate: "Oct 5, 2018",
+          releaseOrder: 22,
+          chronoOrder: 22,
+          inUniverseYear: "2018 (Earth-688)",
+          category: "ssu",
+          runtime: 112,
+          poster: "images/movie-poster/venom.webp",
+          platforms: [],
+          plot: "Investigative journalist Eddie Brock bonds with the alien symbiote Venom, gaining lethal superhuman powers to stop Life Foundation CEO Carlton Drake and Riot."
+        },
+        {
+          id: "venom-let-there-be-carnage-2021",
+          title: "Venom: Let There Be Carnage",
+          releaseYear: 2021,
+          releaseDate: "Oct 1, 2021",
+          releaseOrder: 24,
+          chronoOrder: 24,
+          inUniverseYear: "2021 (Earth-688)",
+          category: "ssu",
+          runtime: 97,
+          poster: "images/movie-poster/venom-2.webp",
+          platforms: [],
+          plot: "Eddie Brock and Venom struggle to coexist while serial killer Cletus Kasady bonds with a red symbiote offspring to become Carnage."
+        },
+        {
+          id: "morbius-2022",
+          title: "Morbius",
+          releaseYear: 2022,
+          releaseDate: "Apr 1, 2022",
+          releaseOrder: 25,
+          chronoOrder: 25,
+          inUniverseYear: "2022 (Earth-688)",
+          category: "ssu",
+          runtime: 104,
+          poster: "images/movie-poster/morbius.webp",
+          platforms: [],
+          plot: "Biochemist Dr. Michael Morbius attempts to cure his rare blood disease using vampire bat DNA, inadvertently afflicting himself with living vampirism."
+        },
+        {
+          id: "madame-web-2024",
+          title: "Madame Web",
+          releaseYear: 2024,
+          releaseDate: "Feb 14, 2024",
+          releaseOrder: 27,
+          chronoOrder: 27,
+          inUniverseYear: "2003 (Earth-TRN1039)",
+          category: "ssu",
+          runtime: 116,
+          poster: "images/movie-poster/madame-web.webp",
+          platforms: [],
+          plot: "Manhattan paramedic Cassandra Webb develops clairvoyant abilities and must protect three young women destined to become Spider-Heroes from Ezekiel Sims."
+        },
+        {
+          id: "venom-the-last-dance-2024",
+          title: "Venom: The Last Dance",
+          releaseYear: 2024,
+          releaseDate: "Oct 25, 2024",
+          releaseOrder: 28,
+          chronoOrder: 28,
+          inUniverseYear: "2024 (Earth-688)",
+          category: "ssu",
+          runtime: 109,
+          poster: "images/movie-poster/venom-3.webp",
+          platforms: [],
+          plot: "On the run from both military forces and alien Xenophage hunters sent by symbiote creator Knull, Eddie Brock and Venom face their final stand."
+        },
+        {
+          id: "kraven-the-hunter-2024",
+          title: "Kraven the Hunter",
+          releaseYear: 2024,
+          releaseDate: "Dec 13, 2024",
+          releaseOrder: 29,
+          chronoOrder: 29,
+          inUniverseYear: "2024 (Earth-688)",
+          category: "ssu",
+          runtime: 127,
+          poster: "images/movie-poster/kraven.webp",
+          platforms: [],
+          plot: "Russian immigrant Sergei Kravinoff's ruthless relationship with his crime-lord father sets him on a brutal path to become the world's greatest hunter."
+        },
+        {
+          id: "spider-noir-2026",
+          title: "Spider-Noir",
+          type: "series",
+          releaseYear: 2026,
+          releaseDate: "May 27, 2026",
+          releaseOrder: 35,
+          chronoOrder: 35,
+          inUniverseYear: "1933 (Earth-90214)",
+          category: "ssu",
+          runtime: 368,
+          poster: "images/movie-poster/spider-noir.webp",
+          platforms: [
+            { id: "primevideo", url: "https://www.primevideo.com/detail/0TPA7F48GEJVGD8KKM1NC6QQ9Q" }
+          ],
+          plot: "In 1930s Great Depression-era New York, ageing and down-on-his-luck private investigator Ben Reilly is forced to grapple with his past life as the city's only superhero, The Spider.",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 2026,
+              releaseDate: "May 27, 2026",
+              runtime: 368,
+              poster: "images/movie-poster/spider-noir.webp",
+              plot: "Private investigator Ben Reilly takes on a deadly conspiracy involving crime boss Silvermane, Sandman, and his own wartime origin as The Spider.",
+              platforms: [
+                { id: "primevideo", url: "https://www.primevideo.com/detail/0TPA7F48GEJVGD8KKM1NC6QQ9Q" }
+              ],
+              episodes: [
+                { id: "e1", title: "Step Into My Office", duration: 48 },
+                { id: "e2", title: "Tread Lightly", duration: 46 },
+                { id: "e3", title: "Double Cross", duration: 45 },
+                { id: "e4", title: "A Mistake I'll Never Make Again", duration: 45 },
+                { id: "e5", title: "Betrayal", duration: 46 },
+                { id: "e6", title: "Nightmare on a Gurney", duration: 45 },
+                { id: "e7", title: "Chapter Seven", duration: 45 },
+                { id: "e8", title: "The Man in the Mask", duration: 48 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "fantastic-four-2005",
+          title: "Fantastic Four",
+          releaseYear: 2005,
+          releaseDate: "Jul 8, 2005",
+          releaseOrder: 13,
+          chronoOrder: 13,
+          inUniverseYear: "2005 (Earth-121698)",
+          category: "fantastic4",
+          runtime: 106,
+          poster: "images/movie-poster/fantastic-four-2005.webp",
+          platforms: [],
+          plot: "Exposed to cosmic radiation during an experimental space mission, Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm gain extraordinary powers and battle Doctor Doom."
+        },
+        {
+          id: "fantastic-four-silver-surfer-2007",
+          title: "Fantastic Four: Rise of the Silver Surfer",
+          releaseYear: 2007,
+          releaseDate: "Jun 15, 2007",
+          releaseOrder: 16,
+          chronoOrder: 16,
+          inUniverseYear: "2007 (Earth-121698)",
+          category: "fantastic4",
+          runtime: 92,
+          poster: "images/movie-poster/fantastic-four-2007.webp",
+          platforms: [],
+          plot: "The Fantastic Four confront the enigmatic Silver Surfer as he prepares Earth for consumption by the world-devouring cosmic entity Galactus."
+        },
+        {
+          id: "fantastic-four-2015",
+          title: "Fantastic Four (2015)",
+          releaseYear: 2015,
+          releaseDate: "Aug 7, 2015",
+          releaseOrder: 21,
+          chronoOrder: 21,
+          inUniverseYear: "2015 (Earth-15866)",
+          category: "fantastic4",
+          runtime: 100,
+          poster: "images/movie-poster/fantastic-four-2015.webp",
+          platforms: [],
+          plot: "Four young scientists teleport to an alternate dimension called Planet Zero, altering their physical forms and forcing them to stop a corrupted Victor Von Doom."
+        },
+        {
+          id: "blade-1998",
+          title: "Blade",
+          releaseYear: 1998,
+          releaseDate: "Aug 21, 1998",
+          releaseOrder: 3,
+          chronoOrder: 3,
+          inUniverseYear: "1998 (Earth-26320)",
+          category: "blade",
+          runtime: 120,
+          poster: "images/movie-poster/blade.webp",
+          platforms: [],
+          plot: "Half-vampire, half-mortal 'Daywalker' Blade hunts the vampire underworld alongside mentor Abraham Whistler to stop Deacon Frost from awakening the Blood God La Magra."
+        },
+        {
+          id: "blade-2-2002",
+          title: "Blade II",
+          releaseYear: 2002,
+          releaseDate: "Mar 22, 2002",
+          releaseOrder: 5,
+          chronoOrder: 5,
+          inUniverseYear: "2002 (Earth-26320)",
+          category: "blade",
+          runtime: 117,
+          poster: "images/movie-poster/blade-2.webp",
+          platforms: [],
+          plot: "Blade forms an uneasy truce with the Vampire Council's elite Bloodpack squad to hunt down the Reapers, a mutated strain of vampires feeding on both humans and vampires."
+        },
+        {
+          id: "blade-trinity-2004",
+          title: "Blade: Trinity",
+          releaseYear: 2004,
+          releaseDate: "Dec 8, 2004",
+          releaseOrder: 11,
+          chronoOrder: 11,
+          inUniverseYear: "2004 (Earth-26320)",
+          category: "blade",
+          runtime: 113,
+          poster: "images/movie-poster/blade-trinity.webp",
+          platforms: [],
+          plot: "Framed by vampire leaders and hunted by the FBI, Blade teams up with the Nightstalkers—Hannibal King and Abigail Whistler—to defeat the resurrected Dracula."
+        },
+        {
+          id: "blade-the-series",
+          title: "Blade: The Series",
+          type: "series",
+          releaseYear: 2006,
+          releaseDate: "Jun 28, 2006",
+          releaseOrder: 34,
+          chronoOrder: 34,
+          inUniverseYear: "2006 (Earth-26320)",
+          category: "blade",
+          runtime: 528,
+          poster: "images/movie-poster/blade-series.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 2006,
+              releaseDate: "Jun 28, 2006",
+              runtime: 528,
+              poster: "images/movie-poster/blade-series.webp",
+              plot: "Following Blade: Trinity, Blade travels to Detroit to infiltrate the House of Chthon alongside former military operative Krista Starr.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Pilot", duration: 84 },
+                { id: "e2", title: "Death Goes On", duration: 41 },
+                { id: "e3", title: "Descent", duration: 41 },
+                { id: "e4", title: "Bloodlines", duration: 41 },
+                { id: "e5", title: "The Evil Within", duration: 40 },
+                { id: "e6", title: "Delivery", duration: 40 },
+                { id: "e7", title: "Sacrifice", duration: 40 },
+                { id: "e8", title: "Turn of the Screw", duration: 40 },
+                { id: "e9", title: "Angels and Demons", duration: 40 },
+                { id: "e10", title: "Hunters", duration: 40 },
+                { id: "e11", title: "Monsters", duration: 40 },
+                { id: "e12", title: "Conclave", duration: 41 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "ghost-rider-2007",
+          title: "Ghost Rider",
+          releaseYear: 2007,
+          releaseDate: "Feb 16, 2007",
+          releaseOrder: 14,
+          chronoOrder: 14,
+          inUniverseYear: "2007 (Earth-121347)",
+          category: "ghostrider",
+          runtime: 110,
+          poster: "images/movie-poster/ghost-rider.webp",
+          platforms: [],
+          plot: "Motorcycle stuntman Johnny Blaze sells his soul to Mephistopheles to save his father, becoming the hellfire-wielding Ghost Rider to defeat Blackheart."
+        },
+        {
+          id: "ghost-rider-spirit-of-vengeance-2011",
+          title: "Ghost Rider: Spirit of Vengeance",
+          releaseYear: 2011,
+          releaseDate: "Dec 11, 2011",
+          releaseOrder: 18,
+          chronoOrder: 18,
+          inUniverseYear: "2011 (Earth-121347)",
+          category: "ghostrider",
+          runtime: 95,
+          poster: "images/movie-poster/ghost-rider-2.webp",
+          platforms: [],
+          plot: "Hiding in Eastern Europe, Johnny Blaze is recruited by a secret monastic sect to protect a young boy from Roarke before the devil can claim his body."
+        },
+        {
+          id: "the-punisher-1989",
+          title: "The Punisher (1989)",
+          releaseYear: 1989,
+          releaseDate: "Oct 5, 1989",
+          releaseOrder: 2,
+          chronoOrder: 2,
+          inUniverseYear: "1989 (Earth-58627)",
+          category: "punisher",
+          runtime: 89,
+          poster: "images/movie-poster/punisher-1989.webp",
+          platforms: [],
+          plot: "Living in the sewers beneath the city after the mob murdered his family, former cop Frank Castle wages a relentless underground war against the Mafia and Yakuza."
+        },
+        {
+          id: "the-punisher-2004",
+          title: "The Punisher",
+          releaseYear: 2004,
+          releaseDate: "Apr 16, 2004",
+          releaseOrder: 9,
+          chronoOrder: 9,
+          inUniverseYear: "2004 (Earth-58732)",
+          category: "punisher",
+          runtime: 124,
+          poster: "images/movie-poster/punisher-2004.webp",
+          platforms: [],
+          plot: "After ruthless crime boss Howard Saint orders the massacre of his entire family, former FBI agent Frank Castle wages a one-man war of vengeance."
+        },
+        {
+          id: "punisher-war-zone-2008",
+          title: "Punisher: War Zone",
+          releaseYear: 2008,
+          releaseDate: "Dec 5, 2008",
+          releaseOrder: 17,
+          chronoOrder: 17,
+          inUniverseYear: "2008 (Earth-TRN011)",
+          category: "punisher",
+          runtime: 103,
+          poster: "images/movie-poster/punisher-war-zone.webp",
+          platforms: [],
+          plot: "Vigilante Frank Castle targets disfigured mobster Billy Russoti—now calling himself Jigsaw—across New York's criminal underworld."
+        },
+        {
+          id: "howard-the-duck-1986",
+          title: "Howard the Duck",
+          releaseYear: 1986,
+          releaseDate: "Aug 1, 1986",
+          releaseOrder: 1,
+          chronoOrder: 1,
+          inUniverseYear: "1986 (Earth-58470)",
+          category: "solo",
+          runtime: 110,
+          poster: "images/movie-poster/howard-the-duck.webp",
+          platforms: [],
+          plot: "Pulled from Duckworld to Cleveland by an experimental laser beam, anthropomorphic duck Howard teams up with rock singer Beverly Switzler to stop the Dark Overlord."
+        },
+        {
+          id: "daredevil-2003",
+          title: "Daredevil",
+          releaseYear: 2003,
+          releaseDate: "Feb 14, 2003",
+          releaseOrder: 7,
+          chronoOrder: 7,
+          inUniverseYear: "2003 (Earth-701306)",
+          category: "solo",
+          runtime: 103,
+          poster: "images/movie-poster/daredevil-2003.webp",
+          platforms: [],
+          plot: "Blinded by radioactive waste that heightened his remaining senses, Hell's Kitchen lawyer Matt Murdock fights Wilson Fisk and the assassin Bullseye."
+        },
+        {
+          id: "hulk-2003",
+          title: "Hulk",
+          releaseYear: 2003,
+          releaseDate: "Jun 20, 2003",
+          releaseOrder: 8,
+          chronoOrder: 8,
+          inUniverseYear: "2003 (Earth-400083)",
+          category: "solo",
+          runtime: 138,
+          poster: "images/movie-poster/hulk-2003.webp",
+          platforms: [],
+          plot: "A lab accident involving gamma radiation and nanomeds causes repressed researcher Bruce Banner to transform into a towering green rage monster."
+        },
+        {
+          id: "elektra-2005",
+          title: "Elektra",
+          releaseYear: 2005,
+          releaseDate: "Jan 14, 2005",
+          releaseOrder: 12,
+          chronoOrder: 12,
+          inUniverseYear: "2005 (Earth-701306)",
+          category: "solo",
+          runtime: 97,
+          poster: "images/movie-poster/elektra.webp",
+          platforms: [],
+          plot: "Resurrected by martial arts master Stick, elite assassin Elektra Natchios turns against The Hand to protect a father and daughter marked for death."
+        },
+        {
+          id: "big-hero-6-2014",
+          title: "Big Hero 6",
+          releaseYear: 2014,
+          releaseDate: "Nov 7, 2014",
+          releaseOrder: 4,
+          chronoOrder: 4,
+          inUniverseYear: "Future (Earth-14123)",
+          category: "solo",
+          runtime: 102,
+          poster: "images/movie-poster/big-hero-6.webp",
+          platforms: [],
+          plot: "Robotics prodigy Hiro Hamada and his inflatable healthcare companion Baymax form a high-tech superhero team in San Fransokyo."
+        },
+        {
+          id: "xmen-tas-1992",
+          title: "X-Men: The Animated Series",
+          type: "series",
+          releaseYear: 1992,
+          releaseDate: "Oct 31, 1992",
+          releaseOrder: 30,
+          chronoOrder: 30,
+          inUniverseYear: "1992–1997 (Earth-92131)",
+          category: "animated",
+          runtime: 1672,
+          poster: "images/movie-poster/xmen-tas.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 1992,
+              releaseDate: "Oct 31, 1992",
+              runtime: 286,
+              poster: "images/movie-poster/xmen-tas.webp",
+              plot: "Jubilee joins Professor X's X-Men as they battle Sentinels, Magneto, Apocalypse, and anti-mutant hysteria.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Night of the Sentinels (Part 1)", duration: 22 },
+                { id: "e2", title: "Night of the Sentinels (Part 2)", duration: 22 },
+                { id: "e3", title: "Enter Magneto", duration: 22 },
+                { id: "e4", title: "Deadly Reunions", duration: 22 },
+                { id: "e5", title: "Captive Hearts", duration: 22 },
+                { id: "e6", title: "Cold Vengeance", duration: 22 },
+                { id: "e7", title: "Slave Island", duration: 22 },
+                { id: "e8", title: "The Unstoppable Juggernaut", duration: 22 },
+                { id: "e9", title: "The Cure", duration: 22 },
+                { id: "e10", title: "Come the Apocalypse", duration: 22 },
+                { id: "e11", title: "Days of Future Past (Part 1)", duration: 22 },
+                { id: "e12", title: "Days of Future Past (Part 2)", duration: 22 },
+                { id: "e13", title: "The Final Decision", duration: 22 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              label: "Season 2",
+              year: 1993,
+              releaseDate: "Oct 23, 1993",
+              runtime: 286,
+              poster: "images/movie-poster/xmen-tas.webp",
+              plot: "Mister Sinister targets Cyclops and Jean Grey while Professor X and Magneto are stranded in the Savage Land.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Till Death Do Us Part (Part 1)", duration: 22 },
+                { id: "e2", title: "Till Death Do Us Part (Part 2)", duration: 22 },
+                { id: "e3", title: "Whatever It Takes", duration: 22 },
+                { id: "e4", title: "Red Dawn", duration: 22 },
+                { id: "e5", title: "Repo Man", duration: 22 },
+                { id: "e6", title: "X-Ternally Yours", duration: 22 },
+                { id: "e7", title: "Time Fugitives (Part 1)", duration: 22 },
+                { id: "e8", title: "Time Fugitives (Part 2)", duration: 22 },
+                { id: "e9", title: "A Rogue's Tale", duration: 22 },
+                { id: "e10", title: "Beauty & the Beast", duration: 22 },
+                { id: "e11", title: "Mojovision", duration: 22 },
+                { id: "e12", title: "Reunion (Part 1)", duration: 22 },
+                { id: "e13", title: "Reunion (Part 2)", duration: 22 }
+              ]
+            },
+            {
+              id: "s3",
+              seasonNumber: 3,
+              label: "Season 3",
+              year: 1994,
+              releaseDate: "Jul 29, 1994",
+              runtime: 418,
+              poster: "images/movie-poster/xmen-tas.webp",
+              plot: "Jean Grey becomes host to the cosmic Phoenix Force and later the destructive Dark Phoenix.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Out of the Past (Part 1)", duration: 22 },
+                { id: "e2", title: "Out of the Past (Part 2)", duration: 22 },
+                { id: "e3", title: "Phoenix Saga (Part 1): Sacrifice", duration: 22 },
+                { id: "e4", title: "Phoenix Saga (Part 2): The Dark Shroud", duration: 22 },
+                { id: "e5", title: "Phoenix Saga (Part 3): Cry of the Banshee", duration: 22 },
+                { id: "e6", title: "Phoenix Saga (Part 4): The Starjammers", duration: 22 },
+                { id: "e7", title: "Phoenix Saga (Part 5): Child of Light", duration: 22 },
+                { id: "e8", title: "No Mutant Is an Island", duration: 22 },
+                { id: "e9", title: "Obsession", duration: 22 },
+                { id: "e10", title: "Longshot", duration: 22 },
+                { id: "e11", title: "Cold Comfort", duration: 22 },
+                { id: "e12", title: "Savage Land, Strange Heart (Part 1)", duration: 22 },
+                { id: "e13", title: "Savage Land, Strange Heart (Part 2)", duration: 22 },
+                { id: "e14", title: "The Dark Phoenix (Part 1): Dazzled", duration: 22 },
+                { id: "e15", title: "The Dark Phoenix (Part 2): The Inner Circle", duration: 22 },
+                { id: "e16", title: "The Dark Phoenix (Part 3): The Dark Phoenix", duration: 22 },
+                { id: "e17", title: "The Dark Phoenix (Part 4): The Fate of the Phoenix", duration: 22 },
+                { id: "e18", title: "Orphan's End", duration: 22 },
+                { id: "e19", title: "Love in Vain", duration: 22 }
+              ]
+            },
+            {
+              id: "s4",
+              seasonNumber: 4,
+              label: "Season 4",
+              year: 1995,
+              releaseDate: "Sep 9, 1995",
+              runtime: 374,
+              poster: "images/movie-poster/xmen-tas.webp",
+              plot: "Apocalypse launches his Beyond Good and Evil plan across time to rewrite mutant history.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "The Juggernaut Returns", duration: 22 },
+                { id: "e2", title: "A Deal with the Devil", duration: 22 },
+                { id: "e3", title: "Sanctuary (Part 1)", duration: 22 },
+                { id: "e4", title: "Sanctuary (Part 2)", duration: 22 },
+                { id: "e5", title: "Xavier Remembers", duration: 22 },
+                { id: "e6", title: "Courage", duration: 22 },
+                { id: "e7", title: "Secrets, Not Long Buried", duration: 22 },
+                { id: "e8", title: "Nightcrawler", duration: 22 },
+                { id: "e9", title: "One Man's Worth (Part 1)", duration: 22 },
+                { id: "e10", title: "One Man's Worth (Part 2)", duration: 22 },
+                { id: "e11", title: "Proteus (Part 1)", duration: 22 },
+                { id: "e12", title: "Proteus (Part 2)", duration: 22 },
+                { id: "e13", title: "Family Ties", duration: 22 },
+                { id: "e14", title: "Bloodlines", duration: 22 },
+                { id: "e15", title: "Weapon X, Lies, and Video Tape", duration: 22 },
+                { id: "e16", title: "The Lotus and the Steel", duration: 22 },
+                { id: "e17", title: "Have Yourself a Morlock Little X-Mas", duration: 22 }
+              ]
+            },
+            {
+              id: "s5",
+              seasonNumber: 5,
+              label: "Season 5",
+              year: 1996,
+              releaseDate: "Sep 7, 1996",
+              runtime: 308,
+              poster: "images/movie-poster/xmen-tas.webp",
+              plot: "The Phalanx invades Earth and Magneto puts aside his war when Charles Xavier is gravely injured.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "The Phalanx Covenant (Part 1)", duration: 22 },
+                { id: "e2", title: "The Phalanx Covenant (Part 2)", duration: 22 },
+                { id: "e3", title: "Storm Front (Part 1)", duration: 22 },
+                { id: "e4", title: "Storm Front (Part 2)", duration: 22 },
+                { id: "e5", title: "The Fifth Horseman", duration: 22 },
+                { id: "e6", title: "Jubilee's Fairytale Theatre", duration: 22 },
+                { id: "e7", title: "Old Soldiers", duration: 22 },
+                { id: "e8", title: "Hidden Agendas", duration: 22 },
+                { id: "e9", title: "Descent", duration: 22 },
+                { id: "e10", title: "Graduation Day", duration: 22 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "spider-man-tas-1994",
+          title: "Spider-Man: The Animated Series",
+          type: "series",
+          releaseYear: 1994,
+          releaseDate: "Nov 19, 1994",
+          releaseOrder: 31,
+          chronoOrder: 31,
+          inUniverseYear: "1994–1998 (Earth-92131)",
+          category: "animated",
+          runtime: 1430,
+          poster: "images/movie-poster/spider-man-tas.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 1994,
+              releaseDate: "Nov 19, 1994",
+              runtime: 286,
+              poster: "images/movie-poster/spider-man-tas.webp",
+              plot: "College student Peter Parker battles the Lizard, Doctor Octopus, Kraven, and the alien Venom symbiote.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Night of the Lizard", duration: 22 },
+                { id: "e2", title: "The Sting of the Scorpion", duration: 22 },
+                { id: "e3", title: "The Spider Slayer", duration: 22 },
+                { id: "e4", title: "Return of the Spider Slayers", duration: 22 },
+                { id: "e5", title: "The Menace of Mysterio", duration: 22 },
+                { id: "e6", title: "Doctor Octopus: Armed and Dangerous", duration: 22 },
+                { id: "e7", title: "The Alien Costume (Part 1)", duration: 22 },
+                { id: "e8", title: "The Alien Costume (Part 2)", duration: 22 },
+                { id: "e9", title: "The Alien Costume (Part 3)", duration: 22 },
+                { id: "e10", title: "Kraven the Hunter", duration: 22 },
+                { id: "e11", title: "The Hobgoblin (Part 1)", duration: 22 },
+                { id: "e12", title: "The Hobgoblin (Part 2)", duration: 22 },
+                { id: "e13", title: "Day of the Chameleon", duration: 22 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              label: "Season 2 (Neogenic Nightmare)",
+              year: 1995,
+              releaseDate: "Sep 9, 1995",
+              runtime: 308,
+              poster: "images/movie-poster/spider-man-tas.webp",
+              plot: "Peter's powers mutate uncontrollably into Man-Spider as he crosses paths with the X-Men, Punisher, and Blade.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "The Insidious Six", duration: 22 },
+                { id: "e2", title: "Battle of the Insidious Six", duration: 22 },
+                { id: "e3", title: "Hydro-Man", duration: 22 },
+                { id: "e4", title: "The Mutant Agenda", duration: 22 },
+                { id: "e5", title: "Mutants' Revenge", duration: 22 },
+                { id: "e6", title: "Morbius", duration: 22 },
+                { id: "e7", title: "Enter the Punisher", duration: 22 },
+                { id: "e8", title: "Duel of the Hunters", duration: 22 },
+                { id: "e9", title: "Blade, the Vampire Hunter", duration: 22 },
+                { id: "e10", title: "The Immortal Vampire", duration: 22 },
+                { id: "e11", title: "Tablet of Time", duration: 22 },
+                { id: "e12", title: "Ravages of Time", duration: 22 },
+                { id: "e13", title: "Shriek of the Vulture", duration: 22 },
+                { id: "e14", title: "The Final Nightmare", duration: 22 }
+              ]
+            },
+            {
+              id: "s3",
+              seasonNumber: 3,
+              label: "Season 3 (Sins of the Fathers)",
+              year: 1996,
+              releaseDate: "Apr 27, 1996",
+              runtime: 308,
+              poster: "images/movie-poster/spider-man-tas.webp",
+              plot: "Norman Osborn becomes the Green Goblin while Venom and Carnage unleash chaos in New York.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Doctor Strange", duration: 22 },
+                { id: "e2", title: "Make a Wish", duration: 22 },
+                { id: "e3", title: "Attack of the Octobot", duration: 22 },
+                { id: "e4", title: "Enter the Green Goblin", duration: 22 },
+                { id: "e5", title: "The Rocket Racer", duration: 22 },
+                { id: "e6", title: "Framed", duration: 22 },
+                { id: "e7", title: "The Man Without Fear", duration: 22 },
+                { id: "e8", title: "The Ultimate Slayer", duration: 22 },
+                { id: "e9", title: "Tombstone", duration: 22 },
+                { id: "e10", title: "Venom Returns", duration: 22 },
+                { id: "e11", title: "Carnage", duration: 22 },
+                { id: "e12", title: "The Spot", duration: 22 },
+                { id: "e13", title: "Goblin War!", duration: 22 },
+                { id: "e14", title: "Turning Point", duration: 22 }
+              ]
+            },
+            {
+              id: "s4",
+              seasonNumber: 4,
+              label: "Season 4 (Partners in Danger)",
+              year: 1997,
+              releaseDate: "Feb 1, 1997",
+              runtime: 242,
+              poster: "images/movie-poster/spider-man-tas.webp",
+              plot: "Felicia Hardy becomes the Black Cat and allies with Spider-Man to uncover the Six Forgotten Warriors.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Guilty", duration: 22 },
+                { id: "e2", title: "The Cat", duration: 22 },
+                { id: "e3", title: "The Black Cat", duration: 22 },
+                { id: "e4", title: "The Return of Kraven", duration: 22 },
+                { id: "e5", title: "Partners", duration: 22 },
+                { id: "e6", title: "The Awakening", duration: 22 },
+                { id: "e7", title: "The Vampire Queen", duration: 22 },
+                { id: "e8", title: "The Return of the Green Goblin", duration: 22 },
+                { id: "e9", title: "The Haunting of Mary Jane Watson", duration: 22 },
+                { id: "e10", title: "The Lizard King", duration: 22 },
+                { id: "e11", title: "The Prowler", duration: 22 }
+              ]
+            },
+            {
+              id: "s5",
+              seasonNumber: 5,
+              label: "Season 5 (Secret Wars & Spider-Wars)",
+              year: 1997,
+              releaseDate: "Sep 12, 1997",
+              runtime: 286,
+              poster: "images/movie-poster/spider-man-tas.webp",
+              plot: "Spider-Man leads Marvel's heroes in the Beyonder's Secret Wars and unites alternate-reality Spider-Men against Spider-Carnage.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "The Wedding", duration: 22 },
+                { id: "e2", title: "Six Forgotten Warriors, Chapter I", duration: 22 },
+                { id: "e3", title: "Six Forgotten Warriors, Chapter II", duration: 22 },
+                { id: "e4", title: "Six Forgotten Warriors, Chapter III", duration: 22 },
+                { id: "e5", title: "Six Forgotten Warriors, Chapter IV", duration: 22 },
+                { id: "e6", title: "Six Forgotten Warriors, Chapter V", duration: 22 },
+                { id: "e7", title: "The Return of Hydro-Man (Part 1)", duration: 22 },
+                { id: "e8", title: "The Return of Hydro-Man (Part 2)", duration: 22 },
+                { id: "e9", title: "Secret Wars, Chapter I: Arrival", duration: 22 },
+                { id: "e10", title: "Secret Wars, Chapter II: The Gauntlet of the Red Skull", duration: 22 },
+                { id: "e11", title: "Secret Wars, Chapter III: Doom", duration: 22 },
+                { id: "e12", title: "Spider-Wars, Chapter I: I Really, Really Hate Clones", duration: 22 },
+                { id: "e13", title: "Spider-Wars, Chapter II: Farewell, Spider-Man", duration: 22 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "spectacular-spider-man-2008",
+          title: "The Spectacular Spider-Man",
+          type: "series",
+          releaseYear: 2008,
+          releaseDate: "Mar 8, 2008",
+          releaseOrder: 32,
+          chronoOrder: 32,
+          inUniverseYear: "2008–2009 (Earth-26496)",
+          category: "animated",
+          runtime: 572,
+          poster: "images/movie-poster/spectacular-spider-man.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 2008,
+              releaseDate: "Mar 8, 2008",
+              runtime: 286,
+              poster: "images/movie-poster/spectacular-spider-man.webp",
+              plot: "Junior-year Peter Parker faces the Big Man's supervillain enforcers, the Sinister Six, and the alien Venom symbiote.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Survival of the Fittest", duration: 22 },
+                { id: "e2", title: "Interactions", duration: 22 },
+                { id: "e3", title: "Natural Selection", duration: 22 },
+                { id: "e4", title: "Market Forces", duration: 22 },
+                { id: "e5", title: "Competition", duration: 22 },
+                { id: "e6", title: "The Invisible Hand", duration: 22 },
+                { id: "e7", title: "Catalysts", duration: 22 },
+                { id: "e8", title: "Reaction", duration: 22 },
+                { id: "e9", title: "The Uncertainty Principle", duration: 22 },
+                { id: "e10", title: "Persona", duration: 22 },
+                { id: "e11", title: "Group Therapy", duration: 22 },
+                { id: "e12", title: "Intervention", duration: 22 },
+                { id: "e13", title: "Nature vs. Nurture", duration: 22 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              label: "Season 2",
+              year: 2009,
+              releaseDate: "Jan 12, 2009",
+              runtime: 286,
+              poster: "images/movie-poster/spectacular-spider-man.webp",
+              plot: "A gang war erupts between Tombstone, Doctor Octopus, and Silvermane while the Green Goblin returns.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Blueprints", duration: 22 },
+                { id: "e2", title: "Destructive Testing", duration: 22 },
+                { id: "e3", title: "Reinforcement", duration: 22 },
+                { id: "e4", title: "Shear Strength", duration: 22 },
+                { id: "e5", title: "First Steps", duration: 22 },
+                { id: "e6", title: "Growing Pains", duration: 22 },
+                { id: "e7", title: "Identity Crisis", duration: 22 },
+                { id: "e8", title: "Accomplices", duration: 22 },
+                { id: "e9", title: "Probable Cause", duration: 22 },
+                { id: "e10", title: "Gangland", duration: 22 },
+                { id: "e11", title: "Subtext", duration: 22 },
+                { id: "e12", title: "Opening Night", duration: 22 },
+                { id: "e13", title: "Final Curtain", duration: 22 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "avengers-emh-2010",
+          title: "The Avengers: Earth's Mightiest Heroes",
+          type: "series",
+          releaseYear: 2010,
+          releaseDate: "Sep 22, 2010",
+          releaseOrder: 33,
+          chronoOrder: 33,
+          inUniverseYear: "2010–2012 (Earth-8096)",
+          category: "animated",
+          runtime: 1144,
+          poster: "images/movie-poster/avengers-emh.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 2010,
+              releaseDate: "Sep 22, 2010",
+              runtime: 572,
+              poster: "images/movie-poster/avengers-emh.webp",
+              plot: "When 74 supervillains break out of four high-tech prisons, Iron Man, Thor, Hulk, Ant-Man, and Wasp unite as the Avengers.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "Iron Man is Born!", duration: 22 },
+                { id: "e2", title: "Thor the Mighty", duration: 22 },
+                { id: "e3", title: "Hulk vs. the World", duration: 22 },
+                { id: "e4", title: "Meet Captain America", duration: 22 },
+                { id: "e5", title: "The Man in the Ant Hill", duration: 22 },
+                { id: "e6", title: "Breakout (Part 1)", duration: 22 },
+                { id: "e7", title: "Breakout (Part 2)", duration: 22 },
+                { id: "e8", title: "Some Assembly Required", duration: 22 },
+                { id: "e9", title: "Living Legend", duration: 22 },
+                { id: "e10", title: "Everything is Wonderful", duration: 22 },
+                { id: "e11", title: "Panther's Quest", duration: 22 },
+                { id: "e12", title: "Gamma World (Part 1)", duration: 22 },
+                { id: "e13", title: "Gamma World (Part 2)", duration: 22 },
+                { id: "e14", title: "Masters of Evil", duration: 22 },
+                { id: "e15", title: "459", duration: 22 },
+                { id: "e16", title: "The Man Who Stole Tomorrow", duration: 22 },
+                { id: "e17", title: "Come the Conqueror", duration: 22 },
+                { id: "e18", title: "The Kang Dynasty", duration: 22 },
+                { id: "e19", title: "Widow's Sting", duration: 22 },
+                { id: "e20", title: "The Casket of Ancient Winters", duration: 22 },
+                { id: "e21", title: "Hail, Hydra!", duration: 22 },
+                { id: "e22", title: "Ultron-5", duration: 22 },
+                { id: "e23", title: "The Ultron Imperative", duration: 22 },
+                { id: "e24", title: "This Hostage Earth", duration: 22 },
+                { id: "e25", title: "The Fall of Asgard", duration: 22 },
+                { id: "e26", title: "A Day Unlike Any Other", duration: 22 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              label: "Season 2",
+              year: 2012,
+              releaseDate: "Apr 1, 2012",
+              runtime: 572,
+              poster: "images/movie-poster/avengers-emh.webp",
+              plot: "The Avengers uncover a Skrull Secret Invasion, clash with the Kree Empire, and face Galactus.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "The Private War of Doctor Doom", duration: 22 },
+                { id: "e2", title: "Alone Against A.I.M.", duration: 22 },
+                { id: "e3", title: "Acts of Vengeance", duration: 22 },
+                { id: "e4", title: "Welcome to the Kree Empire", duration: 22 },
+                { id: "e5", title: "To Steal an Ant-Man", duration: 22 },
+                { id: "e6", title: "Michael Korvac", duration: 22 },
+                { id: "e7", title: "Who Do You Trust?", duration: 22 },
+                { id: "e8", title: "The Ballad of Beta Ray Bill", duration: 22 },
+                { id: "e9", title: "Nightmare in Red", duration: 22 },
+                { id: "e10", title: "Prisoner of War", duration: 22 },
+                { id: "e11", title: "Infiltration", duration: 22 },
+                { id: "e12", title: "Secret Invasion", duration: 22 },
+                { id: "e13", title: "Along Came a Spider...", duration: 22 },
+                { id: "e14", title: "Behold... The Vision!", duration: 22 },
+                { id: "e15", title: "Powerless", duration: 22 },
+                { id: "e16", title: "Assault on 42", duration: 22 },
+                { id: "e17", title: "Ultron Unlimited", duration: 22 },
+                { id: "e18", title: "Yellowjacket", duration: 22 },
+                { id: "e19", title: "Emperor Stark", duration: 22 },
+                { id: "e20", title: "Code Red", duration: 22 },
+                { id: "e21", title: "Winter Soldier", duration: 22 },
+                { id: "e22", title: "The Deadliest Man Alive", duration: 22 },
+                { id: "e23", title: "New Avengers", duration: 22 },
+                { id: "e24", title: "Operation Galactic Storm", duration: 22 },
+                { id: "e25", title: "Live Kree or Die", duration: 22 },
+                { id: "e26", title: "Avengers Assemble!", duration: 22 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "xmen-97-2024",
+          title: "X-Men '97",
+          type: "series",
+          releaseYear: 2024,
+          releaseDate: "Mar 20, 2024",
+          releaseOrder: 36,
+          chronoOrder: 36,
+          inUniverseYear: "1997 (Earth-92131)",
+          category: "animated",
+          runtime: 334,
+          poster: "images/movie-poster/xmen-97.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              label: "Season 1",
+              year: 2024,
+              releaseDate: "Mar 20, 2024",
+              runtime: 334,
+              poster: "images/movie-poster/xmen-97.webp",
+              plot: "Picking up after Professor X's departure, the X-Men confront anti-mutant extremism, Bastion's Prime Sentinels, and Magneto's ultimatum.",
+              platforms: [],
+              episodes: [
+                { id: "e1", title: "To Me, My X-Men", duration: 31 },
+                { id: "e2", title: "Mutant Liberation Begins", duration: 31 },
+                { id: "e3", title: "Fire Made Flesh", duration: 31 },
+                { id: "e4", title: "Motendo / Lifedeath - Part 1", duration: 30 },
+                { id: "e5", title: "Remember It", duration: 32 },
+                { id: "e6", title: "Lifedeath - Part 2", duration: 30 },
+                { id: "e7", title: "Bright Eyes", duration: 32 },
+                { id: "e8", title: "Tolerance Is Extinction - Part 1", duration: 33 },
+                { id: "e9", title: "Tolerance Is Extinction - Part 2", duration: 32 },
+                { id: "e10", title: "Tolerance Is Extinction - Part 3", duration: 42 }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const CATEGORY_META = {
+        spiderman: {
+          title: "Spider-Man Trilogy, Amazing Spider-Man & Spider-Verse",
+          desc: "Sam Raimi's Spider-Man trilogy, Marc Webb's Amazing Spider-Man duology, and the Spider-Verse films."
+        },
+        ssu: {
+          title: "Sony's Spider-Man Universe (6 Movies & Spider-Noir)",
+          desc: "Venom trilogy, Morbius, Madame Web, Kraven the Hunter, and the live-action Spider-Noir series."
+        },
+        fantastic4: {
+          title: "Fantastic Four Movies",
+          desc: "2005–2015 Fantastic Four theatrical films across Earth-121698 and Earth-15866."
+        },
+        blade: {
+          title: "Blade Trilogy & Series",
+          desc: "Wesley Snipes' Daywalker film trilogy (1998–2004) and the 2006 live-action continuation series."
+        },
+        ghostrider: {
+          title: "Ghost Rider Duology",
+          desc: "Nicolas Cage as Johnny Blaze in Ghost Rider (2007) and Ghost Rider: Spirit of Vengeance (2011)."
+        },
+        punisher: {
+          title: "Punisher Trilogy",
+          desc: "The Punisher (1989), The Punisher (2004), and Punisher: War Zone (2008)."
+        },
+        solo: {
+          title: "Solo & Standalone Marvel Movies",
+          desc: "Hulk (2003), Daredevil (2003), Elektra (2005), Howard the Duck (1986), and Big Hero 6 (2014)."
+        },
+        animated: {
+          title: "Marvel Animated Series",
+          desc: "Click any animated series poster to slide open seasons and track individual episode watch progress."
+        }
+      };
+
+      const STORAGE_KEY = "marvelHubExpandedWatched";
+      const EPISODE_STORAGE_KEY = "marvelHubExpandedEpisodes";
+      let watchedIds = loadWatched();
+      let episodeMap = loadEpisodeMap();
+      let activeCategory = "all";
+      let activeDrawerSeriesId = null;
+
+      function loadWatched() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return new Set(Array.isArray(raw) ? raw : []);
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveWatched() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...watchedIds]));
+        } catch (err) {
+          console.warn("Unable to save Expanded Marvel watch progress:", err);
+        }
+      }
+
+      function loadEpisodeMap() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(EPISODE_STORAGE_KEY) || "{}");
+          return raw && typeof raw === "object" ? raw : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveEpisodeMap() {
+        try {
+          localStorage.setItem(EPISODE_STORAGE_KEY, JSON.stringify(episodeMap));
+        } catch (err) {
+          console.warn("Unable to save Expanded Marvel episode progress:", err);
+        }
+      }
+
+      function epKey(seriesId, seasonId) {
+        return `${seriesId}__${seasonId}`;
+      }
+
+      function getWatchedEpisodeIds(seriesId, season) {
+        if (!season || !Array.isArray(season.episodes)) return [];
+        const saved = Array.isArray(episodeMap[epKey(seriesId, season.id)])
+          ? episodeMap[epKey(seriesId, season.id)]
+          : [];
+        const valid = new Set(season.episodes.map(e => e.id));
+        return saved.filter(id => valid.has(id));
+      }
+
+      function isSeasonWatched(seriesId, season) {
+        if (!season || !Array.isArray(season.episodes) || season.episodes.length === 0) return false;
+        return getWatchedEpisodeIds(seriesId, season).length === season.episodes.length;
+      }
+
+      function getSeasonWatchedRuntime(seriesId, season) {
+        if (!season || !Array.isArray(season.episodes)) return 0;
+        const checked = new Set(getWatchedEpisodeIds(seriesId, season));
+        return season.episodes
+          .filter(ep => checked.has(ep.id))
+          .reduce((sum, ep) => sum + (Number(ep.duration) || 0), 0);
+      }
+
+      function getItemWatchedRuntime(item) {
+        if (Array.isArray(item.seasons) && item.seasons.length > 0) {
+          return item.seasons.reduce((sum, s) => sum + getSeasonWatchedRuntime(item.id, s), 0);
+        }
+        return watchedIds.has(item.id) ? item.runtime : 0;
+      }
+
+      function isItemFullyWatched(item) {
+        if (Array.isArray(item.seasons) && item.seasons.length > 0) {
+          return item.seasons.every(s => isSeasonWatched(item.id, s));
+        }
+        return watchedIds.has(item.id);
+      }
+
+      function syncSeriesWatchedFlag(item) {
+        if (!Array.isArray(item.seasons) || item.seasons.length === 0) return;
+        if (isItemFullyWatched(item)) watchedIds.add(item.id);
+        else watchedIds.delete(item.id);
+        saveWatched();
+      }
+
+      function getWatchedSeasonsCount(item) {
+        if (!Array.isArray(item.seasons)) return 0;
+        return item.seasons.filter(s => isSeasonWatched(item.id, s)).length;
+      }
+
+      function getAllPlatforms(item) {
+        const raw = [...(item.platforms || [])];
+        if (Array.isArray(item.seasons)) {
+          item.seasons.forEach(s => {
+            if (Array.isArray(s.platforms)) raw.push(...s.platforms);
+          });
+        }
+        return raw.map(normalizePlatformEntry).filter(Boolean);
+      }
+
+      function getSearchText(item) {
+        const parts = [
+          item.title,
+          item.releaseDate || item.releaseYear,
+          item.inUniverseYear,
+          item.plot || ""
+        ];
+        if (Array.isArray(item.seasons)) {
+          item.seasons.forEach(s => {
+            parts.push(s.label || "", s.releaseDate || s.year || "", s.plot || "");
+          });
+        }
+        return parts.join(" ").toLowerCase();
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatRuntime(mins) {
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return `${h}h ${m}m`;
+      }
+
+      const tabsEl = document.getElementById("em-tabs");
+      const searchEl = document.getElementById("em-search");
+      const platformEl = document.getElementById("em-platform");
+      const statusEl = document.getElementById("em-status");
+      const sortEl = document.getElementById("em-sort");
+      const resetEl = document.getElementById("em-reset");
+      const containerEl = document.getElementById("em-container");
+      const emptyEl = document.getElementById("em-empty");
+      const countLabelEl = document.getElementById("em-count-label");
+      const drawerBackdropEl = document.getElementById("season-drawer-backdrop");
+      const drawerEl = document.getElementById("season-drawer");
+      const drawerTitleEl = document.getElementById("drawer-series-title");
+      const drawerDescEl = document.getElementById("drawer-series-desc");
+      const drawerBodyEl = document.getElementById("drawer-body");
+      const modalEl = document.getElementById("modal");
+      const modalContentEl = document.getElementById("modal-content");
+
+      function updateCounts() {
+        document.getElementById("count-all").textContent = EXPANDED_TITLES.length;
+        ["spiderman", "ssu", "fantastic4", "blade", "ghostrider", "punisher", "solo", "animated"].forEach(cat => {
+          const el = document.getElementById(`count-${cat}`);
+          if (el) el.textContent = EXPANDED_TITLES.filter(t => t.category === cat).length;
+        });
+
+        const totalCount = EXPANDED_TITLES.length;
+        const watchedList = EXPANDED_TITLES.filter(t => isItemFullyWatched(t));
+        const watchedCount = watchedList.length;
+        const totalMins = EXPANDED_TITLES.reduce((sum, t) => sum + t.runtime, 0);
+        const watchedMins = EXPANDED_TITLES.reduce((sum, t) => sum + getItemWatchedRuntime(t), 0);
+        const pct = totalCount ? Math.round((watchedCount / totalCount) * 100) : 0;
+
+        document.getElementById("em-percent").textContent = `${pct}%`;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+        document.getElementById("em-track").setAttribute("aria-valuenow", pct);
+        document.getElementById("em-watched-time").textContent = formatRuntime(watchedMins);
+        document.getElementById("em-total-time").textContent = formatRuntime(totalMins);
+        document.getElementById("em-watched-count").textContent = watchedCount;
+        document.getElementById("em-total-count").textContent = totalCount;
+      }
+
+      function cardHTML(item) {
+        const hasSeasons = Array.isArray(item.seasons) && item.seasons.length > 0;
+        const watchedSeasonsCount = hasSeasons ? getWatchedSeasonsCount(item) : 0;
+        const isWatched = isItemFullyWatched(item);
+
+        let statusBadge = "";
+        if (isWatched) {
+          statusBadge = `<span class="watched-tag">&#10003; Watched</span>`;
+        } else if (hasSeasons && watchedSeasonsCount > 0) {
+          statusBadge = `<span class="watched-tag">${watchedSeasonsCount}/${item.seasons.length} Seasons</span>`;
+        }
+
+        const seriesPill = hasSeasons
+          ? `<span class="em-series-pill">${item.seasons.length} ${item.seasons.length === 1 ? "Season" : "Seasons"} &rarr;</span>`
+          : "";
+
+        return `
+          <button class="em-card" type="button" data-id="${esc(item.id)}" aria-label="View details for ${esc(item.title)}">
+            <div class="em-card-top">
+              <div class="placeholder">
+                <span>${esc(item.title)}</span>
+                <small>${esc(item.releaseYear)}</small>
+              </div>
+              <img src="${esc(item.poster)}" alt="${esc(item.title)} poster" loading="lazy" onerror="this.remove()">
+              <span class="em-order-badge">${esc(item.releaseYear)}</span>
+              <span class="em-timeline-badge">${esc(item.releaseDate || item.releaseYear)}</span>
+            </div>
+            <div class="em-card-body">
+              <h3>${esc(item.title)}</h3>
+              <div class="em-card-meta">${esc(item.inUniverseYear)} &bull; ${formatRuntime(item.runtime)}</div>
+              ${(seriesPill || statusBadge) ? `<div class="em-tags">${seriesPill}${statusBadge}</div>` : ""}
+            </div>
+          </button>
+        `;
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const platform = platformEl.value;
+        const status = statusEl.value;
+        const sort = sortEl.value;
+
+        let filtered = EXPANDED_TITLES.filter(item => {
+          if (activeCategory !== "all" && item.category !== activeCategory) return false;
+          if (platform !== "all" && !getAllPlatforms(item).some(p => p.id === platform)) return false;
+          if (status === "watched" && !isItemFullyWatched(item)) return false;
+          if (status === "unwatched" && isItemFullyWatched(item)) return false;
+          if (q && !getSearchText(item).includes(q)) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (sort === "year-desc") return b.releaseYear - a.releaseYear || a.releaseOrder - b.releaseOrder;
+          if (sort === "az") return a.title.localeCompare(b.title);
+          return a.releaseYear - b.releaseYear || a.releaseOrder - b.releaseOrder;
+        });
+
+        countLabelEl.textContent = `Showing ${filtered.length} of ${EXPANDED_TITLES.length} Expanded Marvel titles`;
+
+        if (filtered.length === 0) {
+          containerEl.innerHTML = "";
+          emptyEl.hidden = false;
+          return;
+        }
+
+        emptyEl.hidden = true;
+
+        if (activeCategory === "all" && sort === "release" && !q && platform === "all" && status === "all") {
+          const catOrder = ["spiderman", "ssu", "fantastic4", "blade", "ghostrider", "punisher", "solo", "animated"];
+          containerEl.innerHTML = catOrder.map(catKey => {
+            const group = filtered.filter(item => item.category === catKey);
+            if (!group.length) return "";
+            const meta = CATEGORY_META[catKey];
+            return `
+              <section class="em-era-block">
+                <div class="em-era-header">
+                  <div>
+                    <h2>${esc(meta.title)}</h2>
+                    <p>${esc(meta.desc)}</p>
+                  </div>
+                  <span class="saga-pill">${group.length} ${group.length === 1 ? "Title" : "Titles"}</span>
+                </div>
+                <div class="em-grid">
+                  ${group.map(item => cardHTML(item)).join("")}
+                </div>
+              </section>
+            `;
+          }).join("");
+        } else {
+          containerEl.innerHTML = `
+            <div class="em-grid" style="margin-top: 18px;">
+              ${filtered.map(item => cardHTML(item)).join("")}
+            </div>
+          `;
+        }
+      }
+
+      function syncSeasonDrawerUI(seriesId) {
+        const series = EXPANDED_TITLES.find(t => t.id === seriesId && Array.isArray(t.seasons));
+        if (!series) return;
+        series.seasons.forEach(s => {
+          const card = drawerBodyEl.querySelector(
+            `.em-season-poster-card[data-series-id="${CSS.escape(seriesId)}"][data-season-id="${CSS.escape(s.id)}"]`
+          );
+          if (!card) return;
+          const checkedCount = getWatchedEpisodeIds(series.id, s).length;
+          const totalEps = s.episodes.length;
+          const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+          const done = checkedCount === totalEps && totalEps > 0;
+          const subs = card.querySelectorAll(".em-season-poster-sub");
+          if (subs[2]) {
+            subs[2].innerHTML = done ? "&#10003; Completed" : `${checkedCount}/${totalEps} Episodes (${pct}%)`;
+          }
+          const bar = card.querySelector(".em-mini-progress > div");
+          if (bar) bar.style.width = `${pct}%`;
+        });
+      }
+
+      function openSeasonDrawer(seriesId) {
+        const series = EXPANDED_TITLES.find(t => t.id === seriesId && Array.isArray(t.seasons));
+        if (!series) return;
+        activeDrawerSeriesId = seriesId;
+
+        drawerTitleEl.textContent = `${series.title} (${series.releaseDate || series.releaseYear})`;
+        drawerDescEl.textContent = `Select a season poster below to view season details, check off episode progress, and open streaming links.`;
+
+        drawerBodyEl.innerHTML = `
+          <div class="em-season-poster-grid">
+            ${series.seasons.map(s => {
+              const checkedCount = getWatchedEpisodeIds(series.id, s).length;
+              const totalEps = s.episodes.length;
+              const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+              const done = checkedCount === totalEps && totalEps > 0;
+              return `
+                <button
+                  class="em-season-poster-card"
+                  type="button"
+                  data-series-id="${esc(series.id)}"
+                  data-season-id="${esc(s.id)}"
+                  aria-label="Open ${esc(series.title)} ${esc(s.label)}"
+                >
+                  <div class="em-season-poster-top">
+                    <div class="placeholder">
+                      <span>${esc(series.title)}</span>
+                      <small>${esc(s.label)} &bull; ${esc(s.releaseDate || s.year)}</small>
+                    </div>
+                    <img src="${esc(s.poster || series.poster)}" alt="${esc(series.title)} ${esc(s.label)} poster" loading="lazy" onerror="this.remove()">
+                    <span class="em-season-badge">S${esc(s.seasonNumber)}</span>
+                  </div>
+                  <div class="em-season-poster-info">
+                    <h3>${esc(s.label)}</h3>
+                    <div class="em-season-poster-sub">Released: ${esc(s.releaseDate || s.year)}</div>
+                    <div class="em-season-poster-sub">${totalEps} Episodes &bull; ${formatRuntime(s.runtime)}</div>
+                    <div class="em-season-poster-sub">${done ? "&#10003; Completed" : `${checkedCount}/${totalEps} Episodes (${pct}%)`}</div>
+                    <div class="em-mini-progress"><div style="width: ${pct}%;"></div></div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        drawerEl.hidden = false;
+        drawerBackdropEl.classList.add("open");
+        requestAnimationFrame(() => drawerEl.classList.add("open"));
+      }
+
+      function closeSeasonDrawer() {
+        drawerEl.classList.remove("open");
+        drawerBackdropEl.classList.remove("open");
+        activeDrawerSeriesId = null;
+        setTimeout(() => {
+          if (!drawerEl.classList.contains("open")) drawerEl.hidden = true;
+        }, 340);
+      }
+
+      function renderOTTButtons(platforms) {
+        const valid = (platforms || []).map(normalizePlatformEntry).filter(Boolean);
+        if (!valid.length) {
+          return `<div class="em-ott-placeholder">OTT link space ready &mdash; add <code>"jio hotstar"</code> or <code>{ id: "jiohotstar", url: "..." }</code></div>`;
+        }
+        return valid.map(p => {
+          const info = PLATFORM_INFO[p.id];
+          return `
+            <a class="ott-btn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
+              <img class="ott-logo" src="${esc(info.logo)}" alt="${esc(info.name)}" onerror="this.remove()">
+              <span>Watch on ${esc(info.name)}</span>
+            </a>
+          `;
+        }).join("");
+      }
+
+      function syncSeasonModalUI(series, season) {
+        const watchedEpIds = new Set(getWatchedEpisodeIds(series.id, season));
+        const totalEps = season.episodes.length;
+        const checkedCount = watchedEpIds.size;
+        const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+        const allWatched = totalEps > 0 && checkedCount === totalEps;
+
+        const progLabel = document.getElementById("season-ep-progress-label");
+        const progPct = document.getElementById("season-ep-progress-pct");
+        const progFill = document.getElementById("season-ep-fill");
+        const headingEl = document.getElementById("season-ep-heading");
+        const toggleBtn = document.getElementById("em-season-mark-toggle");
+
+        if (progLabel) progLabel.textContent = `Episode Watch Progress: ${checkedCount} / ${totalEps}`;
+        if (progPct) progPct.textContent = `${pct}%`;
+        if (progFill) progFill.style.width = `${pct}%`;
+        if (headingEl) headingEl.textContent = `Episodes (${checkedCount}/${totalEps} Watched)`;
+        if (toggleBtn) toggleBtn.textContent = allWatched ? "Undo Watched" : "Mark Season as Watched";
+
+        modalContentEl.querySelectorAll(".em-ep-checkbox").forEach(cb => {
+          cb.checked = watchedEpIds.has(cb.dataset.epId);
+        });
+      }
+
+      function openSeasonModal(seriesId, seasonId) {
+        const series = EXPANDED_TITLES.find(t => t.id === seriesId);
+        if (!series || !Array.isArray(series.seasons)) return;
+        const season = series.seasons.find(s => s.id === seasonId);
+        if (!season) return;
+
+        const watchedEpIds = new Set(getWatchedEpisodeIds(seriesId, season));
+        const totalEps = season.episodes.length;
+        const checkedCount = watchedEpIds.size;
+        const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+        const allWatched = totalEps > 0 && checkedCount === totalEps;
+        const ottButtons = renderOTTButtons(season.platforms && season.platforms.length ? season.platforms : series.platforms);
+
+        modalContentEl.innerHTML = `
+          <div class="detail em-detail-box">
+            <div class="poster">
+              <div class="placeholder">${esc(series.title)} &mdash; ${esc(season.label)}</div>
+              <img src="${esc(season.poster || series.poster)}" alt="${esc(series.title)} ${esc(season.label)} poster" onerror="this.remove()">
+            </div>
+            <div class="detail-text">
+              <h2 id="modal-title">${esc(series.title)} &mdash; ${esc(season.label)} (${esc(season.year)})</h2>
+              <p class="meta">Release Date: ${esc(season.releaseDate || season.year)} &bull; ${totalEps} Episodes &bull; Total Duration: ${formatRuntime(season.runtime)}</p>
+              <h4>Season Overview</h4>
+              <p>${esc(season.plot || series.plot)}</p>
+
+              <div class="em-ep-progress-box">
+                <div class="em-ep-progress-head">
+                  <span id="season-ep-progress-label">Episode Watch Progress: ${checkedCount} / ${totalEps}</span>
+                  <span id="season-ep-progress-pct">${pct}%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="season-ep-fill" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+
+              <h4 id="season-ep-heading">Episodes (${checkedCount}/${totalEps} Watched)</h4>
+              <div class="em-ep-list">
+                ${season.episodes.map((ep, idx) => `
+                  <label class="em-ep-row">
+                    <span class="em-ep-left">
+                      <input
+                        type="checkbox"
+                        class="em-ep-checkbox"
+                        data-series-id="${esc(seriesId)}"
+                        data-season-id="${esc(seasonId)}"
+                        data-ep-id="${esc(ep.id)}"
+                        ${watchedEpIds.has(ep.id) ? "checked" : ""}
+                      >
+                      <span class="em-ep-title">Ep ${idx + 1}: ${esc(ep.title)}</span>
+                    </span>
+                    <span class="em-ep-dur">${esc(ep.duration)} m</span>
+                  </label>
+                `).join("")}
+              </div>
+
+              <h4>Where to Watch</h4>
+              <div class="ott-list">${ottButtons}</div>
+
+              <div class="em-modal-actions">
+                <button class="btn watched-toggle" id="em-season-mark-toggle" type="button" data-series-id="${esc(seriesId)}" data-season-id="${esc(seasonId)}">
+                  ${allWatched ? "Undo Watched" : "Mark Season as Watched"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        modalEl.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function openMovieModal(id) {
+        const item = EXPANDED_TITLES.find(t => t.id === id);
+        if (!item) return;
+        const isWatched = watchedIds.has(id);
+        const ottButtons = renderOTTButtons(item.platforms);
+
+        modalContentEl.innerHTML = `
+          <div class="detail em-detail-box">
+            <div class="poster">
+              <div class="placeholder">${esc(item.title)}</div>
+              <img src="${esc(item.poster)}" alt="${esc(item.title)} poster" onerror="this.remove()">
+            </div>
+            <div class="detail-text">
+              <h2 id="modal-title">${esc(item.title)} (${esc(item.releaseYear)})</h2>
+              <p class="meta">Release Date: ${esc(item.releaseDate || item.releaseYear)} &bull; Universe: ${esc(item.inUniverseYear)} &bull; Duration: ${formatRuntime(item.runtime)}</p>
+              <h4>Synopsis</h4>
+              <p>${esc(item.plot)}</p>
+              <h4>Where to Watch</h4>
+              <div class="ott-list">${ottButtons}</div>
+              <div class="em-modal-actions">
+                <button class="btn watched-toggle" id="em-movie-mark-toggle" type="button" data-id="${esc(item.id)}">
+                  ${isWatched ? "Undo Watched" : "Mark as Watched"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        modalEl.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modalEl.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      tabsEl.addEventListener("click", e => {
+        const btn = e.target.closest(".em-tab");
+        if (!btn) return;
+        activeCategory = btn.dataset.cat;
+        tabsEl.querySelectorAll(".em-tab").forEach(t => t.classList.toggle("active", t === btn));
+        render();
+      });
+
+      searchEl.addEventListener("input", render);
+      platformEl.addEventListener("change", render);
+      statusEl.addEventListener("change", render);
+      sortEl.addEventListener("change", render);
+
+      resetEl.addEventListener("click", () => {
+        activeCategory = "all";
+        tabsEl.querySelectorAll(".em-tab").forEach(t => t.classList.toggle("active", t.dataset.cat === "all"));
+        searchEl.value = "";
+        platformEl.value = "all";
+        statusEl.value = "all";
+        sortEl.value = "release";
+        render();
+      });
+
+      containerEl.addEventListener("click", e => {
+        const card = e.target.closest(".em-card");
+        if (!card) return;
+        const item = EXPANDED_TITLES.find(t => t.id === card.dataset.id);
+        if (!item) return;
+
+        if (Array.isArray(item.seasons) && item.seasons.length > 0) {
+          openSeasonDrawer(item.id);
+        } else {
+          openMovieModal(item.id);
+        }
+      });
+
+      drawerBodyEl.addEventListener("click", e => {
+        const sCard = e.target.closest(".em-season-poster-card");
+        if (!sCard) return;
+        openSeasonModal(sCard.dataset.seriesId, sCard.dataset.seasonId);
+      });
+
+      document.getElementById("drawer-close").addEventListener("click", closeSeasonDrawer);
+      drawerBackdropEl.addEventListener("click", closeSeasonDrawer);
+
+      modalContentEl.addEventListener("change", e => {
+        const cb = e.target.closest(".em-ep-checkbox");
+        if (!cb) return;
+        const seriesId = cb.dataset.seriesId;
+        const seasonId = cb.dataset.seasonId;
+        const epId = cb.dataset.epId;
+
+        const series = EXPANDED_TITLES.find(t => t.id === seriesId);
+        const season = series && Array.isArray(series.seasons)
+          ? series.seasons.find(s => s.id === seasonId)
+          : null;
+        if (!series || !season) return;
+
+        const key = epKey(seriesId, seasonId);
+        const current = new Set(getWatchedEpisodeIds(seriesId, season));
+        if (cb.checked) current.add(epId);
+        else current.delete(epId);
+
+        episodeMap[key] = [...current];
+        saveEpisodeMap();
+        syncSeriesWatchedFlag(series);
+        updateCounts();
+        render();
+        if (activeDrawerSeriesId === seriesId) syncSeasonDrawerUI(seriesId);
+        syncSeasonModalUI(series, season);
+      });
+
+      modalContentEl.addEventListener("click", e => {
+        const seasonToggle = e.target.closest("#em-season-mark-toggle");
+        if (seasonToggle) {
+          const seriesId = seasonToggle.dataset.seriesId;
+          const seasonId = seasonToggle.dataset.seasonId;
+          const series = EXPANDED_TITLES.find(t => t.id === seriesId);
+          const season = series && Array.isArray(series.seasons)
+            ? series.seasons.find(s => s.id === seasonId)
+            : null;
+          if (!series || !season) return;
+
+          const allDone = isSeasonWatched(seriesId, season);
+          episodeMap[epKey(seriesId, seasonId)] = allDone ? [] : season.episodes.map(ep => ep.id);
+          saveEpisodeMap();
+          syncSeriesWatchedFlag(series);
+          updateCounts();
+          render();
+          if (activeDrawerSeriesId === seriesId) syncSeasonDrawerUI(seriesId);
+          syncSeasonModalUI(series, season);
+          return;
+        }
+
+        const movieToggle = e.target.closest("#em-movie-mark-toggle");
+        if (movieToggle) {
+          const id = movieToggle.dataset.id;
+          if (watchedIds.has(id)) watchedIds.delete(id);
+          else watchedIds.add(id);
+          saveWatched();
+          updateCounts();
+          render();
+          movieToggle.textContent = watchedIds.has(id) ? "Undo Watched" : "Mark as Watched";
+        }
+      });
+
+      document.getElementById("close").addEventListener("click", closeModal);
+      modalEl.addEventListener("click", e => { if (e.target === modalEl) closeModal(); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (!modalEl.hidden) closeModal();
+          else if (drawerEl.classList.contains("open")) closeSeasonDrawer();
+        }
+      });
+
+      updateCounts();
+      render();
+    })();
+  </script>
+
+<!-- Mjolnir Top-to-Bottom Bolt Strike (2-3 Bold Bolts) on Click -->
+  <script>
+    (function () {
+      if (window.__mjolnirBoltInitialized) return;
+      window.__mjolnirBoltInitialized = true;
+
+      const canvas = document.createElement("canvas");
+      Object.assign(canvas.style, {
+        position: "fixed",
+        inset: "0",
+        width: "100vw",
+        height: "100vh",
+        pointerEvents: "none",
+        zIndex: "9999"
+      });
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext("2d");
+      let bolts = [];
+      let animId = null;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function buildJaggedSegment(x1, y1, x2, y2, displace) {
+        const pts = [];
+        function subdivide(ax, ay, bx, by, disp) {
+          if (disp < 4) {
+            pts.push({ x: bx, y: by });
+            return;
+          }
+          const midX = (ax + bx) / 2 + (Math.random() - 0.5) * disp;
+          const midY = (ay + by) / 2 + (Math.random() - 0.5) * disp;
+          subdivide(ax, ay, midX, midY, disp / 2);
+          subdivide(midX, midY, bx, by, disp / 2);
+        }
+        pts.push({ x: x1, y: y1 });
+        subdivide(x1, y1, x2, y2, displace);
+        return pts;
+      }
+
+      function spawnMjolnirBolts(x, y) {
+        const boltCount = 2 + Math.floor(Math.random() * 2); // 2 or 3 bolts
+
+        for (let i = 0; i < boltCount; i++) {
+          const offsetX = i === 0 ? 0 : (Math.random() - 0.5) * 90;
+          const targetX = x + offsetX;
+          const topX = targetX + (Math.random() - 0.5) * 160;
+          const bottomX = targetX + (Math.random() - 0.5) * 160;
+
+          const topSeg = buildJaggedSegment(topX, 0, targetX, y, 58);
+          const bottomSeg = buildJaggedSegment(targetX, y, bottomX, canvas.height, 58);
+          const fullPath = topSeg.concat(bottomSeg.slice(1));
+
+          bolts.push({
+            points: fullPath,
+            lineWidth: i === 0 ? 4.4 : 3.4,
+            alpha: 1
+          });
+        }
+
+        if (!animId) renderBolts();
+      }
+
+      function renderBolts() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = bolts.length - 1; i >= 0; i--) {
+          const b = bolts[i];
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(b.points[0].x, b.points[0].y);
+          for (let j = 1; j < b.points.length; j++) {
+            ctx.lineTo(b.points[j].x, b.points[j].y);
+          }
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = `rgba(225, 247, 255, ${b.alpha})`;
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 22;
+          ctx.lineWidth = b.lineWidth;
+          ctx.stroke();
+          ctx.restore();
+
+          b.alpha -= 0.075;
+          if (b.alpha <= 0) bolts.splice(i, 1);
+        }
+
+        if (bolts.length > 0) {
+          animId = requestAnimationFrame(renderBolts);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          animId = null;
+        }
+      }
+
+      let tapStart = null;
+      const TAP_MOVE_THRESHOLD = 10; // px — ignore scrolling/sliding gestures on touch devices
+
+      document.addEventListener("pointerdown", e => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        tapStart = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          time: performance.now()
+        };
+      }, { passive: true });
+
+      document.addEventListener("pointermove", e => {
+        if (!tapStart || e.pointerId !== tapStart.id) return;
+        const dx = Math.abs(e.clientX - tapStart.x);
+        const dy = Math.abs(e.clientY - tapStart.y);
+        if (dx > TAP_MOVE_THRESHOLD || dy > TAP_MOVE_THRESHOLD) {
+          tapStart = null; // User is sliding/scrolling, cancel bolt
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointerup", e => {
+        if (!tapStart || e.pointerId !== tapStart.id) return;
+        const dx = Math.abs(e.clientX - tapStart.x);
+        const dy = Math.abs(e.clientY - tapStart.y);
+        const elapsed = performance.now() - tapStart.time;
+        tapStart = null;
+
+        if (dx <= TAP_MOVE_THRESHOLD && dy <= TAP_MOVE_THRESHOLD && elapsed < 500) {
+          spawnMjolnirBolts(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointercancel", () => {
+        tapStart = null;
+      }, { passive: true });
+    })();
+  </script>
+
+  <script src="go-to-top.js"></script>
+</body>
+</html>
