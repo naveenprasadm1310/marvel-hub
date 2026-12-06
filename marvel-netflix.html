@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete Marvel Netflix / Defenders Saga guide — Daredevil, Jessica Jones, Luke Cage, Iron Fist, The Defenders, and The Punisher with season and episode watch progress.">
+  <title>Marvel Netflix Series (Defenders Saga) | Marvel Hub</title>
+  <link rel="icon" type="image/jpg" href="images/favicon/spidey.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cursor.css">
+  <style>
+    /* ---------- Marvel Netflix / Defenders Saga Page Styles ---------- */
+    .nf-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .nf-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #35353b;
+      background: rgba(24, 24, 28, 0.85);
+      color: #f2f2f2;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .nf-back-link:hover {
+      border-color: var(--red);
+      background: #25252b;
+      transform: translateX(-2px);
+    }
+
+    .nf-nav-brand {
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 1.05rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nf-nav-brand span {
+      background: var(--red);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .nf-hero {
+      text-align: center;
+      padding: 26px 16px 24px;
+      background: transparent;
+    }
+
+    .nf-eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(230, 36, 41, 0.18);
+      border: 1px solid rgba(230, 36, 41, 0.45);
+      color: #ff8a8e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nf-hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .nf-hero h1 span {
+      background: var(--red);
+      color: #fff;
+      padding: 0 12px;
+      border-radius: 6px;
+    }
+
+    .nf-hero p {
+      max-width: 720px;
+      margin: 12px auto 0;
+      color: #d4d4dc;
+      font-size: 1rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Filter Tabs */
+    .nf-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 1240px;
+      margin: 10px auto 12px;
+      padding: 0 16px;
+    }
+
+    .nf-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid #35353c;
+      background: rgba(22, 22, 26, 0.88);
+      color: #d4d4d8;
+      font-size: 0.9rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .nf-tab:hover {
+      border-color: var(--red);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .nf-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .nf-tab-count {
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.78rem;
+    }
+
+    /* Controls Bar */
+    .nf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(12, 12, 15, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 15;
+    }
+
+    .nf-controls input,
+    .nf-controls select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #333338;
+      background: #1b1b1e;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .nf-controls input {
+      flex: 1 1 240px;
+      max-width: 380px;
+    }
+
+    .nf-controls select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f2f2f2' d='M2.2 4.2a.75.75 0 0 1 1.06 0L6 6.94l2.74-2.74a.75.75 0 1 1 1.06 1.06L6.53 8.53a.75.75 0 0 1-1.06 0L2.2 5.26a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px 12px;
+    }
+
+    /* Watch Progress Box */
+    .nf-progress {
+      max-width: 1204px;
+      margin: 20px auto 10px;
+      padding: 18px 20px;
+      background: rgba(22, 22, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nf-main {
+      max-width: 1240px;
+      margin: 10px auto 40px;
+      padding: 0 18px;
+    }
+
+    .nf-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 22px 0 16px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, rgba(230, 36, 41, 0.2), rgba(20, 20, 24, 0.88));
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    .nf-section-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: 0.4px;
+    }
+
+    .nf-section-header p {
+      margin: 3px 0 0;
+      color: #c2c2ca;
+      font-size: 0.88rem;
+    }
+
+    .nf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .nf-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(22, 22, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .nf-card:hover,
+    .nf-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: 0 10px 26px rgba(230, 36, 41, 0.32);
+      outline: none;
+    }
+
+    .nf-card-top {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: linear-gradient(155deg, #3a0b0d, #141418);
+    }
+
+    .nf-card-top .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #f2f2f2;
+      gap: 8px;
+    }
+
+    .nf-card-top .placeholder small {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ff8a8e;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nf-card-top img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nf-order-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      z-index: 1;
+    }
+
+    .nf-date-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e4e4e7;
+      font-size: 0.7rem;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    .nf-card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nf-card-body h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .nf-card-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nf-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .nf-series-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: rgba(230, 36, 41, 0.18);
+      color: #ffb4b7;
+      border: 1px solid rgba(230, 36, 41, 0.42);
+    }
+
+    /* ---------- Right Slide-In Season Posters Drawer ---------- */
+    .nf-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .nf-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nf-season-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(740px, 96vw);
+      background: linear-gradient(165deg, #1b1b21, #101014);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.75);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .nf-season-drawer.open {
+      transform: translateX(0);
+    }
+
+    .nf-drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      background: rgba(20, 20, 25, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+
+    .nf-drawer-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nf-drawer-header p {
+      margin: 6px 0 0;
+      color: #c4c4ce;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .nf-drawer-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .nf-drawer-close:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .nf-drawer-body {
+      padding: 20px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nf-season-poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
+    }
+
+    .nf-season-poster-card {
+      display: flex;
+      flex-direction: column;
+      background: rgba(28, 28, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .nf-season-poster-card:hover,
+    .nf-season-poster-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: var(--red);
+      box-shadow: 0 12px 28px rgba(230, 36, 41, 0.34);
+      outline: none;
+    }
+
+    .nf-season-poster-top {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: linear-gradient(155deg, #320b12, #141419);
+    }
+
+    .nf-season-poster-top .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .nf-season-poster-top .placeholder small {
+      font-size: 0.76rem;
+      color: #ff9a9e;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nf-season-poster-top img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nf-season-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      z-index: 1;
+    }
+
+    .nf-season-poster-info {
+      padding: 12px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nf-season-poster-info h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .nf-season-poster-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .nf-mini-progress {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .nf-mini-progress > div {
+      height: 100%;
+      background: var(--red);
+      transition: width 0.25s ease;
+    }
+
+    /* ---------- Episode Popup Modal Styles ---------- */
+    .nf-detail-box h4 {
+      margin: 14px 0 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ff7b7f;
+    }
+
+    .nf-detail-box p {
+      margin: 0;
+      color: #e4e4e7;
+    }
+
+    .nf-ep-progress-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nf-ep-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .nf-ep-progress-box .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #season-ep-fill {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), #ff5257);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nf-ep-list {
+      overflow-anchor: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nf-ep-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .nf-ep-row:hover {
+      border-color: var(--red);
+      background: rgba(230, 36, 41, 0.08);
+    }
+
+    .nf-ep-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nf-ep-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--red);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .nf-ep-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f4f4f6;
+    }
+
+    .nf-ep-dur {
+      font-size: 0.8rem;
+      color: #b4b4be;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nf-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .nf-modal-actions .watched-toggle {
+      margin-top: 0;
+    }
+
+    @media (max-width: 1240px) {
+      .nf-progress {
+        margin-left: 18px;
+        margin-right: 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nf-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .nf-progress {
+        margin: 14px 12px;
+        padding: 14px;
+      }
+      .nf-season-poster-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nf-top-nav" aria-label="Primary navigation">
+    <a href="index.html" class="nf-back-link">&larr; Back to Marvel Hub</a>
+    <a href="index.html" class="nf-nav-brand">MARVEL <span>HUB</span></a>
+  </nav>
+
+  <header class="nf-hero">
+    <span class="nf-eyebrow">The Defenders Saga &bull; Earth-616</span>
+    <h1>Marvel <span>Netflix</span> Series</h1>
+    <p>All 6 street-level Hell's Kitchen and Harlem series—13 seasons and 161 episodes with season-by-season watch order and episode progress tracking.</p>
+  </header>
+
+  <!-- Series Filter Tabs -->
+  <nav class="nf-tabs" id="nf-tabs" aria-label="Filter by Marvel Netflix Series">
+    <button class="nf-tab active" type="button" data-hero="all">
+      All Series <span class="nf-tab-count" id="count-all">6</span>
+    </button>
+    <button class="nf-tab" type="button" data-hero="daredevil">
+      Daredevil <span class="nf-tab-count">3S</span>
+    </button>
+    <button class="nf-tab" type="button" data-hero="jessica-jones">
+      Jessica Jones <span class="nf-tab-count">3S</span>
+    </button>
+    <button class="nf-tab" type="button" data-hero="luke-cage">
+      Luke Cage <span class="nf-tab-count">2S</span>
+    </button>
+    <button class="nf-tab" type="button" data-hero="iron-fist">
+      Iron Fist <span class="nf-tab-count">2S</span>
+    </button>
+    <button class="nf-tab" type="button" data-hero="the-defenders">
+      The Defenders <span class="nf-tab-count">1S</span>
+    </button>
+    <button class="nf-tab" type="button" data-hero="the-punisher">
+      The Punisher <span class="nf-tab-count">2S</span>
+    </button>
+  </nav>
+
+  <!-- Search, View Mode, Status & Sort Controls -->
+  <section class="nf-controls" aria-label="Filter Marvel Netflix series">
+    <input id="nf-search" type="search" placeholder="Search series, season, character, or episode...">
+
+    <select id="nf-view" aria-label="View mode">
+      <option value="series">View: By Series (6 Shows)</option>
+      <option value="seasons">View: Season Release Order (13 Seasons)</option>
+    </select>
+
+    <select id="nf-status" aria-label="Filter by watch status">
+      <option value="all">All Status</option>
+      <option value="watched">Watched</option>
+      <option value="unwatched">Unwatched</option>
+    </select>
+
+    <select id="nf-sort" aria-label="Sort Marvel Netflix titles">
+      <option value="release">Release / Chronological Order</option>
+      <option value="az">Title A–Z</option>
+    </select>
+
+    <button id="nf-reset" class="control-btn" type="button">Reset</button>
+  </section>
+
+  <!-- Personal Defenders Saga Watch Progress -->
+  <section class="nf-progress" aria-label="Defenders Saga watch progress">
+    <div class="progress-heading">
+      <h2>Your Defenders Saga Watch Progress</h2>
+      <span id="nf-percent">0%</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Defenders Saga watch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="nf-track">
+      <div id="progress-fill"></div>
+    </div>
+    <div class="progress-stats">
+      <span><strong id="nf-watched-time">0h 0m</strong> watched</span>
+      <span><strong id="nf-total-time">0h 0m</strong> total runtime</span>
+      <span><strong id="nf-watched-eps">0</strong> / <strong id="nf-total-eps">161</strong> episodes watched</span>
+    </div>
+  </section>
+
+  <p id="nf-count-label" class="count"></p>
+
+  <main class="nf-main" id="nf-container"></main>
+
+  <p id="nf-empty" class="empty" hidden>No Marvel Netflix titles match your search or filter. Click Reset to view all.</p>
+
+  <!-- Slide-In Right Drawer for Series Seasons -->
+  <div id="season-drawer-backdrop" class="nf-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="season-drawer" class="nf-season-drawer" aria-modal="true" aria-labelledby="drawer-series-title" hidden>
+    <div class="nf-drawer-header">
+      <div>
+        <h2 id="drawer-series-title">Series Seasons</h2>
+        <p id="drawer-series-desc"></p>
+      </div>
+      <button id="drawer-close" class="nf-drawer-close" type="button" aria-label="Close seasons panel">&times;</button>
+    </div>
+    <div id="drawer-body" class="nf-drawer-body"></div>
+  </aside>
+
+  <!-- Season Episode Modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="close" class="close" type="button" aria-label="Close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>This is a fan-made, non-commercial website. Not affiliated with, endorsed by, or sponsored by Marvel or Disney.</p>
+    <p>All characters, titles and artwork belong to their respective owners.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const PLATFORM_INFO = {
+        jiohotstar: { name: "JioHotstar", logo: "images/ott/jiohotstar.png" }
+      };
+
+      const NETFLIX_SERIES = [
+        {
+          id: "daredevil",
+          title: "Marvel's Daredevil",
+          releaseYear: 2015,
+          releaseDate: "Apr 10, 2015",
+          releaseOrder: 1,
+          inUniverseYear: "2015–2018 (Hell's Kitchen)",
+          poster: "images/movie-poster/daredevil.jpg",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              sagaOrder: 1,
+              label: "Season 1",
+              year: 2015,
+              releaseDate: "Apr 10, 2015",
+              runtime: 719,
+              poster: "images/movie-poster/daredevil-s1.jpg",
+              plot: "Blinded as a young boy, lawyer Matt Murdock fights injustice by day in court and by night as the masked vigilante Daredevil against rising crime lord Wilson Fisk.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-daredevil/1260091261" }],
+              episodes: [
+                { id: "e1", title: "Into the Ring", duration: 53 },
+                { id: "e2", title: "Cut Man", duration: 53 },
+                { id: "e3", title: "Rabbit in a Snowstorm", duration: 52 },
+                { id: "e4", title: "In the Blood", duration: 53 },
+                { id: "e5", title: "World on Fire", duration: 56 },
+                { id: "e6", title: "Condemned", duration: 48 },
+                { id: "e7", title: "Stick", duration: 51 },
+                { id: "e8", title: "Shadows in the Glass", duration: 54 },
+                { id: "e9", title: "Speak of the Devil", duration: 58 },
+                { id: "e10", title: "Nelson v. Murdock", duration: 57 },
+                { id: "e11", title: "The Path of the Righteous", duration: 59 },
+                { id: "e12", title: "The Ones We Leave Behind", duration: 60 },
+                { id: "e13", title: "Daredevil", duration: 56 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              sagaOrder: 3,
+              label: "Season 2",
+              year: 2016,
+              releaseDate: "Mar 18, 2016",
+              runtime: 715,
+              poster: "images/movie-poster/daredevil-s2.webp",
+              plot: "Just when Matt thinks order has returned to Hell's Kitchen, lethal vigilante Frank Castle (The Punisher) and Matt's former love Elektra Natchios ignite a war with The Hand.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-daredevil/1260091261" }],
+              episodes: [
+                { id: "e1", title: "Bang", duration: 49 },
+                { id: "e2", title: "Dogs to a Gunfight", duration: 50 },
+                { id: "e3", title: "New York's Finest", duration: 48 },
+                { id: "e4", title: "Penny and Dime", duration: 61 },
+                { id: "e5", title: "Kinbaku", duration: 56 },
+                { id: "e6", title: "Regrets Only", duration: 56 },
+                { id: "e7", title: "Semper Fidelis", duration: 55 },
+                { id: "e8", title: "Guilty as Sin", duration: 54 },
+                { id: "e9", title: "Seven Minutes in Heaven", duration: 59 },
+                { id: "e10", title: "The Man in the Box", duration: 53 },
+                { id: "e11", title: ".380", duration: 55 },
+                { id: "e12", title: "The Dark at the End of the Tunnel", duration: 54 },
+                { id: "e13", title: "A Cold Day in Hell's Kitchen", duration: 58 }
+              ]
+            },
+            {
+              id: "s3",
+              seasonNumber: 3,
+              sagaOrder: 11,
+              label: "Season 3",
+              year: 2018,
+              releaseDate: "Oct 19, 2018",
+              runtime: 654,
+              poster: "images/movie-poster/daredevil-s3.webp",
+              plot: "Following the events of The Defenders, a shattered Matt Murdock re-emerges in his black vigilante suit as Wilson Fisk engineers his release from prison and turns FBI agent Dex Poindexter into a deadly impostor.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-daredevil/1260091261" }],
+              episodes: [
+                { id: "e1", title: "Resurrection", duration: 52 },
+                { id: "e2", title: "Please", duration: 49 },
+                { id: "e3", title: "No Good Deed", duration: 48 },
+                { id: "e4", title: "Blindsided", duration: 53 },
+                { id: "e5", title: "The Perfect Game", duration: 48 },
+                { id: "e6", title: "The Devil You Know", duration: 53 },
+                { id: "e7", title: "Aftermath", duration: 49 },
+                { id: "e8", title: "Upstairs/Downstairs", duration: 49 },
+                { id: "e9", title: "Revelations", duration: 53 },
+                { id: "e10", title: "Karen", duration: 45 },
+                { id: "e11", title: "Reunion", duration: 49 },
+                { id: "e12", title: "One Last Shot", duration: 54 },
+                { id: "e13", title: "A New Napkin", duration: 53 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "jessica-jones",
+          title: "Marvel's Jessica Jones",
+          releaseYear: 2015,
+          releaseDate: "Nov 20, 2015",
+          releaseOrder: 2,
+          inUniverseYear: "2015–2019 (New York City)",
+          poster: "images/movie-poster/jessica-jones.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              sagaOrder: 2,
+              label: "Season 1",
+              year: 2015,
+              releaseDate: "Nov 20, 2015",
+              runtime: 676,
+              poster: "images/movie-poster/jessica-jones-s1.webp",
+              plot: "Haunted by her traumatic past, super-powered private investigator Jessica Jones must confront mind-controlling sociopath Kilgrave when he resurfaces in New York.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-jessica-jones/1260089834" }],
+              episodes: [
+                { id: "e1", title: "AKA Ladies Night", duration: 53 },
+                { id: "e2", title: "AKA Crush Syndrome", duration: 53 },
+                { id: "e3", title: "AKA It's Called Whiskey", duration: 54 },
+                { id: "e4", title: "AKA 99 Friends", duration: 50 },
+                { id: "e5", title: "AKA The Sandwich Saved Me", duration: 50 },
+                { id: "e6", title: "AKA You're a Winner!", duration: 54 },
+                { id: "e7", title: "AKA Top Shelf Perverts", duration: 55 },
+                { id: "e8", title: "AKA WWJD?", duration: 51 },
+                { id: "e9", title: "AKA Sin Bin", duration: 56 },
+                { id: "e10", title: "AKA 1,000 Cuts", duration: 47 },
+                { id: "e11", title: "AKA I've Got the Blues", duration: 51 },
+                { id: "e12", title: "AKA Take a Bloody Number", duration: 55 },
+                { id: "e13", title: "AKA Smile", duration: 53 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              sagaOrder: 8,
+              label: "Season 2",
+              year: 2018,
+              releaseDate: "Mar 8, 2018",
+              runtime: 669,
+              poster: "images/movie-poster/jessica-jones-s2.webp",
+              plot: "Now known across New York as a powered killer, Jessica investigates the secret IGH experiments that gave her abilities—and uncovers a shocking truth about her mother.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-jessica-jones/1260089834" }],
+              episodes: [
+                { id: "e1", title: "AKA Start at the Beginning", duration: 55 },
+                { id: "e2", title: "AKA Freak Accident", duration: 55 },
+                { id: "e3", title: "AKA Sole Survivor", duration: 55 },
+                { id: "e4", title: "AKA God Help the Hobo", duration: 51 },
+                { id: "e5", title: "AKA The Octopus", duration: 53 },
+                { id: "e6", title: "AKA Facetime", duration: 50 },
+                { id: "e7", title: "AKA I Want Your Cray Cray", duration: 56 },
+                { id: "e8", title: "AKA Ain't We Got Fun", duration: 51 },
+                { id: "e9", title: "AKA Shark in the Bathtub, Monster in the Bed", duration: 51 },
+                { id: "e10", title: "AKA Pork Chop", duration: 56 },
+                { id: "e11", title: "AKA Three Lives and Counting", duration: 51 },
+                { id: "e12", title: "AKA Pray for My Patsy", duration: 48 },
+                { id: "e13", title: "AKA Playland", duration: 55 }
+              ]
+            },
+            {
+              id: "s3",
+              seasonNumber: 3,
+              sagaOrder: 13,
+              label: "Season 3",
+              year: 2019,
+              releaseDate: "Jun 14, 2019",
+              runtime: 653,
+              poster: "images/movie-poster/jessica-jones-s3.webp",
+              plot: "Jessica crosses paths with calculating serial killer Gregory Sallinger while trying to repair her fractured bond with Trish Walker, who has embraced her new abilities as Hellcat.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-jessica-jones/1260089834" }],
+              episodes: [
+                { id: "e1", title: "AKA The Perfect Burger", duration: 53 },
+                { id: "e2", title: "AKA You're Welcome", duration: 55 },
+                { id: "e3", title: "AKA I Have No Spleen", duration: 56 },
+                { id: "e4", title: "AKA Customer Service Is Standing By", duration: 48 },
+                { id: "e5", title: "AKA I Wish", duration: 55 },
+                { id: "e6", title: "AKA Sorry Face", duration: 53 },
+                { id: "e7", title: "AKA The Double Half-Wappinger", duration: 52 },
+                { id: "e8", title: "AKA Camera Friendly", duration: 44 },
+                { id: "e9", title: "AKA I Did Something Today", duration: 51 },
+                { id: "e10", title: "AKA Hero Pants", duration: 51 },
+                { id: "e11", title: "AKA Hellcat", duration: 48 },
+                { id: "e12", title: "AKA A Lotta Worms", duration: 54 },
+                { id: "e13", title: "AKA Everything", duration: 53 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "luke-cage",
+          title: "Marvel's Luke Cage",
+          releaseYear: 2016,
+          releaseDate: "Sep 30, 2016",
+          releaseOrder: 3,
+          inUniverseYear: "2016–2018 (Harlem)",
+          poster: "images/movie-poster/luke-cage.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              sagaOrder: 4,
+              label: "Season 1",
+              year: 2016,
+              releaseDate: "Sep 30, 2016",
+              runtime: 727,
+              poster: "images/movie-poster/luke-cage-s1.webp",
+              plot: "After a sabotaged prison experiment leaves him with superhuman strength and unbreakable skin, fugitive Luke Cage tries to rebuild a quiet life in Harlem until Cottonmouth and Diamondback force him to fight for his neighborhood.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-luke-cage/1260091266" }],
+              episodes: [
+                { id: "e1", title: "Moment of Truth", duration: 56 },
+                { id: "e2", title: "Code of the Streets", duration: 60 },
+                { id: "e3", title: "Who's Gonna Take the Weight?", duration: 55 },
+                { id: "e4", title: "Step in the Arena", duration: 56 },
+                { id: "e5", title: "Just to Get a Rep", duration: 56 },
+                { id: "e6", title: "Suckas Need Bodyguards", duration: 55 },
+                { id: "e7", title: "Manifest", duration: 59 },
+                { id: "e8", title: "Blowin' Up the Spot", duration: 55 },
+                { id: "e9", title: "DWYCK", duration: 55 },
+                { id: "e10", title: "Take It Personal", duration: 55 },
+                { id: "e11", title: "Now You're Mine", duration: 54 },
+                { id: "e12", title: "Soliloquy of Chaos", duration: 55 },
+                { id: "e13", title: "You Know My Steez", duration: 56 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              sagaOrder: 9,
+              label: "Season 2",
+              year: 2018,
+              releaseDate: "Jun 22, 2018",
+              runtime: 752,
+              poster: "images/movie-poster/luke-cage-s2.jpg",
+              plot: "Having cleared his name, Luke Cage is a celebrity protector in Harlem—until formidable Jamaican gang leader Bushmaster arrives with powers that rival Luke's own.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-luke-cage/1260091266" }],
+              episodes: [
+                { id: "e1", title: "Soul Brother #1", duration: 56 },
+                { id: "e2", title: "Straighten It Out", duration: 62 },
+                { id: "e3", title: "Wig Out", duration: 61 },
+                { id: "e4", title: "I Get Physical", duration: 55 },
+                { id: "e5", title: "All Souled Out", duration: 58 },
+                { id: "e6", title: "The Basement", duration: 56 },
+                { id: "e7", title: "On and On", duration: 56 },
+                { id: "e8", title: "If It Ain't Rough, It Ain't Right", duration: 55 },
+                { id: "e9", title: "For Pete's Sake", duration: 63 },
+                { id: "e10", title: "The Main Ingredient", duration: 55 },
+                { id: "e11", title: "The Creator", duration: 55 },
+                { id: "e12", title: "Can't Front on Me", duration: 62 },
+                { id: "e13", title: "They Reminisce Over You", duration: 58 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "iron-fist",
+          title: "Marvel's Iron Fist",
+          releaseYear: 2017,
+          releaseDate: "Mar 17, 2017",
+          releaseOrder: 4,
+          inUniverseYear: "2017–2018 (New York City)",
+          poster: "images/movie-poster/iron-fist.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              sagaOrder: 5,
+              label: "Season 1",
+              year: 2017,
+              releaseDate: "Mar 17, 2017",
+              runtime: 716,
+              poster: "images/movie-poster/iron-fist-s1.jpg",
+              plot: "Presumed dead for 15 years after a plane crash in the Himalayas, Danny Rand returns to New York City to reclaim his family's company and wield the mystical power of the Iron Fist against The Hand.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-iron-fist/1260091270" }],
+              episodes: [
+                { id: "e1", title: "Snow Gives Way", duration: 56 },
+                { id: "e2", title: "Shadow Hawk Takes Flight", duration: 59 },
+                { id: "e3", title: "Rolling Thunder Cannon Punch", duration: 57 },
+                { id: "e4", title: "Eight Diagram Dragon Palm", duration: 53 },
+                { id: "e5", title: "Under Leaf Pluck Lotus", duration: 56 },
+                { id: "e6", title: "Immortal Emerges from Cave", duration: 52 },
+                { id: "e7", title: "Felling Tree with Roots", duration: 54 },
+                { id: "e8", title: "The Blessing of Many Fractures", duration: 52 },
+                { id: "e9", title: "The Mistress of All Agonies", duration: 58 },
+                { id: "e10", title: "Black Tiger Steals Heart", duration: 54 },
+                { id: "e11", title: "Lead Horse Back to Stable", duration: 51 },
+                { id: "e12", title: "Bar the Big Boss", duration: 56 },
+                { id: "e13", title: "Dragon Plays with Fire", duration: 58 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              sagaOrder: 10,
+              label: "Season 2",
+              year: 2018,
+              releaseDate: "Sep 7, 2018",
+              runtime: 518,
+              poster: "images/movie-poster/iron-fist-s2.jpg",
+              plot: "While Danny Rand works alongside Colleen Wing to keep peace on New York's streets, his former K'un-Lun brother Davos arrives determined to steal the Iron Fist's power.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-iron-fist/1260091270" }],
+              episodes: [
+                { id: "e1", title: "The Fury of Iron Fist", duration: 53 },
+                { id: "e2", title: "The City's Not for Burning", duration: 52 },
+                { id: "e3", title: "This Deadly Secret", duration: 52 },
+                { id: "e4", title: "Target: Iron Fist", duration: 52 },
+                { id: "e5", title: "Heart of the Dragon", duration: 52 },
+                { id: "e6", title: "The Dragon Dies at Dawn", duration: 51 },
+                { id: "e7", title: "Morning of the Mindstorm", duration: 53 },
+                { id: "e8", title: "Citadel on the Edge of Vengeance", duration: 51 },
+                { id: "e9", title: "War Without End", duration: 51 },
+                { id: "e10", title: "A Duel of Iron", duration: 51 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "the-defenders",
+          title: "Marvel's The Defenders",
+          releaseYear: 2017,
+          releaseDate: "Aug 18, 2017",
+          releaseOrder: 5,
+          inUniverseYear: "2017 (New York Crossover)",
+          poster: "images/movie-poster/the-defenders.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              sagaOrder: 6,
+              label: "Limited Series (Season 1)",
+              year: 2017,
+              releaseDate: "Aug 18, 2017",
+              runtime: 407,
+              poster: "images/movie-poster/the-defenders-s1.webp",
+              plot: "Daredevil, Jessica Jones, Luke Cage, and Iron Fist reluctantly join forces in New York City to stop Alexandra and a resurrected Elektra from unleashing The Hand's endgame beneath Midland Circle.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-the-defenders/1260091248" }],
+              episodes: [
+                { id: "e1", title: "The H Word", duration: 54 },
+                { id: "e2", title: "Mean Right Hook", duration: 51 },
+                { id: "e3", title: "Worst Behavior", duration: 50 },
+                { id: "e4", title: "Royal Dragon", duration: 44 },
+                { id: "e5", title: "Take Shelter", duration: 52 },
+                { id: "e6", title: "Ashes, Ashes", duration: 49 },
+                { id: "e7", title: "Fish in the Jailhouse", duration: 52 },
+                { id: "e8", title: "The Defenders", duration: 55 }
+              ]
+            }
+          ]
+        },
+        {
+          id: "the-punisher",
+          title: "Marvel's The Punisher",
+          releaseYear: 2017,
+          releaseDate: "Nov 17, 2017",
+          releaseOrder: 6,
+          inUniverseYear: "2017–2019 (New York City)",
+          poster: "images/movie-poster/the-punisher.webp",
+          seasons: [
+            {
+              id: "s1",
+              seasonNumber: 1,
+              sagaOrder: 7,
+              label: "Season 1",
+              year: 2017,
+              releaseDate: "Nov 17, 2017",
+              runtime: 693,
+              poster: "images/movie-poster/the-punisher-s1.webp",
+              plot: "After exacting revenge on those responsible for his family's murder, former Marine Frank Castle uncovers a covert CIA black-ops conspiracy tied to his past in Kandahar.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-the-punisher/1260091274" }],
+              episodes: [
+                { id: "e1", title: "3AM", duration: 52 },
+                { id: "e2", title: "Two Dead Men", duration: 55 },
+                { id: "e3", title: "Kandahar", duration: 57 },
+                { id: "e4", title: "Resupply", duration: 52 },
+                { id: "e5", title: "Gunner", duration: 58 },
+                { id: "e6", title: "The Judas Goat", duration: 56 },
+                { id: "e7", title: "Crosshairs", duration: 51 },
+                { id: "e8", title: "Cold Steel", duration: 53 },
+                { id: "e9", title: "Front Toward Enemy", duration: 56 },
+                { id: "e10", title: "Virtue of the Vicious", duration: 49 },
+                { id: "e11", title: "Danger Close", duration: 52 },
+                { id: "e12", title: "Home", duration: 54 },
+                { id: "e13", title: "Memento Mori", duration: 58 }
+              ]
+            },
+            {
+              id: "s2",
+              seasonNumber: 2,
+              sagaOrder: 12,
+              label: "Season 2",
+              year: 2019,
+              releaseDate: "Jan 18, 2019",
+              runtime: 685,
+              poster: "images/movie-poster/the-punisher-s2.webp",
+              plot: "While trying to live quietly on the road, Frank Castle intervenes to protect teen runaway Amy Bendix—drawing him into a war with religious assassin John Pilgrim and a scarred Billy Russo.",
+              platforms: [{ id: "jiohotstar", url: "https://www.hotstar.com/in/shows/marvels-the-punisher/1260091274" }],
+              episodes: [
+                { id: "e1", title: "Roadhouse Blues", duration: 55 },
+                { id: "e2", title: "Fight or Flight", duration: 55 },
+                { id: "e3", title: "Trouble the Water", duration: 53 },
+                { id: "e4", title: "Scar Tissue", duration: 50 },
+                { id: "e5", title: "One-Eyed Jacks", duration: 55 },
+                { id: "e6", title: "Nakazat", duration: 50 },
+                { id: "e7", title: "One Bad Day", duration: 51 },
+                { id: "e8", title: "My Brother's Keeper", duration: 55 },
+                { id: "e9", title: "Flustercluck", duration: 52 },
+                { id: "e10", title: "The Dark Hearts of Men", duration: 50 },
+                { id: "e11", title: "The Abyss", duration: 53 },
+                { id: "e12", title: "Collision Course", duration: 53 },
+                { id: "e13", title: "The Whirlwind", duration: 53 }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = "marvelHubNetflixWatched";
+      const EPISODE_STORAGE_KEY = "marvelHubNetflixEpisodes";
+      let watchedIds = loadWatched();
+      let episodeMap = loadEpisodeMap();
+      let activeHero = "all";
+      let activeDrawerSeriesId = null;
+
+      function loadWatched() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return new Set(Array.isArray(raw) ? raw : []);
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveWatched() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...watchedIds]));
+        } catch (err) {
+          console.warn("Unable to save Netflix watch progress:", err);
+        }
+      }
+
+      function loadEpisodeMap() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(EPISODE_STORAGE_KEY) || "{}");
+          return raw && typeof raw === "object" ? raw : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveEpisodeMap() {
+        try {
+          localStorage.setItem(EPISODE_STORAGE_KEY, JSON.stringify(episodeMap));
+        } catch (err) {
+          console.warn("Unable to save Netflix episode progress:", err);
+        }
+      }
+
+      function epKey(seriesId, seasonId) {
+        return `${seriesId}__${seasonId}`;
+      }
+
+      function getWatchedEpisodeIds(seriesId, season) {
+        if (!season || !Array.isArray(season.episodes)) return [];
+        const saved = Array.isArray(episodeMap[epKey(seriesId, season.id)])
+          ? episodeMap[epKey(seriesId, season.id)]
+          : [];
+        const valid = new Set(season.episodes.map(e => e.id));
+        return saved.filter(id => valid.has(id));
+      }
+
+      function isSeasonWatched(seriesId, season) {
+        if (!season || !Array.isArray(season.episodes) || season.episodes.length === 0) return false;
+        return getWatchedEpisodeIds(seriesId, season).length === season.episodes.length;
+      }
+
+      function getSeasonWatchedRuntime(seriesId, season) {
+        const checked = new Set(getWatchedEpisodeIds(seriesId, season));
+        return season.episodes
+          .filter(ep => checked.has(ep.id))
+          .reduce((sum, ep) => sum + (Number(ep.duration) || 0), 0);
+      }
+
+      function getSeriesRuntime(series) {
+        return series.seasons.reduce((sum, s) => sum + s.runtime, 0);
+      }
+
+      function getSeriesWatchedRuntime(series) {
+        return series.seasons.reduce((sum, s) => sum + getSeasonWatchedRuntime(series.id, s), 0);
+      }
+
+      function isSeriesFullyWatched(series) {
+        return series.seasons.every(s => isSeasonWatched(series.id, s));
+      }
+
+      function syncSeriesWatchedFlag(series) {
+        if (isSeriesFullyWatched(series)) watchedIds.add(series.id);
+        else watchedIds.delete(series.id);
+        saveWatched();
+      }
+
+      function getWatchedSeasonsCount(series) {
+        return series.seasons.filter(s => isSeasonWatched(series.id, s)).length;
+      }
+
+      function getSearchTextForSeries(series) {
+        const parts = [series.title, series.releaseDate, series.inUniverseYear];
+        series.seasons.forEach(s => {
+          parts.push(s.label, s.releaseDate, s.plot || "");
+          s.episodes.forEach(ep => parts.push(ep.title));
+        });
+        return parts.join(" ").toLowerCase();
+      }
+
+      function getSearchTextForSeason(series, season) {
+        const parts = [
+          series.title,
+          season.label,
+          season.releaseDate,
+          season.plot || "",
+          ...season.episodes.map(ep => ep.title)
+        ];
+        return parts.join(" ").toLowerCase();
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatRuntime(mins) {
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return `${h}h ${m}m`;
+      }
+
+      const tabsEl = document.getElementById("nf-tabs");
+      const searchEl = document.getElementById("nf-search");
+      const viewEl = document.getElementById("nf-view");
+      const statusEl = document.getElementById("nf-status");
+      const sortEl = document.getElementById("nf-sort");
+      const resetEl = document.getElementById("nf-reset");
+      const containerEl = document.getElementById("nf-container");
+      const emptyEl = document.getElementById("nf-empty");
+      const countLabelEl = document.getElementById("nf-count-label");
+      const drawerBackdropEl = document.getElementById("season-drawer-backdrop");
+      const drawerEl = document.getElementById("season-drawer");
+      const drawerTitleEl = document.getElementById("drawer-series-title");
+      const drawerDescEl = document.getElementById("drawer-series-desc");
+      const drawerBodyEl = document.getElementById("drawer-body");
+      const modalEl = document.getElementById("modal");
+      const modalContentEl = document.getElementById("modal-content");
+
+      function updateCounts() {
+        let totalEpisodes = 0;
+        let watchedEpisodes = 0;
+        let totalMins = 0;
+        let watchedMins = 0;
+
+        NETFLIX_SERIES.forEach(series => {
+          series.seasons.forEach(season => {
+            totalEpisodes += season.episodes.length;
+            watchedEpisodes += getWatchedEpisodeIds(series.id, season).length;
+            totalMins += season.runtime;
+            watchedMins += getSeasonWatchedRuntime(series.id, season);
+          });
+        });
+
+        const pct = totalEpisodes ? Math.round((watchedEpisodes / totalEpisodes) * 100) : 0;
+
+        document.getElementById("nf-percent").textContent = `${pct}%`;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+        document.getElementById("nf-track").setAttribute("aria-valuenow", pct);
+        document.getElementById("nf-watched-time").textContent = formatRuntime(watchedMins);
+        document.getElementById("nf-total-time").textContent = formatRuntime(totalMins);
+        document.getElementById("nf-watched-eps").textContent = watchedEpisodes;
+        document.getElementById("nf-total-eps").textContent = totalEpisodes;
+      }
+
+      function seriesCardHTML(series) {
+        const watchedSeasonsCount = getWatchedSeasonsCount(series);
+        const isWatched = isSeriesFullyWatched(series);
+        const totalEps = series.seasons.reduce((sum, s) => sum + s.episodes.length, 0);
+        const totalRuntime = getSeriesRuntime(series);
+
+        let statusBadge = "";
+        if (isWatched) {
+          statusBadge = `<span class="watched-tag">&#10003; Watched</span>`;
+        } else if (watchedSeasonsCount > 0) {
+          statusBadge = `<span class="watched-tag">${watchedSeasonsCount}/${series.seasons.length} Seasons</span>`;
+        }
+
+        return `
+          <button class="nf-card" type="button" data-kind="series" data-series-id="${esc(series.id)}" aria-label="View seasons for ${esc(series.title)}">
+            <div class="nf-card-top">
+              <div class="placeholder">
+                <span>${esc(series.title)}</span>
+                <small>${esc(series.releaseYear)}</small>
+              </div>
+              <img src="${esc(series.poster)}" alt="${esc(series.title)} poster" loading="lazy" onerror="this.remove()">
+              <span class="nf-order-badge">#${esc(series.releaseOrder)}</span>
+              <span class="nf-date-badge">${esc(series.releaseDate)}</span>
+            </div>
+            <div class="nf-card-body">
+              <h3>${esc(series.title)}</h3>
+              <div class="nf-card-meta">${totalEps} Episodes &bull; ${formatRuntime(totalRuntime)}</div>
+              <div class="nf-tags">
+                <span class="nf-series-pill">${series.seasons.length} ${series.seasons.length === 1 ? "Season" : "Seasons"} &rarr;</span>
+                ${statusBadge}
+              </div>
+            </div>
+          </button>
+        `;
+      }
+
+      function seasonCardHTML(entry) {
+        const { series, season } = entry;
+        const checkedCount = getWatchedEpisodeIds(series.id, season).length;
+        const totalEps = season.episodes.length;
+        const isWatched = isSeasonWatched(series.id, season);
+
+        let statusBadge = "";
+        if (isWatched) {
+          statusBadge = `<span class="watched-tag">&#10003; Watched</span>`;
+        } else if (checkedCount > 0) {
+          statusBadge = `<span class="watched-tag">${checkedCount}/${totalEps} Eps</span>`;
+        }
+
+        return `
+          <button class="nf-card" type="button" data-kind="season" data-series-id="${esc(series.id)}" data-season-id="${esc(season.id)}" aria-label="View episodes for ${esc(series.title)} ${esc(season.label)}">
+            <div class="nf-card-top">
+              <div class="placeholder">
+                <span>${esc(series.title)}</span>
+                <small>${esc(season.label)}</small>
+              </div>
+              <img src="${esc(season.poster || series.poster)}" alt="${esc(series.title)} ${esc(season.label)} poster" loading="lazy" onerror="this.remove()">
+              <span class="nf-order-badge">#${esc(season.sagaOrder)} Watch Order</span>
+              <span class="nf-date-badge">${esc(season.releaseDate)}</span>
+            </div>
+            <div class="nf-card-body">
+              <h3>${esc(series.title)} &mdash; ${esc(season.label)}</h3>
+              <div class="nf-card-meta">${totalEps} Episodes &bull; ${formatRuntime(season.runtime)}</div>
+              ${statusBadge ? `<div class="nf-tags">${statusBadge}</div>` : ""}
+            </div>
+          </button>
+        `;
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const view = viewEl.value;
+        const status = statusEl.value;
+        const sort = sortEl.value;
+
+        if (view === "series") {
+          let filtered = NETFLIX_SERIES.filter(series => {
+            if (activeHero !== "all" && series.id !== activeHero) return false;
+            if (status === "watched" && !isSeriesFullyWatched(series)) return false;
+            if (status === "unwatched" && isSeriesFullyWatched(series)) return false;
+            if (q && !getSearchTextForSeries(series).includes(q)) return false;
+            return true;
+          });
+
+          filtered.sort((a, b) => {
+            if (sort === "az") return a.title.localeCompare(b.title);
+            return a.releaseOrder - b.releaseOrder;
+          });
+
+          countLabelEl.textContent = `Showing ${filtered.length} of ${NETFLIX_SERIES.length} Marvel Netflix series`;
+
+          if (filtered.length === 0) {
+            containerEl.innerHTML = "";
+            emptyEl.hidden = false;
+            return;
+          }
+
+          emptyEl.hidden = true;
+          containerEl.innerHTML = `
+            <div class="nf-section-header">
+              <div>
+                <h2>The Defenders Saga (2015–2019)</h2>
+                <p>Click any series poster to slide open its seasons and check off individual episodes.</p>
+              </div>
+              <span class="saga-pill">${filtered.length} ${filtered.length === 1 ? "Series" : "Series"}</span>
+            </div>
+            <div class="nf-grid">
+              ${filtered.map(seriesCardHTML).join("")}
+            </div>
+          `;
+        } else {
+          const allSeasons = [];
+          NETFLIX_SERIES.forEach(series => {
+            series.seasons.forEach(season => {
+              allSeasons.push({ series, season });
+            });
+          });
+
+          let filtered = allSeasons.filter(entry => {
+            if (activeHero !== "all" && entry.series.id !== activeHero) return false;
+            const watched = isSeasonWatched(entry.series.id, entry.season);
+            if (status === "watched" && !watched) return false;
+            if (status === "unwatched" && watched) return false;
+            if (q && !getSearchTextForSeason(entry.series, entry.season).includes(q)) return false;
+            return true;
+          });
+
+          filtered.sort((a, b) => {
+            if (sort === "az") {
+              const nameA = `${a.series.title} ${a.season.label}`;
+              const nameB = `${b.series.title} ${b.season.label}`;
+              return nameA.localeCompare(nameB);
+            }
+            return a.season.sagaOrder - b.season.sagaOrder;
+          });
+
+          countLabelEl.textContent = `Showing ${filtered.length} of ${allSeasons.length} Defenders Saga seasons`;
+
+          if (filtered.length === 0) {
+            containerEl.innerHTML = "";
+            emptyEl.hidden = false;
+            return;
+          }
+
+          emptyEl.hidden = true;
+          containerEl.innerHTML = `
+            <div class="nf-section-header">
+              <div>
+                <h2>Complete 13-Season Interwoven Watch Order</h2>
+                <p>Recommended release &amp; chronological sequence across all six shows.</p>
+              </div>
+              <span class="saga-pill">${filtered.length} ${filtered.length === 1 ? "Season" : "Seasons"}</span>
+            </div>
+            <div class="nf-grid">
+              ${filtered.map(seasonCardHTML).join("")}
+            </div>
+          `;
+        }
+      }
+
+      function syncSeasonDrawerUI(seriesId) {
+        const series = NETFLIX_SERIES.find(t => t.id === seriesId);
+        if (!series) return;
+        series.seasons.forEach(s => {
+          const card = drawerBodyEl.querySelector(
+            `.nf-season-poster-card[data-series-id="${CSS.escape(seriesId)}"][data-season-id="${CSS.escape(s.id)}"]`
+          );
+          if (!card) return;
+          const checkedCount = getWatchedEpisodeIds(series.id, s).length;
+          const totalEps = s.episodes.length;
+          const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+          const done = checkedCount === totalEps && totalEps > 0;
+          const subs = card.querySelectorAll(".nf-season-poster-sub");
+          if (subs[2]) {
+            subs[2].innerHTML = done ? "&#10003; Completed" : `${checkedCount}/${totalEps} Episodes (${pct}%)`;
+          }
+          const bar = card.querySelector(".nf-mini-progress > div");
+          if (bar) bar.style.width = `${pct}%`;
+        });
+      }
+
+      function openSeasonDrawer(seriesId) {
+        const series = NETFLIX_SERIES.find(t => t.id === seriesId);
+        if (!series) return;
+        activeDrawerSeriesId = seriesId;
+
+        drawerTitleEl.textContent = `${series.title} (${series.releaseDate})`;
+        drawerDescEl.textContent = "Select a season poster below to view season details, check off episode progress, and stream on JioHotstar.";
+
+        drawerBodyEl.innerHTML = `
+          <div class="nf-season-poster-grid">
+            ${series.seasons.map(s => {
+              const checkedCount = getWatchedEpisodeIds(series.id, s).length;
+              const totalEps = s.episodes.length;
+              const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+              const done = checkedCount === totalEps && totalEps > 0;
+              return `
+                <button
+                  class="nf-season-poster-card"
+                  type="button"
+                  data-series-id="${esc(series.id)}"
+                  data-season-id="${esc(s.id)}"
+                  aria-label="Open ${esc(series.title)} ${esc(s.label)}"
+                >
+                  <div class="nf-season-poster-top">
+                    <div class="placeholder">
+                      <span>${esc(series.title)}</span>
+                      <small>${esc(s.label)} &bull; ${esc(s.releaseDate)}</small>
+                    </div>
+                    <img src="${esc(s.poster || series.poster)}" alt="${esc(series.title)} ${esc(s.label)} poster" loading="lazy" onerror="this.remove()">
+                    <span class="nf-season-badge">S${esc(s.seasonNumber)} &bull; #${esc(s.sagaOrder)}</span>
+                  </div>
+                  <div class="nf-season-poster-info">
+                    <h3>${esc(s.label)}</h3>
+                    <div class="nf-season-poster-sub">Released: ${esc(s.releaseDate)}</div>
+                    <div class="nf-season-poster-sub">${totalEps} Episodes &bull; ${formatRuntime(s.runtime)}</div>
+                    <div class="nf-season-poster-sub">${done ? "&#10003; Completed" : `${checkedCount}/${totalEps} Episodes (${pct}%)`}</div>
+                    <div class="nf-mini-progress"><div style="width: ${pct}%;"></div></div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        drawerEl.hidden = false;
+        drawerBackdropEl.classList.add("open");
+        requestAnimationFrame(() => drawerEl.classList.add("open"));
+      }
+
+      function closeSeasonDrawer() {
+        drawerEl.classList.remove("open");
+        drawerBackdropEl.classList.remove("open");
+        activeDrawerSeriesId = null;
+        setTimeout(() => {
+          if (!drawerEl.classList.contains("open")) drawerEl.hidden = true;
+        }, 340);
+      }
+
+      function renderOTTButtons(platforms) {
+        return (platforms || []).map(p => {
+          const info = PLATFORM_INFO[p.id];
+          if (!info) return "";
+          return `
+            <a class="ott-btn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
+              <img class="ott-logo" src="${esc(info.logo)}" alt="${esc(info.name)}" onerror="this.remove()">
+              <span>Watch on ${esc(info.name)}</span>
+            </a>
+          `;
+        }).join("");
+      }
+
+      function syncSeasonModalUI(series, season) {
+        const watchedEpIds = new Set(getWatchedEpisodeIds(series.id, season));
+        const totalEps = season.episodes.length;
+        const checkedCount = watchedEpIds.size;
+        const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+        const allWatched = totalEps > 0 && checkedCount === totalEps;
+
+        const progLabel = document.getElementById("season-ep-progress-label");
+        const progPct = document.getElementById("season-ep-progress-pct");
+        const progFill = document.getElementById("season-ep-fill");
+        const headingEl = document.getElementById("season-ep-heading");
+        const toggleBtn = document.getElementById("nf-season-mark-toggle");
+
+        if (progLabel) progLabel.textContent = `Episode Watch Progress: ${checkedCount} / ${totalEps}`;
+        if (progPct) progPct.textContent = `${pct}%`;
+        if (progFill) progFill.style.width = `${pct}%`;
+        if (headingEl) headingEl.textContent = `Episodes (${checkedCount}/${totalEps} Watched)`;
+        if (toggleBtn) toggleBtn.textContent = allWatched ? "Undo Watched" : "Mark Season as Watched";
+
+        modalContentEl.querySelectorAll(".nf-ep-checkbox").forEach(cb => {
+          cb.checked = watchedEpIds.has(cb.dataset.epId);
+        });
+      }
+
+      function openSeasonModal(seriesId, seasonId) {
+        const series = NETFLIX_SERIES.find(t => t.id === seriesId);
+        if (!series) return;
+        const season = series.seasons.find(s => s.id === seasonId);
+        if (!season) return;
+
+        const watchedEpIds = new Set(getWatchedEpisodeIds(seriesId, season));
+        const totalEps = season.episodes.length;
+        const checkedCount = watchedEpIds.size;
+        const pct = totalEps ? Math.round((checkedCount / totalEps) * 100) : 0;
+        const allWatched = totalEps > 0 && checkedCount === totalEps;
+        const ottButtons = renderOTTButtons(season.platforms);
+
+        modalContentEl.innerHTML = `
+          <div class="detail nf-detail-box">
+            <div class="poster">
+              <div class="placeholder">${esc(series.title)} — ${esc(season.label)}</div>
+              <img src="${esc(season.poster || series.poster)}" alt="${esc(series.title)} ${esc(season.label)} poster" onerror="this.remove()">
+            </div>
+            <div class="detail-text">
+              <h2 id="modal-title">${esc(series.title)} &mdash; ${esc(season.label)} (${esc(season.year)})</h2>
+              <p class="meta">Release Date: ${esc(season.releaseDate)} &bull; Saga Order: #${esc(season.sagaOrder)} of 13 &bull; ${totalEps} Episodes &bull; ${formatRuntime(season.runtime)}</p>
+              <h4>Season Overview</h4>
+              <p>${esc(season.plot)}</p>
+
+              <div class="nf-ep-progress-box">
+                <div class="nf-ep-progress-head">
+                  <span id="season-ep-progress-label">Episode Watch Progress: ${checkedCount} / ${totalEps}</span>
+                  <span id="season-ep-progress-pct">${pct}%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="season-ep-fill" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+
+              <h4 id="season-ep-heading">Episodes (${checkedCount}/${totalEps} Watched)</h4>
+              <div class="nf-ep-list">
+                ${season.episodes.map((ep, idx) => `
+                  <label class="nf-ep-row">
+                    <span class="nf-ep-left">
+                      <input
+                        type="checkbox"
+                        class="nf-ep-checkbox"
+                        data-series-id="${esc(seriesId)}"
+                        data-season-id="${esc(seasonId)}"
+                        data-ep-id="${esc(ep.id)}"
+                        ${watchedEpIds.has(ep.id) ? "checked" : ""}
+                      >
+                      <span class="nf-ep-title">Ep ${idx + 1}: ${esc(ep.title)}</span>
+                    </span>
+                    <span class="nf-ep-dur">${esc(ep.duration)} m</span>
+                  </label>
+                `).join("")}
+              </div>
+
+              ${ottButtons ? `<h4>Where to Watch</h4><div class="ott-list">${ottButtons}</div>` : ""}
+
+              <div class="nf-modal-actions">
+                <button class="btn watched-toggle" id="nf-season-mark-toggle" type="button" data-series-id="${esc(seriesId)}" data-season-id="${esc(seasonId)}">
+                  ${allWatched ? "Undo Watched" : "Mark Season as Watched"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        modalEl.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modalEl.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      tabsEl.addEventListener("click", e => {
+        const btn = e.target.closest(".nf-tab");
+        if (!btn) return;
+        activeHero = btn.dataset.hero;
+        tabsEl.querySelectorAll(".nf-tab").forEach(t => t.classList.toggle("active", t === btn));
+        render();
+      });
+
+      searchEl.addEventListener("input", render);
+      viewEl.addEventListener("change", render);
+      statusEl.addEventListener("change", render);
+      sortEl.addEventListener("change", render);
+
+      resetEl.addEventListener("click", () => {
+        activeHero = "all";
+        tabsEl.querySelectorAll(".nf-tab").forEach(t => t.classList.toggle("active", t.dataset.hero === "all"));
+        searchEl.value = "";
+        viewEl.value = "series";
+        statusEl.value = "all";
+        sortEl.value = "release";
+        render();
+      });
+
+      containerEl.addEventListener("click", e => {
+        const card = e.target.closest(".nf-card");
+        if (!card) return;
+        if (card.dataset.kind === "season") {
+          openSeasonModal(card.dataset.seriesId, card.dataset.seasonId);
+        } else {
+          openSeasonDrawer(card.dataset.seriesId);
+        }
+      });
+
+      drawerBodyEl.addEventListener("click", e => {
+        const sCard = e.target.closest(".nf-season-poster-card");
+        if (!sCard) return;
+        openSeasonModal(sCard.dataset.seriesId, sCard.dataset.seasonId);
+      });
+
+      document.getElementById("drawer-close").addEventListener("click", closeSeasonDrawer);
+      drawerBackdropEl.addEventListener("click", closeSeasonDrawer);
+
+      modalContentEl.addEventListener("change", e => {
+        const cb = e.target.closest(".nf-ep-checkbox");
+        if (!cb) return;
+        const seriesId = cb.dataset.seriesId;
+        const seasonId = cb.dataset.seasonId;
+        const epId = cb.dataset.epId;
+
+        const series = NETFLIX_SERIES.find(t => t.id === seriesId);
+        const season = series ? series.seasons.find(s => s.id === seasonId) : null;
+        if (!series || !season) return;
+
+        const key = epKey(seriesId, seasonId);
+        const current = new Set(getWatchedEpisodeIds(seriesId, season));
+        if (cb.checked) current.add(epId);
+        else current.delete(epId);
+
+        episodeMap[key] = [...current];
+        saveEpisodeMap();
+        syncSeriesWatchedFlag(series);
+        updateCounts();
+        render();
+        if (activeDrawerSeriesId === seriesId) syncSeasonDrawerUI(seriesId);
+        syncSeasonModalUI(series, season);
+      });
+
+      modalContentEl.addEventListener("click", e => {
+        const seasonToggle = e.target.closest("#nf-season-mark-toggle");
+        if (!seasonToggle) return;
+        const seriesId = seasonToggle.dataset.seriesId;
+        const seasonId = seasonToggle.dataset.seasonId;
+        const series = NETFLIX_SERIES.find(t => t.id === seriesId);
+        const season = series ? series.seasons.find(s => s.id === seasonId) : null;
+        if (!series || !season) return;
+
+        const allDone = isSeasonWatched(seriesId, season);
+        episodeMap[epKey(seriesId, seasonId)] = allDone ? [] : season.episodes.map(ep => ep.id);
+        saveEpisodeMap();
+        syncSeriesWatchedFlag(series);
+        updateCounts();
+        render();
+        if (activeDrawerSeriesId === seriesId) syncSeasonDrawerUI(seriesId);
+        syncSeasonModalUI(series, season);
+      });
+
+      document.getElementById("close").addEventListener("click", closeModal);
+      modalEl.addEventListener("click", e => { if (e.target === modalEl) closeModal(); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (!modalEl.hidden) closeModal();
+          else if (drawerEl.classList.contains("open")) closeSeasonDrawer();
+        }
+      });
+
+      updateCounts();
+      render();
+    })();
+  </script>
+
+  <!-- Mjolnir Top-to-Bottom Bolt Strike (2-3 Bold Bolts) on Click -->
+  <script>
+    (function () {
+      if (window.__mjolnirBoltInitialized) return;
+      window.__mjolnirBoltInitialized = true;
+
+      const canvas = document.createElement("canvas");
+      Object.assign(canvas.style, {
+        position: "fixed",
+        inset: "0",
+        width: "100vw",
+        height: "100vh",
+        pointerEvents: "none",
+        zIndex: "9999"
+      });
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext("2d");
+      let bolts = [];
+      let animId = null;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function buildJaggedSegment(x1, y1, x2, y2, displace) {
+        const pts = [];
+        function subdivide(ax, ay, bx, by, disp) {
+          if (disp < 4) {
+            pts.push({ x: bx, y: by });
+            return;
+          }
+          const midX = (ax + bx) / 2 + (Math.random() - 0.5) * disp;
+          const midY = (ay + by) / 2 + (Math.random() - 0.5) * disp;
+          subdivide(ax, ay, midX, midY, disp / 2);
+          subdivide(midX, midY, bx, by, disp / 2);
+        }
+        pts.push({ x: x1, y: y1 });
+        subdivide(x1, y1, x2, y2, displace);
+        return pts;
+      }
+
+      function spawnMjolnirBolts(x, y) {
+        const boltCount = 2 + Math.floor(Math.random() * 2);
+
+        for (let i = 0; i < boltCount; i++) {
+          const offsetX = i === 0 ? 0 : (Math.random() - 0.5) * 90;
+          const targetX = x + offsetX;
+          const topX = targetX + (Math.random() - 0.5) * 160;
+          const bottomX = targetX + (Math.random() - 0.5) * 160;
+
+          const topSeg = buildJaggedSegment(topX, 0, targetX, y, 58);
+          const bottomSeg = buildJaggedSegment(targetX, y, bottomX, canvas.height, 58);
+          const fullPath = topSeg.concat(bottomSeg.slice(1));
+
+          bolts.push({
+            points: fullPath,
+            lineWidth: i === 0 ? 4.4 : 3.4,
+            alpha: 1
+          });
+        }
+
+        if (!animId) renderBolts();
+      }
+
+      function renderBolts() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = bolts.length - 1; i >= 0; i--) {
+          const b = bolts[i];
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(b.points[0].x, b.points[0].y);
+          for (let j = 1; j < b.points.length; j++) {
+            ctx.lineTo(b.points[j].x, b.points[j].y);
+          }
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = `rgba(225, 247, 255, ${b.alpha})`;
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 22;
+          ctx.lineWidth = b.lineWidth;
+          ctx.stroke();
+          ctx.restore();
+
+          b.alpha -= 0.075;
+          if (b.alpha <= 0) bolts.splice(i, 1);
+        }
+
+        if (bolts.length > 0) {
+          animId = requestAnimationFrame(renderBolts);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          animId = null;
+        }
+      }
+
+      let tapStart = null;
+      const TAP_MOVE_THRESHOLD = 10;
+
+      document.addEventListener("pointerdown", e => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        tapStart = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          time: performance.now()
+        };
+      }, { passive: true });
+
+      document.addEventListener("pointermove", e => {
+        if (!tapStart || e.pointerId !== tapStart.id) return;
+        const dx = Math.abs(e.clientX - tapStart.x);
+        const dy = Math.abs(e.clientY - tapStart.y);
+        if (dx > TAP_MOVE_THRESHOLD || dy > TAP_MOVE_THRESHOLD) {
+          tapStart = null;
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointerup", e => {
+        if (!tapStart || e.pointerId !== tapStart.id) return;
+        const dx = Math.abs(e.clientX - tapStart.x);
+        const dy = Math.abs(e.clientY - tapStart.y);
+        const elapsed = performance.now() - tapStart.time;
+        tapStart = null;
+
+        if (dx <= TAP_MOVE_THRESHOLD && dy <= TAP_MOVE_THRESHOLD && elapsed < 500) {
+          spawnMjolnirBolts(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointercancel", () => {
+        tapStart = null;
+      }, { passive: true });
+    })();
+  </script>
+
+  <script src="go-to-top.js"></script>
+</body>
+</html>
