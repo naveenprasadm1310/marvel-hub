@@ -99,6 +99,7 @@
   <option value="netflix">Netflix</option>
   <option value="primevideo">Prime Video</option>
   <option value="appletv">Apple TV</option>
+  <option value="youtube">YouTube</option>
 </select>
 
 <select id="status" aria-label="Filter by watch status">
@@ -156,7 +157,151 @@
     <p>All characters, titles and artwork belong to their respective owners.</p>
   </footer>
 
-  <script src="data.js"></script>
+    <script src="data.js"></script>
+  <script>
+    (function () {
+      const MCU_EXTRAS = [
+        // --- MARVEL ONE-SHOTS ---
+        {
+          id: "the-consultant",
+          title: "Marvel One-Shot: The Consultant",
+          type: "short",
+          saga: "infinity",
+          phase: 1,
+          date: "2011-09-13",
+          runtime: 4,
+          poster: "images/movie-poster/the-consultant.webp",
+          ott: ["https://www.hotstar.com/in"],
+          plot: "S.H.I.E.L.D. Agents Phil Coulson and Jasper Sitwell scheme to keep Emil Blonsky off the Avengers roster by sending Tony Stark to annoy General Ross."
+        },
+        {
+          id: "a-funny-thing-happened-on-the-way-to-thors-hammer",
+          title: "Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer",
+          type: "short",
+          saga: "infinity",
+          phase: 1,
+          date: "2011-10-25",
+          runtime: 4,
+          poster: "images/movie-poster/funny-thing-thors-hammer.webp",
+          ott: ["https://www.hotstar.com/in"],
+          plot: "En route from Stark Expo to New Mexico, Agent Phil Coulson stops at a gas station and effortlessly foils an armed robbery."
+        },
+        {
+          id: "item-47",
+          title: "Marvel One-Shot: Item 47",
+          type: "short",
+          saga: "infinity",
+          phase: 1,
+          date: "2012-09-25",
+          runtime: 12,
+          poster: "images/movie-poster/item-47.webp",
+          ott: ["https://www.hotstar.com/in"],
+          plot: "A down-on-their-luck couple discovers a functioning Chitauri weapon after the Battle of New York and goes on a bank-robbing spree before S.H.I.E.L.D. tracks them down."
+        },
+        {
+          id: "one-shot-agent-carter",
+          title: "Marvel One-Shot: Agent Carter",
+          type: "short",
+          saga: "infinity",
+          phase: 2,
+          date: "2013-09-24",
+          runtime: 15,
+          poster: "images/movie-poster/one-shot-agent-carter.webp",
+          ott: ["https://www.hotstar.com/in"],
+          plot: "In 1946, Peggy Carter defies her dismissive SSR superiors to execute a solo midnight raid for the Zodiac serum, earning Howard Stark's invitation to co-found S.H.I.E.L.D."
+        },
+        {
+          id: "all-hail-the-king",
+          title: "Marvel One-Shot: All Hail the King",
+          type: "short",
+          saga: "infinity",
+          phase: 2,
+          date: "2014-02-25",
+          runtime: 14,
+          poster: "images/movie-poster/all-hail-the-king.webp",
+          ott: ["https://www.hotstar.com/in"],
+          plot: "Imprisoned actor Trevor Slattery sits for a documentary interview in Seagate Prison, unaware that the real Mandarin's Ten Rings organization is coming for him."
+        },
+
+        // --- THOR MOCKUMENTARY ONE-SHOTS ---
+        {
+          id: "team-thor-part-1",
+          title: "Marvel One-Shot: Team Thor: Part 1",
+          type: "short",
+          saga: "infinity",
+          phase: 3,
+          date: "2016-09-13",
+          runtime: 4,
+          poster: "images/movie-poster/team-thor-1.webp",
+          ott: ["https://www.hotstar.com/in"],
+          plot: "While the Avengers fight each other in Captain America: Civil War, Thor takes a break in Australia with his ordinary roommate Darryl Jacobson."
+        },
+        {
+          id: "team-thor-part-2",
+          title: "Marvel One-Shot: Team Thor: Part 2",
+          type: "short",
+          saga: "infinity",
+          phase: 3,
+          date: "2017-02-28",
+          runtime: 5,
+          poster: "images/movie-poster/team-thor-2.webp",
+          ott: ["https://www.hotstar.com/in"],
+          plot: "Thor continues living with Darryl in Australia, attempting to pay his share of the rent with Asgardian coins and pumpkins while hiring a servant."
+        },
+        {
+          id: "team-darryl",
+          title: "Marvel One-Shot: Team Darryl",
+          type: "short",
+          saga: "infinity",
+          phase: 3,
+          date: "2018-03-06",
+          runtime: 6,
+          poster: "images/movie-poster/team-darryl.webp",
+          ott: ["https://www.hotstar.com/in"],
+          plot: "After Thor leaves and Darryl moves to Los Angeles, the Grandmaster answers Darryl's Craigslist roommate ad and takes over the apartment."
+        },
+
+        // --- DIGITAL NEWS WEB SERIES ---
+        {
+          id: "whih-newsfront",
+          title: "WHiH Newsfront (Seasons 1 & 2)",
+          type: "short",
+          saga: "infinity",
+          phase: 2,
+          date: "2015-07-02",
+          runtime: 20,
+          poster: "images/movie-poster/whih-newsfront.webp",
+          ott: ["https://www.youtube.com/@WHIHWorldNews"],
+          plot: "In-universe news broadcasts anchored by Christine Everhart covering Scott Lang's VistaCorp heist, Pym Technologies, and the Sokovia Accords crisis ahead of Civil War."
+        },
+        {
+          id: "the-daily-bugle",
+          title: "The Daily Bugle (Seasons 1 – 3)",
+          type: "short",
+          saga: "multiverse",
+          phase: 3,
+          date: "2019-10-23",
+          runtime: 25,
+          poster: "images/movie-poster/daily-bugle.webp",
+          ott: ["https://www.youtube.com"],
+          plot: "J. Jonah Jameson and intern Betty Brant broadcast breaking news reports exposing Spider-Man's identity after Far From Home and covering Peter Parker's fallout in No Way Home."
+        }
+      ];
+
+      const targetArray =
+        (typeof MARVEL_DATA !== "undefined" && Array.isArray(MARVEL_DATA)) ? MARVEL_DATA :
+        (typeof CATALOG !== "undefined" && Array.isArray(CATALOG)) ? CATALOG :
+        (typeof MOVIES !== "undefined" && Array.isArray(MOVIES)) ? MOVIES :
+        (typeof DATA !== "undefined" && Array.isArray(DATA)) ? DATA : null;
+
+      if (targetArray) {
+        const existingIds = new Set(targetArray.map(item => item.id));
+        MCU_EXTRAS.forEach(item => {
+          if (!existingIds.has(item.id)) targetArray.push(item);
+        });
+      }
+    })();
+  </script>
   <script src="script.js"></script>
   <!-- Mjolnir Top-to-Bottom Bolt Strike (2-3 Bold Bolts) on Click -->
   <script>
