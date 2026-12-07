@@ -1181,7 +1181,7 @@ const items = [
       { title: "Episode 5: WHIH EXCLUSIVE: Scott Lang Interview", duration: "3m" }
     ],
     watch: [
-      { platform: "youtube", url: "https://www.youtube.com/@WHIHWorldNews" }
+      { platform: "youtube", url: "https://www.youtube.com/playlist?list=PLPGMbbTf-OCoZQkOE8UTWurFVFv6i7cuP" }
     ]
   },
   {
@@ -1200,7 +1200,7 @@ const items = [
       { title: "Episode 5: WHIH Newsfront Exclusive: Attack in Lagos", duration: "3m" }
     ],
     watch: [
-      { platform: "youtube", url: "https://www.youtube.com/@WHIHWorldNews" }
+      { platform: "youtube", url: "https://www.youtube.com/playlist?list=PLPGMbbTf-OCoZQkOE8UTWurFVFv6i7cuP" }
     ]
   },
   {
