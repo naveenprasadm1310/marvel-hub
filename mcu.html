@@ -303,6 +303,102 @@
     })();
   </script>
   <script src="script.js"></script>
+  <style>
+    /* Auto-inject OTT & YouTube Logos in Modal Buttons and Cards */
+    #modal-content .watch-links,
+    #modal-content .ott-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    #modal-content a[href*="youtube.com"],
+    #modal-content a[href*="youtu.be"],
+    #modal-content a[href*="hotstar.com"],
+    #modal-content a[href*="primevideo.com"],
+    #modal-content a[href*="netflix.com"],
+    #modal-content a[href*="tv.apple.com"],
+    #modal-content .watch-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 10px 18px 10px 12px !important;
+      border-radius: 10px !important;
+      background: #27272c !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      font-weight: 700 !important;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s !important;
+    }
+
+    #modal-content a[href*="youtube.com"]:hover,
+    #modal-content a[href*="youtu.be"]:hover,
+    #modal-content .watch-btn:hover {
+      background: #323238 !important;
+      border-color: #ff0000 !important;
+      transform: translateY(-1px);
+    }
+
+    .mcu-ott-svg-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .mcu-ott-svg-badge svg,
+    .mcu-ott-svg-badge img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const YT_SVG = `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="6" fill="#121216"/><rect x="3.5" y="7.5" width="29" height="21" rx="6" fill="#FF0000"/><polygon points="14.5,12.5 24.5,18 14.5,23.5" fill="#FFFFFF"/></svg>`;
+
+      function enhanceModalWatchButtons() {
+        const modalContent = document.getElementById("modal-content");
+        if (!modalContent) return;
+
+        modalContent.querySelectorAll("a").forEach(a => {
+          if (a.dataset.ottEnhanced === "1") return;
+          const href = (a.getAttribute("href") || "").toLowerCase();
+          const text = (a.textContent || "").trim();
+          const check = `${href} ${text.toLowerCase()}`;
+
+          if (check.includes("youtube") || check.includes("youtu.be")) {
+            a.dataset.ottEnhanced = "1";
+            // Remove any broken <img> inside the button
+            a.querySelectorAll("img").forEach(img => img.remove());
+            const badge = document.createElement("span");
+            badge.className = "mcu-ott-svg-badge";
+            badge.setAttribute("aria-hidden", "true");
+            badge.innerHTML = YT_SVG;
+
+            // Fix lowercase "Watch on youtube" -> "Watch on YouTube"
+            a.textContent = text.replace(/youtube/i, "YouTube") || "Watch on YouTube";
+            a.prepend(badge);
+          }
+        });
+      }
+
+      const modalContent = document.getElementById("modal-content");
+      if (modalContent) {
+        const obs = new MutationObserver(enhanceModalWatchButtons);
+        obs.observe(modalContent, { childList: true, subtree: true });
+      }
+    })();
+  </script>
+
   <!-- Mjolnir Top-to-Bottom Bolt Strike (2-3 Bold Bolts) on Click -->
   <script>
     (function () {
