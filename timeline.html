@@ -192,6 +192,137 @@
       color: #fff;
     }
 
+    /* ---------- Timeline Legend & Reality Filter ---------- */
+    .tl-legend-wrap {
+      max-width: 1060px;
+      margin: 14px auto 6px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(14, 20, 19, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 22px;
+    }
+
+    .tl-legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .tl-legend-heading {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .tl-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .tl-legend-item:hover,
+    .tl-legend-item.is-active {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #121214;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.sacred {
+      border: 2.5px solid var(--red);
+      box-shadow: 0 0 8px rgba(230, 36, 41, 0.8);
+    }
+
+    .legend-dot.branch {
+      border: 2.5px dashed #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+    }
+
+    .legend-dot.finale {
+      background: var(--red);
+      border: 2px solid #ffb4b7;
+      box-shadow: 0 0 10px rgba(230, 36, 41, 0.9);
+    }
+
+    .tl-branch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+    }
+
+    .tl-sacred-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      background: rgba(230, 36, 41, 0.12);
+      color: #fca5a5;
+      border: 1px solid rgba(230, 36, 41, 0.28);
+    }
+
+    .tl-jump-bar {
+      max-width: 1060px;
+      margin: 10px auto 4px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tl-jump-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(18, 24, 23, 0.78);
+      color: #d1d5db;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tl-jump-btn:hover {
+      border-color: var(--red);
+      color: #fff;
+      background: rgba(230, 36, 41, 0.18);
+    }
+
+
     /* ---------- Vertical Spine & Alternating Cards ---------- */
     .timeline-wrapper {
       position: relative;
@@ -527,9 +658,52 @@
       <option value="doomsday-road">2027 – Doomsday Road</option>
     </select>
 
+    <select id="tl-scope" aria-label="Filter by timeline placement">
+      <option value="all">All Realities (Inside &amp; Outside)</option>
+      <option value="sacred">Inside Sacred Timeline (Earth-616)</option>
+      <option value="branch">Outside Timeline / Multiverse &amp; TVA</option>
+    </select>
+
     <button id="tl-order-btn" class="tl-pill-btn" type="button">Order: Earliest First &darr;</button>
     <button id="tl-reset-btn" class="tl-pill-btn" type="button">Reset</button>
   </section>
+
+  <section class="tl-legend-wrap" aria-label="Timeline visual legend">
+    <div class="tl-legend-group">
+      <span class="tl-legend-heading">Timeline Guide:</span>
+
+      <button type="button" class="tl-legend-item" data-scope-filter="sacred" title="Click to show only Inside Sacred Timeline entries">
+        <span class="legend-dot sacred" aria-hidden="true"></span>
+        <span><strong>Inside Sacred Timeline</strong> (Solid Red • Earth-616 Main Flow)</span>
+      </button>
+
+      <button type="button" class="tl-legend-item" data-scope-filter="branch" title="Click to show only Outside Timeline / Multiverse entries">
+        <span class="legend-dot branch" aria-hidden="true"></span>
+        <span><strong>Outside Timeline / Multiverse</strong> (Dashed Cyan • TVA, What If, Earth-828)</span>
+      </button>
+
+      <span class="tl-legend-item" style="cursor: default;">
+        <span class="legend-dot finale" aria-hidden="true"></span>
+        <span><strong>Doomsday Convergence</strong></span>
+      </span>
+    </div>
+
+    <div class="tl-legend-group">
+      <span class="tl-legend-heading">Formats:</span>
+      <span class="tl-type-badge movie">Movie</span>
+      <span class="tl-type-badge series">Series</span>
+      <span class="tl-type-badge special">TV Special</span>
+      <span class="tl-type-badge short">Short</span>
+    </div>
+  </section>
+
+  <nav class="tl-jump-bar" aria-label="Jump to timeline chapter">
+    <button type="button" class="tl-jump-btn" data-jump-era="origins">1. Ancient – 1995</button>
+    <button type="button" class="tl-jump-btn" data-jump-era="avengers-rise">2. 2008 – 2015</button>
+    <button type="button" class="tl-jump-btn" data-jump-era="civil-war-infinity">3. 2016 – 2023</button>
+    <button type="button" class="tl-jump-btn" data-jump-era="multiverse-rebuild">4. 2023 – 2026</button>
+    <button type="button" class="tl-jump-btn" data-jump-era="doomsday-road">5. 2027 – Doomsday</button>
+  </nav>
 
   <p class="tl-stats-bar" id="tl-count"></p>
 
@@ -579,10 +753,20 @@
           phase: 2,
           era: "origins",
           release: "2013",
-          note: "One year after WWII, Peggy Carter runs a solo mission to recover the mysterious Zodiac serum and is recruited to co-found S.H.I.E.L.D."
+          note: "In March 1946, Peggy Carter runs a solo midnight raid to recover the Zodiac serum and is invited by Howard Stark to co-found S.H.I.E.L.D."
         },
         {
           step: 4,
+          year: "1946 – 1947",
+          title: "Agent Carter (Seasons 1 & 2)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "origins",
+          release: "2015–2016",
+          note: "Peggy Carter balances covert SSR espionage in New York and Los Angeles while clearing Howard Stark's name and confronting Zero Matter."
+        },
+        {
+          step: 5,
           year: "1995",
           title: "Captain Marvel",
           type: "movie",
@@ -594,7 +778,7 @@
 
         // --- 2008 TO 2015: RISE OF EARTH'S MIGHTIEST HEROES ---
         {
-          step: 5,
+          step: 6,
           year: "2008",
           title: "Iron Man",
           type: "movie",
@@ -605,7 +789,7 @@
           note: "Tony Stark builds his armored suit in captivity, defeats Obadiah Stane, and publicly declares 'I am Iron Man.'"
         },
         {
-          step: 6,
+          step: 7,
           year: "2010",
           title: "Iron Man 2",
           type: "movie",
@@ -615,7 +799,7 @@
           note: "Tony Stark battles palladium poisoning, Ivan Vanko, and Justin Hammer while Black Widow and War Machine enter the fray."
         },
         {
-          step: 7,
+          step: 8,
           year: "2010",
           title: "The Incredible Hulk",
           type: "movie",
@@ -625,7 +809,7 @@
           note: "During Fury's Big Week, fugitive Bruce Banner confronts General Ross and battles the Abomination in Harlem."
         },
         {
-          step: 8,
+          step: 9,
           year: "2010",
           title: "Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer",
           type: "short",
@@ -635,7 +819,7 @@
           note: "En route from Stark Expo to New Mexico, Agent Phil Coulson foils an armed robbery at a gas station."
         },
         {
-          step: 9,
+          step: 10,
           year: "2010",
           title: "Thor",
           type: "movie",
@@ -645,7 +829,7 @@
           note: "Banished from Asgard to New Mexico, Thor proves himself worthy to reclaim Mjolnir and stop Loki's attack on Jotunheim."
         },
         {
-          step: 10,
+          step: 11,
           year: "2010",
           title: "Marvel One-Shot: The Consultant",
           type: "short",
@@ -655,7 +839,7 @@
           note: "Coulson and Sitwell send Tony Stark to sabotage General Ross's request to put Abomination on the Avengers roster."
         },
         {
-          step: 11,
+          step: 12,
           year: "2012",
           title: "The Avengers",
           type: "movie",
@@ -665,7 +849,7 @@
           note: "Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye assemble for the first time to defeat Loki and the Chitauri in New York."
         },
         {
-          step: 12,
+          step: 13,
           year: "2012",
           title: "Marvel One-Shot: Item 47",
           type: "short",
@@ -675,7 +859,17 @@
           note: "Immediately after the Battle of New York, a couple uses a working Chitauri weapon to rob banks until S.H.I.E.L.D. recruits them."
         },
         {
-          step: 13,
+          step: 14,
+          year: "2013 – 2014",
+          title: "Agents of S.H.I.E.L.D. (Season 1, Episodes 1–7)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "avengers-rise",
+          release: "2013",
+          note: "Resurrected Phil Coulson assembles Skye, Melinda May, Grant Ward, Fitz, and Simmons to investigate Project Centipede."
+        },
+        {
+          step: 15,
           year: "2013",
           title: "Thor: The Dark World",
           type: "movie",
@@ -685,7 +879,17 @@
           note: "Jane Foster absorbs the Reality Stone (Aether), forcing Thor and Loki to unite against Malekith and the Dark Elves."
         },
         {
-          step: 14,
+          step: 16,
+          year: "2013 – 2014",
+          title: "Agents of S.H.I.E.L.D. (Season 1, Episodes 8–16)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "avengers-rise",
+          release: "2013–2014",
+          note: "Coulson's team cleans up Greenwich after Thor: The Dark World and uncovers the truth behind Project T.A.H.I.T.I. and the Clairvoyant."
+        },
+        {
+          step: 17,
           year: "2013",
           title: "Iron Man 3",
           type: "movie",
@@ -695,7 +899,7 @@
           note: "Haunted by the Battle of New York during Christmas 2013, Tony Stark faces Aldrich Killian and the Extremis threat."
         },
         {
-          step: 15,
+          step: 18,
           year: "2014",
           title: "Marvel One-Shot: All Hail the King",
           type: "short",
@@ -705,7 +909,7 @@
           note: "Imprisoned actor Trevor Slattery is broken out of Seagate Prison on orders from the real Mandarin (Wenwu)."
         },
         {
-          step: 16,
+          step: 19,
           year: "2014",
           title: "Captain America: The Winter Soldier",
           type: "movie",
@@ -715,7 +919,17 @@
           note: "Steve Rogers, Natasha Romanoff, and Sam Wilson expose HYDRA's infiltration inside S.H.I.E.L.D. and confront Bucky Barnes."
         },
         {
-          step: 17,
+          step: 20,
+          year: "2014",
+          title: "Agents of S.H.I.E.L.D. (Season 1, Episodes 17–22)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "avengers-rise",
+          release: "2014",
+          note: "HYDRA's uprising shatters S.H.I.E.L.D. from within, forcing Coulson's fractured team to defeat John Garrett and rebuild from scratch."
+        },
+        {
+          step: 21,
           year: "2014",
           title: "Guardians of the Galaxy",
           type: "movie",
@@ -725,7 +939,7 @@
           note: "Peter Quill, Gamora, Drax, Rocket, and Groot band together to keep the Power Stone out of Ronan the Accuser's hands."
         },
         {
-          step: 18,
+          step: 22,
           year: "2014",
           title: "Guardians of the Galaxy Vol. 2",
           type: "movie",
@@ -735,7 +949,7 @@
           note: "Months after Xandar, the Guardians meet Peter Quill's Celestial father Ego and defeat his planetary Expansion."
         },
         {
-          step: 19,
+          step: 23,
           year: "2014",
           title: "I Am Groot (Seasons 1 & 2)",
           type: "short",
@@ -745,7 +959,37 @@
           note: "Baby Groot gets into cosmic mischief aboard the Milano and across alien worlds between Vol. 2 and Infinity War."
         },
         {
-          step: 20,
+          step: 24,
+          year: "2015",
+          title: "Daredevil (Season 1)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "avengers-rise",
+          release: "2015",
+          note: "Blind lawyer Matt Murdock wages a nighttime war against Wilson Fisk (Kingpin) in a Hell's Kitchen still rebuilding from the Battle of New York."
+        },
+        {
+          step: 25,
+          year: "2015",
+          title: "Jessica Jones (Season 1)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "avengers-rise",
+          release: "2015",
+          note: "Private investigator Jessica Jones confronts her traumatic past when mind-controlling Kilgrave resurfaces in New York."
+        },
+        {
+          step: 26,
+          year: "2015",
+          title: "Agents of S.H.I.E.L.D. (Season 2, Episodes 1–19)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "avengers-rise",
+          release: "2014–2015",
+          note: "Director Coulson uncovers a hidden Kree city and Terrigenesis, awakening Daisy Johnson's Inhuman powers and locating Loki's scepter."
+        },
+        {
+          step: 27,
           year: "2015",
           title: "Avengers: Age of Ultron",
           type: "movie",
@@ -755,7 +999,27 @@
           note: "Tony Stark's peacekeeping AI Ultron turns rogue in Sokovia, leading to the birth of Vision and the arrival of Wanda Maximoff."
         },
         {
-          step: 21,
+          step: 28,
+          year: "2015",
+          title: "Agents of S.H.I.E.L.D. (Season 2, Episodes 20–22)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "avengers-rise",
+          release: "2015",
+          note: "Following Ultron's defeat, S.H.I.E.L.D. clashes with Jiaying's Afterlife Inhumans and accidentally releases Terrigen crystals into Earth's oceans."
+        },
+        {
+          step: 29,
+          year: "2015",
+          title: "WHiH Newsfront (Season 1)",
+          type: "short",
+          phase: 2,
+          era: "avengers-rise",
+          release: "2015",
+          note: "Christine Everhart reports on Sokovia's aftermath, Darren Cross's Pym Technologies takeover, and Scott Lang's release from prison."
+        },
+        {
+          step: 30,
           year: "2015",
           title: "Ant-Man",
           type: "movie",
@@ -764,21 +1028,91 @@
           release: "2015",
           note: "Scott Lang inherits Hank Pym's shrinking suit, defeats Darren Cross (Yellowjacket), and enters the Quantum Realm."
         },
+        {
+          step: 31,
+          year: "2015",
+          title: "Daredevil (Season 2)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "avengers-rise",
+          release: "2016",
+          note: "Matt Murdock clashes with Frank Castle (The Punisher) while Elektra Natchios draws Daredevil into a war against The Hand."
+        },
+        {
+          step: 32,
+          year: "2015",
+          title: "Luke Cage (Season 1)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "avengers-rise",
+          release: "2016",
+          note: "Bulletproof fugitive Luke Cage rises to defend Harlem from crime boss Cornell 'Cottonmouth' Stokes and Willis 'Diamondback' Stryker."
+        },
 
         // --- 2016 TO 2023: CIVIL WAR, INFINITY WAR & ENDGAME ---
         {
-          step: 22,
+          step: 33,
+          year: "2016",
+          title: "Iron Fist (Season 1)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "civil-war-infinity",
+          eraTitle: "2016 – 2023 • Civil War, Infinity War & Endgame",
+          release: "2017",
+          note: "Danny Rand returns to New York after 15 years in K'un-Lun to reclaim Rand Enterprises and battle The Hand."
+        },
+        {
+          step: 34,
+          year: "2016",
+          title: "The Defenders",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "civil-war-infinity",
+          release: "2017",
+          note: "Daredevil, Jessica Jones, Luke Cage, and Iron Fist unite in New York to stop The Hand from destroying Manhattan."
+        },
+        {
+          step: 35,
+          year: "2016",
+          title: "Agents of S.H.I.E.L.D. (Season 3, Episodes 1–19)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "civil-war-infinity",
+          release: "2015–2016",
+          note: "As Inhumans emerge worldwide, S.H.I.E.L.D. battles HYDRA and the ancient parasite Hive brought back from Maveth."
+        },
+        {
+          step: 36,
+          year: "2016",
+          title: "WHiH Newsfront (Season 2)",
+          type: "short",
+          phase: 3,
+          era: "civil-war-infinity",
+          release: "2016",
+          note: "WHiH covers growing public debate over Avengers oversight, President Ellis's response, and breaking news of the Lagos incident."
+        },
+        {
+          step: 37,
           year: "2016",
           title: "Captain America: Civil War",
           type: "movie",
           phase: 3,
           era: "civil-war-infinity",
-          eraTitle: "2016 – 2023 • Civil War, Infinity War & Endgame",
           release: "2016",
           note: "The Sokovia Accords fracture the Avengers into Team Iron Man and Team Captain America, introducing Black Panther and Spider-Man."
         },
         {
-          step: 23,
+          step: 38,
+          year: "2016",
+          title: "Agents of S.H.I.E.L.D. (Season 3, Episodes 20–22)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "civil-war-infinity",
+          release: "2016",
+          note: "In the wake of the Sokovia Accords and Peggy Carter's funeral, S.H.I.E.L.D. defeats Hive in orbit."
+        },
+        {
+          step: 39,
           year: "2016",
           title: "Black Widow",
           type: "movie",
@@ -788,7 +1122,7 @@
           note: "On the run right after the Leipzig airport clash, Natasha Romanoff reunites with Yelena Belova to destroy the Red Room."
         },
         {
-          step: 24,
+          step: 40,
           year: "2016",
           title: "Black Panther",
           type: "movie",
@@ -798,7 +1132,7 @@
           note: "Following King T'Chaka's death in Civil War, T'Challa defends Wakanda's throne from Erik Killmonger and opens Wakanda to the world."
         },
         {
-          step: 25,
+          step: 41,
           year: "2016",
           title: "Spider-Man: Homecoming",
           type: "movie",
@@ -808,7 +1142,17 @@
           note: "Two months after Civil War, Peter Parker balances high school in Queens while stopping Adrian Toomes (The Vulture)."
         },
         {
-          step: 26,
+          step: 42,
+          year: "2016",
+          title: "The Punisher (Season 1)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "civil-war-infinity",
+          release: "2017",
+          note: "Frank Castle uncovers a deep military conspiracy behind his family's murder alongside former NSA analyst Micro."
+        },
+        {
+          step: 43,
           year: "2016 – 2017",
           title: "Doctor Strange",
           type: "movie",
@@ -818,7 +1162,37 @@
           note: "Neurosurgeon Stephen Strange trains at Kamar-Taj, masters the Time Stone, and bargains with Dormammu to save Earth."
         },
         {
-          step: 27,
+          step: 44,
+          year: "2017",
+          title: "Agents of S.H.I.E.L.D.: Slingshot & Season 4",
+          type: "series",
+          phase: "Marvel TV",
+          era: "civil-war-infinity",
+          release: "2016–2017",
+          note: "Yo-Yo Rodriguez completes a covert Sokovia Accords mission before Coulson's team battles Robbie Reyes (Ghost Rider), LMDs, and Aida's Framework."
+        },
+        {
+          step: 45,
+          year: "2017",
+          title: "Jessica Jones (Season 2) & Luke Cage (Season 2)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "civil-war-infinity",
+          release: "2018",
+          note: "Jessica investigates IGH's origins while Luke Cage defends Harlem's throne against Bushmaster and Mariah Dillard."
+        },
+        {
+          step: 46,
+          year: "2017",
+          title: "Iron Fist (Season 2) & Daredevil (Season 3)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "civil-war-infinity",
+          release: "2018",
+          note: "Colleen Wing inherits the Iron Fist while Matt Murdock survives Midland Circle to stop Wilson Fisk and Benjamin Poindexter (Bullseye)."
+        },
+        {
+          step: 47,
           year: "2017",
           title: "Thor: Ragnarok",
           type: "movie",
@@ -828,7 +1202,27 @@
           note: "Thor escapes Sakaar with Hulk and Valkyrie, unleashes Surtur to destroy Hela and Asgard, and intercepts Thanos's ship."
         },
         {
-          step: 28,
+          step: 48,
+          year: "2018",
+          title: "The Punisher (Season 2) & Jessica Jones (Season 3)",
+          type: "series",
+          phase: "Defenders Saga",
+          era: "civil-war-infinity",
+          release: "2019",
+          note: "Frank Castle protects Amy Bendix from John Pilgrim and Jigsaw, while Jessica Jones faces serial killer Gregory Sallinger."
+        },
+        {
+          step: 49,
+          year: "2018",
+          title: "Agents of S.H.I.E.L.D. (Season 5)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "civil-war-infinity",
+          release: "2017–2018",
+          note: "Abducted to a shattered future Earth, Coulson's team returns to 2018 to break the time loop and stop Graviton just as Thanos attacks."
+        },
+        {
+          step: 50,
           year: "2018",
           title: "Ant-Man and the Wasp",
           type: "movie",
@@ -838,7 +1232,7 @@
           note: "Scott Lang and Hope van Dyne rescue Janet van Dyne from the Quantum Realm just as Thanos's Snap strands Scott inside."
         },
         {
-          step: 29,
+          step: 51,
           year: "2018",
           title: "Avengers: Infinity War",
           type: "movie",
@@ -848,7 +1242,17 @@
           note: "Thanos collects all six Infinity Stones and wipes out half of all life in the universe with the Blip."
         },
         {
-          step: 30,
+          step: 52,
+          year: "2019 – 2020",
+          title: "Agents of S.H.I.E.L.D. (Seasons 6 & 7)",
+          type: "series",
+          phase: "Marvel TV",
+          era: "civil-war-infinity",
+          release: "2019–2020",
+          note: "Facing Sarge, Izel, and time-traveling Chronicoms across the 1930s–1980s, the team preserves history and returns to the main timeline."
+        },
+        {
+          step: 53,
           year: "2018 – 2023",
           title: "Avengers: Endgame",
           type: "movie",
@@ -858,7 +1262,7 @@
           note: "Five years after the Snap, Scott Lang escapes the Quantum Realm, enabling the Time Heist that restores everyone and defeats Thanos."
         },
         {
-          step: 31,
+          step: 54,
           year: "Outside Time (2012 Branch)",
           title: "Loki (Seasons 1 & 2)",
           type: "series",
@@ -869,7 +1273,7 @@
           note: "Branching directly from Endgame's 2012 Tesseract escape, Loki reaches the TVA and becomes the God of Stories holding the Multiverse together."
         },
         {
-          step: 32,
+          step: 55,
           year: "Multiverse (Post-Loki)",
           title: "What If...? (Seasons 1 – 3)",
           type: "series",
@@ -880,7 +1284,7 @@
           note: "With the Multiverse freed, Uatu the Watcher observes infinite alternate timelines across the Yggdrasil tree."
         },
         {
-          step: 33,
+          step: 56,
           year: "Multiverse (2023 Branch)",
           title: "Marvel Zombies",
           type: "series",
@@ -893,7 +1297,7 @@
 
         // --- 2023 TO 2026: MULTIVERSE & NEW HEROES ---
         {
-          step: 34,
+          step: 57,
           year: "2023",
           title: "WandaVision",
           type: "series",
@@ -904,7 +1308,7 @@
           note: "Three weeks after Endgame, grief-stricken Wanda Maximoff creates the Westview Hex and awakens as the Scarlet Witch."
         },
         {
-          step: 35,
+          step: 58,
           year: "2024",
           title: "Shang-Chi and the Legend of the Ten Rings",
           type: "movie",
@@ -914,7 +1318,7 @@
           note: "In spring 2024, Shang-Chi confronts his father Wenwu in Ta Lo and inherits the ancient Ten Rings."
         },
         {
-          step: 36,
+          step: 59,
           year: "2024",
           title: "The Falcon and the Winter Soldier",
           type: "series",
@@ -924,7 +1328,7 @@
           note: "Six months after the Blip, Sam Wilson and Bucky Barnes stop the Flag Smashers and Sam officially takes up Captain America's shield."
         },
         {
-          step: 37,
+          step: 60,
           year: "2024",
           title: "Spider-Man: Far From Home",
           type: "movie",
@@ -934,7 +1338,17 @@
           note: "During summer 2024 in Europe, Peter Parker defeats Mysterio, who frames Spider-Man and reveals his secret identity to the world."
         },
         {
-          step: 38,
+          step: 61,
+          year: "2024",
+          title: "The Daily Bugle (Seasons 1 – 3)",
+          type: "short",
+          phase: "3 & 4",
+          era: "multiverse-rebuild",
+          release: "2019–2022",
+          note: "J. Jonah Jameson and Betty Brant broadcast viral Daily Bugle segments branding Spider-Man public enemy number one after Mysterio's leak."
+        },
+        {
+          step: 62,
           year: "2024",
           title: "Eternals",
           type: "movie",
@@ -944,7 +1358,7 @@
           note: "The energy from Hulk's Blip triggers the Emergence, prompting the Eternals to stop Tiamut's birth in the Indian Ocean."
         },
         {
-          step: 39,
+          step: 63,
           year: "2024",
           title: "Spider-Man: No Way Home",
           type: "movie",
@@ -954,7 +1368,7 @@
           note: "Doctor Strange's botched spell pulls multiverse Spider-Men and villains into Earth-616, ending with the world forgetting Peter Parker."
         },
         {
-          step: 40,
+          step: 64,
           year: "2024",
           title: "Doctor Strange in the Multiverse of Madness",
           type: "movie",
@@ -964,7 +1378,7 @@
           note: "Corrupted by the Darkhold, the Scarlet Witch hunts America Chavez across universes to reach Earth-838."
         },
         {
-          step: 41,
+          step: 65,
           year: "2024",
           title: "Hawkeye",
           type: "series",
@@ -974,7 +1388,7 @@
           note: "During Christmas 2024 in New York, Clint Barton teams up with Kate Bishop against the Tracksuit Mafia and Kingpin."
         },
         {
-          step: 42,
+          step: 66,
           year: "2025",
           title: "Moon Knight",
           type: "series",
@@ -984,7 +1398,7 @@
           note: "Steven Grant and Marc Spector serve as Khonshu's avatar in London and Egypt to stop Arthur Harrow from unleashing Ammit."
         },
         {
-          step: 43,
+          step: 67,
           year: "2025",
           title: "Black Panther: Wakanda Forever",
           type: "movie",
@@ -994,7 +1408,7 @@
           note: "Mourning King T'Challa, Shuri becomes the new Black Panther and defends Wakanda against Namor and Talokan."
         },
         {
-          step: 44,
+          step: 68,
           year: "2025",
           title: "Echo",
           type: "series",
@@ -1004,7 +1418,7 @@
           note: "Five months after Hawkeye, Maya Lopez returns to Oklahoma, reconnects with her Choctaw ancestry, and confronts Wilson Fisk."
         },
         {
-          step: 45,
+          step: 69,
           year: "2025",
           title: "She-Hulk: Attorney at Law",
           type: "series",
@@ -1014,7 +1428,7 @@
           note: "Jennifer Walters balances superhuman law in Los Angeles alongside Bruce Banner, Emil Blonsky, and Daredevil."
         },
         {
-          step: 46,
+          step: 70,
           year: "2025",
           title: "Ms. Marvel",
           type: "series",
@@ -1024,7 +1438,7 @@
           note: "Kamala Khan unlocks her Noor powers via her family bangle in Jersey City and swaps places with Carol Danvers."
         },
         {
-          step: 47,
+          step: 71,
           year: "2025",
           title: "Thor: Love and Thunder",
           type: "movie",
@@ -1034,7 +1448,7 @@
           note: "Thor teams up with Jane Foster (Mighty Thor) and Valkyrie to stop Gorr the God Butcher from reaching Eternity."
         },
         {
-          step: 48,
+          step: 72,
           year: "2025",
           title: "Ironheart",
           type: "series",
@@ -1044,7 +1458,7 @@
           note: "Returning to Chicago after Wakanda Forever, Riri Williams pits her advanced tech armor against Parker Robbins (The Hood)."
         },
         {
-          step: 49,
+          step: 73,
           year: "2025",
           title: "Werewolf by Night",
           type: "special",
@@ -1054,7 +1468,7 @@
           note: "Monster hunters gather at Bloodstone Manor for a deadly competition involving Jack Russell and Man-Thing."
         },
         {
-          step: 50,
+          step: 74,
           year: "2025",
           title: "The Guardians of the Galaxy Holiday Special",
           type: "special",
@@ -1064,7 +1478,7 @@
           note: "Drax and Mantis travel to Earth during Christmas 2025 to kidnap Kevin Bacon as a holiday gift for Peter Quill."
         },
         {
-          step: 51,
+          step: 75,
           year: "2026",
           title: "Ant-Man and the Wasp: Quantumania",
           type: "movie",
@@ -1074,7 +1488,7 @@
           note: "The Ant-Family is pulled into the Quantum Realm, where they battle Kang the Conqueror and his multiversal empire."
         },
         {
-          step: 52,
+          step: 76,
           year: "2026",
           title: "Guardians of the Galaxy Vol. 3",
           type: "movie",
@@ -1084,7 +1498,7 @@
           note: "On Knowhere, the Guardians embark on a final mission to save Rocket's life from the High Evolutionary."
         },
         {
-          step: 53,
+          step: 77,
           year: "2026",
           title: "Secret Invasion",
           type: "series",
@@ -1094,7 +1508,7 @@
           note: "Nick Fury returns to Earth to thwart Gravik's rogue Skrull rebellion."
         },
         {
-          step: 54,
+          step: 78,
           year: "2026",
           title: "The Marvels",
           type: "movie",
@@ -1104,7 +1518,7 @@
           note: "Carol Danvers, Monica Rambeau, and Kamala Khan become quantum-entangled, ending with Monica stranded in an X-Men universe."
         },
         {
-          step: 55,
+          step: 79,
           year: "2024 / Void (Earth-10005)",
           title: "Deadpool & Wolverine",
           type: "movie",
@@ -1115,7 +1529,7 @@
           note: "Wade Wilson teams up with a variant Logan inside the Void at the End of Time to save his Earth-10005 timeline."
         },
         {
-          step: 56,
+          step: 80,
           year: "2026",
           title: "Agatha All Along",
           type: "series",
@@ -1127,7 +1541,7 @@
 
         // --- 2027 TO AVENGERS: DOOMSDAY ---
         {
-          step: 57,
+          step: 81,
           year: "2026 – 2027",
           title: "Daredevil: Born Again (Seasons 1 & 2)",
           type: "series",
@@ -1138,7 +1552,17 @@
           note: "Matt Murdock dons the Daredevil suit again in New York as Mayor Wilson Fisk wages war on street-level vigilantes."
         },
         {
-          step: 58,
+          step: 82,
+          year: "2026 – 2027",
+          title: "The Punisher: One Last Kill",
+          type: "special",
+          phase: 6,
+          era: "doomsday-road",
+          release: "May 2026",
+          note: "Marvel Television Special Presentation (51m): Frank Castle confronts Ma Gnucci and a bounty on his head in Little Sicily while grappling with grief and his return as the Punisher."
+        },
+        {
+          step: 83,
           year: "2027",
           title: "Captain America: Brave New World",
           type: "movie",
@@ -1148,7 +1572,7 @@
           note: "President Thaddeus Ross transforms into Red Hulk amid an international crisis over Celestial Island's Adamantium."
         },
         {
-          step: 59,
+          step: 84,
           year: "2027",
           title: "Thunderbolts*",
           type: "movie",
@@ -1158,7 +1582,7 @@
           note: "Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and U.S. Agent survive Valentina's trap, confront Sentry, and become the New Avengers."
         },
         {
-          step: 60,
+          step: 85,
           year: "1960s Retro-Future (Earth-828)",
           title: "The Fantastic Four: First Steps",
           type: "movie",
@@ -1169,7 +1593,7 @@
           note: "In an alternate 1960s world, Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm defend Earth-828 from Galactus before crossing into Earth-616."
         },
         {
-          step: 61,
+          step: 86,
           year: "2027",
           title: "Wonder Man",
           type: "series",
@@ -1179,7 +1603,7 @@
           note: "Actor Simon Williams gains ionic powers in Hollywood while auditioning for a superhero remake alongside Trevor Slattery."
         },
         {
-          step: 62,
+          step: 87,
           year: "2027",
           title: "Spider-Man: Brand New Day",
           type: "movie",
@@ -1189,7 +1613,7 @@
           note: "Living anonymously in New York, Peter Parker faces a new street-and-multiverse threat ahead of the Avengers' reassembly."
         },
         {
-          step: 63,
+          step: 88,
           year: "2027",
           title: "VisionQuest",
           type: "series",
@@ -1199,7 +1623,7 @@
           note: "White Vision searches for his lost memories and purpose after leaving Westview."
         },
         {
-          step: 64,
+          step: 89,
           year: "2027 – 2028",
           title: "Avengers: Doomsday",
           type: "movie",
@@ -1222,6 +1646,7 @@
       const searchInput = document.getElementById("tl-search");
       const typeSelect = document.getElementById("tl-type");
       const eraSelect = document.getElementById("tl-era");
+      const scopeSelect = document.getElementById("tl-scope");
       const orderBtn = document.getElementById("tl-order-btn");
       const resetBtn = document.getElementById("tl-reset-btn");
       const countEl = document.getElementById("tl-count");
@@ -1237,14 +1662,23 @@
           .replace(/"/g, "&quot;");
       }
 
+      function syncLegendHighlight() {
+        document.querySelectorAll("[data-scope-filter]").forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.scopeFilter === scopeSelect.value);
+        });
+      }
+
       function renderTimeline() {
         const query = searchInput.value.trim().toLowerCase();
         const selectedType = typeSelect.value;
         const selectedEra = eraSelect.value;
+        const selectedScope = scopeSelect.value;
 
         let filtered = TIMELINE_DATA.filter(item => {
           if (selectedType !== "all" && item.type !== selectedType) return false;
           if (selectedEra !== "all" && item.era !== selectedEra) return false;
+          if (selectedScope === "sacred" && item.branch) return false;
+          if (selectedScope === "branch" && !item.branch) return false;
           if (query) {
             const hay = `${item.year} ${item.title} ${item.note} phase ${item.phase}`.toLowerCase();
             if (!hay.includes(query)) return false;
@@ -1271,6 +1705,9 @@
           const side = idx % 2 === 0 ? "left" : "right";
           const branchClass = item.branch ? " is-branch" : "";
           const finaleClass = item.finale ? " is-finale" : "";
+          const realityBadgeHTML = item.branch
+            ? `<span class="tl-branch-pill">Outside Timeline / Branch</span>`
+            : `<span class="tl-sacred-pill">Sacred Timeline</span>`;
 
           let eraBannerHTML = "";
           if (item.era !== lastEra) {
@@ -1283,7 +1720,7 @@
               "doomsday-road": "2027 – Road to Avengers: Doomsday"
             };
             eraBannerHTML = `
-              <div class="tl-era-banner">
+              <div class="tl-era-banner" id="chapter-${esc(item.era)}">
                 <span>Timeline Chapter</span>
                 <strong>${esc(eraLabelMap[item.era] || "")}</strong>
               </div>
@@ -1302,6 +1739,7 @@
                   <span class="tl-step">#${item.step}</span>
                   <span class="tl-type-badge ${esc(item.type)}">${esc(TYPE_NAMES[item.type] || item.type)}</span>
                   <span class="tl-phase-pill">Phase ${esc(item.phase)}</span>
+                  ${realityBadgeHTML}
                 </div>
                 <p class="tl-note">${esc(item.note)}</p>
                 <div class="tl-footer-meta">
@@ -1317,6 +1755,32 @@
       searchInput.addEventListener("input", renderTimeline);
       typeSelect.addEventListener("change", renderTimeline);
       eraSelect.addEventListener("change", renderTimeline);
+      scopeSelect.addEventListener("change", () => {
+        syncLegendHighlight();
+        renderTimeline();
+      });
+
+      document.querySelectorAll("[data-scope-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.scopeFilter;
+          scopeSelect.value = scopeSelect.value === val ? "all" : val;
+          syncLegendHighlight();
+          renderTimeline();
+        });
+      });
+
+      document.querySelectorAll("[data-jump-era]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (eraSelect.value !== "all") {
+            eraSelect.value = "all";
+            renderTimeline();
+          }
+          const target = document.getElementById(`chapter-${btn.dataset.jumpEra}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
 
       orderBtn.addEventListener("click", () => {
         reverseOrder = !reverseOrder;
@@ -1330,11 +1794,14 @@
         searchInput.value = "";
         typeSelect.value = "all";
         eraSelect.value = "all";
+        scopeSelect.value = "all";
+        syncLegendHighlight();
         reverseOrder = false;
         orderBtn.innerHTML = "Order: Earliest First &darr;";
         renderTimeline();
       });
 
+      syncLegendHighlight();
       renderTimeline();
     })();
   </script>
