@@ -1064,4 +1064,207 @@ const items = [
     duration: "unknown",
     poster: "images/movie-poster/secretwars.webp",
   },
+  // --- MARVEL ONE-SHOTS ---
+  {
+    title: "Marvel One-Shot: The Consultant",
+    type: "short",
+    date: "2011-09-13",
+    phase: 1,
+    duration: "4m",
+    poster: "images/movie-poster/the-consultant.jpg",
+    plot: "S.H.I.E.L.D. Agents Phil Coulson and Jasper Sitwell scheme to prevent Emil Blonsky from joining the Avengers by sending Tony Stark to annoy General Ross.",
+    watch: [
+      { platform: "appletv", url: "https://tv.apple.com/us/movie/marvel-one-shot-the-consultant/umc.cmc.15tdi87mycejvnyovx74cu5pl" }
+    ]
+  },
+  {
+    title: "Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer",
+    type: "short",
+    date: "2011-10-25",
+    phase: 1,
+    duration: "4m",
+    poster: "images/movie-poster/funny-thing-thors-hammer.webp",
+    plot: "En route from Stark Expo to New Mexico, Agent Phil Coulson stops at a gas station and effortlessly foils an armed robbery.",
+    watch: [
+      { platform: "appletv", url: "https://tv.apple.com/us/movie/marvel-one-shot-a-funny-thing-happened-on-the-way-to-thors-hammer/umc.cmc.1duaqpnbaa4g03h2ox3iucqeo" }
+    ]
+  },
+  {
+    title: "Marvel One-Shot: Item 47",
+    type: "short",
+    date: "2012-09-25",
+    phase: 1,
+    duration: "12m",
+    poster: "images/movie-poster/item-47.webp",
+    plot: "A down-on-their-luck couple finds a functioning Chitauri weapon after the Battle of New York and goes on a bank-robbing spree before S.H.I.E.L.D. tracks them down.",
+    watch: [
+      { platform: "appletv", url: "https://tv.apple.com/gb/movie/marvel-one-shot-item-47/umc.cmc.6qclpjrrny1xs5chfcnairdpy" }
+    ]
+  },
+  {
+    title: "Marvel One-Shot: Agent Carter",
+    type: "short",
+    date: "2013-09-24",
+    phase: 2,
+    duration: "15m",
+    poster: "images/movie-poster/one-shot-agent-carter.webp",
+    plot: "In 1946, Peggy Carter defies her dismissive SSR superiors to execute a solo midnight raid for the Zodiac serum, earning Howard Stark's invitation to co-found S.H.I.E.L.D.",
+    watch: [
+      { platform: "jiohotstar", url: "https://www.hotstar.com/in/movies/marvel-one-shot-agent-carter/1260091482" }
+    ]
+  },
+  {
+    title: "Marvel One-Shot: All Hail the King",
+    type: "short",
+    date: "2014-02-25",
+    phase: 2,
+    duration: "14m",
+    poster: "images/movie-poster/all-hail-the-king.webp",
+    plot: "Imprisoned actor Trevor Slattery sits for a documentary interview in Seagate Prison, unaware that the real Mandarin's Ten Rings organization is coming for him.",
+    watch: [
+      { platform: "appletv", url: "https://tv.apple.com/gb/movie/one-shot-all-hail-the-king/umc.cmc.5u4b1sll382bzr6fk8qj9xdzz" }
+    ]
+  },
+
+  // --- THOR MOCKUMENTARY ONE-SHOTS ---
+  {
+    title: "Marvel One-Shot: Team Thor: Part 1",
+    type: "short",
+    date: "2016-09-13",
+    phase: 3,
+    duration: "4m",
+    poster: "images/movie-poster/team-thor-1.webp",
+    plot: "While the Avengers fight each other in Captain America: Civil War, Thor takes a break in Australia with his ordinary roommate Darryl Jacobson.",
+    watch: [
+      { platform: "appletv", url: "https://tv.apple.com/us/movie/team-thor-part-1/umc.cmc.7hyctls3ufml7iid2bnms224o" }
+    ]
+  },
+  {
+    title: "Marvel One-Shot: Team Thor: Part 2",
+    type: "short",
+    date: "2017-02-28",
+    phase: 3,
+    duration: "5m",
+    poster: "images/movie-poster/team-thor-2.webp",
+    plot: "Thor continues living with Darryl in Australia, attempting to pay his share of the rent with Asgardian coins and pumpkins while hiring a servant.",
+    watch: [
+      { platform: "appletv", url: "https://tv.apple.com/us/movie/team-thor-part-2/umc.cmc.tfgjr4ijn7xzuil75ij1u7b9" }
+    ]
+  },
+  {
+    title: "Marvel One-Shot: Team Darryl",
+    type: "short",
+    date: "2018-03-06",
+    phase: 3,
+    duration: "6m",
+    poster: "images/movie-poster/team-darryl.webp",
+    plot: "After Thor leaves and Darryl moves to Los Angeles, the Grandmaster answers Darryl's Craigslist roommate ad and takes over the apartment.",
+    watch: [
+      { platform: "appletv", url: "https://tv.apple.com/us/movie/team-darryl/umc.cmc.464ehby5zgwnhboaxtgeafclk" }
+    ]
+  },
+
+  // --- WHIH NEWSFRONT & THE DAILY BUGLE ---
+  {
+    title: "WHiH Newsfront Season 1",
+    type: "short",
+    date: "2015-07-02",
+    phase: 2,
+    duration: "5 episodes • 10m",
+    poster: "images/movie-poster/whih-newsfront.webp",
+    plot: "In-universe news broadcasts anchored by Christine Everhart covering Scott Lang's VistaCorp heist, Darren Cross's takeover of Pym Technologies, and Scott's release from prison.",
+    episodes: [
+      { title: "Episode 1: WHIH Newsfront Promo", duration: "1m" },
+      { title: "Episode 2: WHIH Newsfront Top Stories", duration: "2m" },
+      { title: "Episode 3: WHIH EXCLUSIVE: 2012 VistaCorp Heist Security Footage", duration: "2m" },
+      { title: "Episode 4: WIRED Insider Interviews Darren Cross, CEO of Pym Technologies", duration: "3m" },
+      { title: "Episode 5: WHIH EXCLUSIVE: Scott Lang Interview", duration: "3m" }
+    ],
+    watch: [
+      { platform: "youtube", url: "https://www.youtube.com/@WHIHWorldNews" }
+    ]
+  },
+  {
+    title: "WHiH Newsfront Season 2",
+    type: "short",
+    date: "2016-04-22",
+    phase: 3,
+    duration: "5 episodes • 13m",
+    poster: "images/movie-poster/whih-newsfront2.webp",
+    plot: "Christine Everhart and Will Adams report on growing public debate over Avengers oversight, President Ellis's response, and breaking news of the Lagos incident ahead of Civil War.",
+    episodes: [
+      { title: "Episode 1: AVENGERS IMPACT: A WHIH Newsfront Special Report", duration: "2m" },
+      { title: "Episode 2: WHIH Newsfront: The Cost of Saving the World", duration: "2m" },
+      { title: "Episode 3: WHIH Newsfront: The Avengers and The White House", duration: "3m" },
+      { title: "Episode 4: WHIH Newsfront Exclusive: President Ellis Discusses the Avengers", duration: "3m" },
+      { title: "Episode 5: WHIH Newsfront Exclusive: Attack in Lagos", duration: "3m" }
+    ],
+    watch: [
+      { platform: "youtube", url: "https://www.youtube.com/@WHIHWorldNews" }
+    ]
+  },
+  {
+    title: "The Daily Bugle Season 1",
+    type: "short",
+    date: "2019-10-23",
+    phase: 3,
+    duration: "6 episodes • 6m",
+    poster: "images/movie-poster/daily-bugle.jpg",
+    plot: "J. Jonah Jameson broadcasts breaking news reports exposing Spider-Man's identity after Mysterio's leak in Far From Home.",
+    episodes: [
+      { title: "Episode 1: EXCLUSIVE Mysterio Final Moments Full Story", duration: "1m" },
+      { title: "Episode 2: TheDailyBugle.net: EXCLUSIVE! Spider-Man is a Menace!", duration: "1m" },
+      { title: "Episode 3: TheDailyBugle.net: EXCLUSIVE! Coney Island re-opened years after devastating crash", duration: "1m" },
+      { title: "Episode 4: TheDailyBugle.net: EXCLUSIVE! London Attack — Tower Bridge", duration: "1m" },
+      { title: "Episode 5: TheDailyBugle.net: EXCLUSIVE! Spider-Man Unmasked", duration: "1m" },
+      { title: "Episode 6: TheDailyBugle.net: EXCLUSIVE! Sticky Street Job", duration: "1m" }
+    ],
+    watch: [
+      { platform: "youtube", url: "https://www.youtube.com/@thedailybugle" }
+    ]
+  },
+  {
+    title: "The Daily Bugle Season 2",
+    type: "short",
+    date: "2021-11-24",
+    phase: 4,
+    duration: "11 episodes • 11m",
+    poster: "images/movie-poster/daily-bugle2.jpg",
+    plot: "Intern Betty Brant joins J. Jonah Jameson on TikTok and digital broadcasts to cover Peter Parker's fallout, Flash Thompson's book, and sightings of multiverse villains.",
+    episodes: [
+      { title: "Episode 1: Hi TikTok!", duration: "1m" },
+      { title: "Episode 2: Who Is Peter Parker?", duration: "1m" },
+      { title: "Episode 3: Flash Thompson's Book", duration: "1m" },
+      { title: "Episode 4: Spider-Menace Strikes Again!", duration: "1m" },
+      { title: "Episode 5: Web of Lies", duration: "1m" },
+      { title: "Episode 6: Get Your Daily Bugle Fix", duration: "1m" },
+      { title: "Episode 7: Sighting on Liberty Island", duration: "1m" },
+      { title: "Episode 8: Electro Spotted?", duration: "1m" },
+      { title: "Episode 9: Green Goblin Sighting", duration: "1m" },
+      { title: "Episode 10: Midtown High Update", duration: "1m" },
+      { title: "Episode 11: Breaking News: Spider-Man", duration: "1m" }
+    ],
+    watch: [
+      { platform: "youtube", url: "https://www.youtube.com/@thedailybugle" }
+    ]
+  },
+  {
+    title: "The Daily Bugle Season 3",
+    type: "short",
+    date: "2022-03-18",
+    phase: 4,
+    duration: "5 episodes • 5m",
+    poster: "images/movie-poster/daily-bugle3.jpg",
+    plot: "The Daily Bugle reports on strange vampire sightings, Dr. Michael Morbius, and Horizon Labs.",
+    episodes: [
+      { title: "Episode 1: Breaking News About Dr. Michael Morbius", duration: "1m" },
+      { title: "Episode 2: He's Back!", duration: "1m" },
+      { title: "Episode 3: A Supernatural Threat?", duration: "1m" },
+      { title: "Episode 4: Horizon Labs Update", duration: "1m" },
+      { title: "Episode 5: Morbius on the Loose", duration: "1m" }
+    ],
+    watch: [
+      { platform: "youtube", url: "https://www.youtube.com/@thedailybugle" }
+    ]
+  },
 ];
