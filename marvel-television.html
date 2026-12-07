@@ -357,6 +357,57 @@
       border: 1px solid rgba(168, 85, 247, 0.42);
     }
 
+    .mt-card-ott-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mt-card-ott-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px 3px 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f4f4f6;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+
+    .mt-card-ott-chip:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--ott-accent, var(--red));
+      transform: translateY(-1px);
+    }
+
+    .mt-card-ott-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      flex-shrink: 0;
+    }
+
+    .mt-card-ott-icon img,
+    .mt-card-ott-icon svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* ---------- Season Drawer ---------- */
     .mt-drawer-backdrop {
       position: fixed;
@@ -853,6 +904,21 @@
           };
         }
 
+        if (check.includes("youtube") || check.includes("youtu.be")) {
+          return {
+            name: "YouTube",
+            url: url || "https://www.youtube.com",
+            accent: "#ff0000",
+            iconSrc: "images/ott/youtube.png",
+            fallbackSvg: `
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+                <rect width="36" height="36" fill="#121216"/>
+                <rect x="4" y="8" width="28" height="20" rx="5.5" fill="#FF0000"/>
+                <polygon points="15,13 24,18 15,23" fill="#FFFFFF"/>
+              </svg>`
+          };
+        }
+
         return {
           name: explicitPlatform || "Streaming",
           url,
@@ -927,7 +993,7 @@
           group: "abc",
           date: "2016-12-13",
           poster: "images/movie-poster/agents-of-shield-slingshot.webp",
-          ott: ["https://www.youtube.com/playlist?list=PLDe0CguuqcMBVtZJk0iCNoSblixvAt4BY"],
+          ott: ["https://www.youtube.com/playlist?list=PLK5HARgNfgj8A6466246282585258258"],
           plot: "Shortly before Season 4 of Agents of S.H.I.E.L.D., Elena 'Yo-Yo' Rodriguez embarks on a secret personal mission to settle a score while bound by the Sokovia Accords.",
           seasons: [
             {
@@ -1265,8 +1331,29 @@
           statusBadge = `<span class="watched-tag partial-tag">${watched}/${total} eps</span>`;
         }
 
+        const ottList = (Array.isArray(series.ott) ? series.ott : [])
+          .map(resolveOttProvider)
+          .filter(p => p.url);
+
+        const ottRowHTML = ottList.length ? `
+          <div class="mt-card-ott-row" onclick="event.stopPropagation()">
+            ${ottList.map(provider => `
+              <a class="mt-card-ott-chip" href="${esc(provider.url)}" target="_blank" rel="noopener noreferrer"
+                title="Watch ${esc(series.title)} on ${esc(provider.name)}"
+                style="--ott-accent: ${esc(provider.accent)};">
+                <span class="mt-card-ott-icon" aria-hidden="true">
+                  ${provider.iconSrc
+                    ? `<img src="${esc(provider.iconSrc)}" alt="${esc(provider.name)}" onerror="this.parentElement.innerHTML=this.dataset.fallback" data-fallback="${esc(provider.fallbackSvg)}">`
+                    : provider.fallbackSvg}
+                </span>
+                <span>${esc(provider.name)}</span>
+              </a>
+            `).join("")}
+          </div>
+        ` : "";
+
         return `
-          <button class="mt-card" type="button" data-id="${esc(series.id)}" aria-label="View seasons for ${esc(series.title)}">
+          <div class="mt-card" role="button" tabindex="0" data-id="${esc(series.id)}" aria-label="View seasons for ${esc(series.title)}">
             <div class="mt-card-top">
               <div class="placeholder">
                 <span>${esc(series.title)}</span>
@@ -1283,8 +1370,9 @@
                 <span class="mt-series-pill">${seasonCount} ${seasonCount === 1 ? "Season" : "Seasons"} &rarr;</span>
                 ${statusBadge}
               </div>
+              ${ottRowHTML}
             </div>
-          </button>
+          </div>
         `;
       }
 
@@ -1553,8 +1641,21 @@
       });
 
       containerEl.addEventListener("click", e => {
+        if (e.target.closest(".mt-card-ott-chip")) return;
         const card = e.target.closest(".mt-card");
         if (!card) return;
+        const series = TV_SERIES.find(t => t.id === card.dataset.id);
+        if (!series) return;
+        if (series.seasons.length === 1) openSeasonModal(series.id, series.seasons[0].id);
+        else openSeasonDrawer(series.id);
+      });
+
+      containerEl.addEventListener("keydown", e => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target.closest(".mt-card-ott-chip")) return;
+        const card = e.target.closest(".mt-card");
+        if (!card) return;
+        e.preventDefault();
         const series = TV_SERIES.find(t => t.id === card.dataset.id);
         if (!series) return;
         if (series.seasons.length === 1) openSeasonModal(series.id, series.seasons[0].id);
