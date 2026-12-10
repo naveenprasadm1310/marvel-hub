@@ -5,9 +5,9 @@
 //    <script src="parallax-tilt.js"></script>
 //
 //  Features:
-//  1. Cursor-reactive 3D perspective tilt + dynamic holographic
-//     glare overlay across all hub, saga, movie, series,
-//     trailer, and timeline cards (static & dynamically rendered).
+//  1. Cursor-reactive 3D perspective tilt across all hub, saga,
+//     movie, series, trailer, and timeline cards (static &
+//     dynamically rendered), with no cursor light shade.
 //  2. Scroll-driven background/hero parallax & timeline spine
 //     scroll-progress energy pulse (`--scroll-progress`).
 //  3. Smooth IntersectionObserver scroll-reveal animations for
@@ -63,7 +63,7 @@
   const REVEAL_QUERY = REVEAL_SELECTORS.join(", ");
 
   // -----------------------------------------------------
-  // 1. Inject Non-Destructive CSS for 3D Glare, Parallax & Reveal
+  // 1. Inject Non-Destructive CSS for Parallax & Reveal
   // -----------------------------------------------------
   const styleEl = document.createElement("style");
   styleEl.id = "marvel-parallax-tilt-styles";
@@ -105,7 +105,7 @@
       transition: width 0.08s linear;
     }
 
-    /* 3D Tilt Card Surface & Dynamic Glare Sheen */
+    /* 3D Tilt Card Surface */
     [data-mh-tilt="true"] {
       position: relative;
       transform-style: preserve-3d;
@@ -119,27 +119,6 @@
       transition: transform 0.06s ease-out,
                   box-shadow 0.2s ease,
                   border-color 0.2s ease !important;
-    }
-
-    .mh-tilt-glare {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0;
-      background: radial-gradient(
-        circle 240px at var(--glare-x, 50%) var(--glare-y, 50%),
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.06) 42%,
-        transparent 75%
-      );
-      mix-blend-mode: screen;
-      transition: opacity 0.28s ease;
-    }
-
-    [data-mh-tilt="true"].mh-tilting .mh-tilt-glare {
-      opacity: 1;
     }
 
     /* Scroll-Reveal Micro-Interactions */
@@ -167,9 +146,6 @@
       [data-mh-reveal="pending"] {
         opacity: 1 !important;
         transform: none !important;
-      }
-      .mh-tilt-glare {
-        display: none !important;
       }
     }
   `;
@@ -226,7 +202,7 @@
   }
 
   // -----------------------------------------------------
-  // 3. 3D Perspective Card Tilt + Glare Engine
+  // 3. 3D Perspective Card Tilt Engine (No Glare Overlay)
   // -----------------------------------------------------
   function bindTiltToCard(card) {
     if (REDUCED_MOTION || !HAS_FINE_POINTER) return;
@@ -234,21 +210,16 @@
 
     card.dataset.mhTilt = "true";
 
-    // Ensure card has an internal glare layer without disrupting layout
+    // Remove any leftover glare element if present
+    const existingGlare = card.querySelector(":scope > .mh-tilt-glare");
+    if (existingGlare) existingGlare.remove();
+
     const computedPos = window.getComputedStyle(card).position;
     if (computedPos === "static") {
       card.style.position = "relative";
     }
 
-    let glare = card.querySelector(":scope > .mh-tilt-glare");
-    if (!glare) {
-      glare = document.createElement("span");
-      glare.className = "mh-tilt-glare";
-      glare.setAttribute("aria-hidden", "true");
-      card.appendChild(glare);
-    }
-
-    const MAX_TILT_DEG = 6.5; // Subtle, crisp tilt that keeps text & posters sharp
+    const MAX_TILT_DEG = 6.5;
     const LIFT_PX = -4;
     let rafId = null;
     let lastEvent = null;
@@ -265,9 +236,6 @@
 
       const rotateY = (relX - 0.5) * 2 * MAX_TILT_DEG;
       const rotateX = (0.5 - relY) * 2 * MAX_TILT_DEG;
-
-      glare.style.setProperty("--glare-x", `${(relX * 100).toFixed(1)}%`);
-      glare.style.setProperty("--glare-y", `${(relY * 100).toFixed(1)}%`);
 
       card.style.transform =
         `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0, ${LIFT_PX}px, 0)`;
@@ -321,7 +289,6 @@
 
           setTimeout(() => {
             el.dataset.mhReveal = "visible";
-            // Clean up inline transition delay after reveal completes so hover tilt stays snappy
             setTimeout(() => {
               el.removeAttribute("data-mh-reveal");
             }, 600);
@@ -345,7 +312,6 @@
     el.dataset.mhRevealObserved = "true";
 
     const rect = el.getBoundingClientRect();
-    // Elements already inside the initial viewport stay visible immediately
     if (rect.top < window.innerHeight * 0.95) {
       return;
     }
@@ -376,7 +342,6 @@
     initScrollParallax();
     scanAndEnhance(document);
 
-    // Watch for dynamically injected cards when tabs, search, or filters re-render grids
     if (typeof MutationObserver !== "undefined" && document.body) {
       const domObserver = new MutationObserver(mutations => {
         for (const mutation of mutations) {
