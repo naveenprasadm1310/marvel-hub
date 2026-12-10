@@ -26,6 +26,7 @@
     ".card",
     ".xm-card",
     ".nf-card",
+    ".nf-season-poster-card",
     ".mt-card",
     ".em-card",
     ".film-card",
@@ -679,7 +680,10 @@
     }
 
     /* ---------- Highlight & Dimming States on Page Cards ---------- */
-    .mcf-card-match {
+    .mcf-card-match,
+    .mcf-card-match[data-mh-reveal="pending"] {
+      opacity: 1 !important;
+      transform: none !important;
       transition: opacity 0.28s ease, filter 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease !important;
     }
 
@@ -756,7 +760,22 @@
 
     const img = el.querySelector("img[alt]");
     if (img && img.alt.trim()) {
-      return normalizeTitle(img.alt);
+      const altNorm = normalizeTitle(img.alt);
+      if (altNorm && !/^season\s*\d+$/i.test(altNorm)) {
+        return altNorm;
+      }
+    }
+
+    // If this is a season poster card inside a series section/block, inherit the parent series title
+    if (el.classList && el.classList.contains("nf-season-poster-card")) {
+      const parentBlock = el.closest("section, article, .nf-series-block, .nf-show, .series-section, [data-series]");
+      if (parentBlock) {
+        if (parentBlock.dataset.series) return normalizeTitle(parentBlock.dataset.series);
+        const parentHeading = parentBlock.querySelector("h1, h2, h3, h4, .nf-series-title");
+        if (parentHeading && parentHeading.textContent.trim()) {
+          return normalizeTitle(parentHeading.textContent);
+        }
+      }
     }
 
     return normalizeTitle(el.textContent.slice(0, 120));
