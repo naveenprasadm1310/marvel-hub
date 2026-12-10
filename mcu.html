@@ -539,54 +539,97 @@
     })();
   </script>
 
-    <!-- Preserve Modal Scroll Position When Toggling Series Episode Checkboxes -->
+    <!-- Lock Modal & Episode List Scroll Position on Checkbox Toggle -->
   <script>
     (function () {
       const modal = document.getElementById("modal");
       const modalContent = document.getElementById("modal-content");
       if (!modal || !modalContent) return;
 
-      const modalBox = modal.querySelector(".modal-box");
-      let savedScroll = { modal: 0, box: 0, content: 0, windowY: 0 };
-      let restoring = false;
       let lockUntil = 0;
+      let isRestoring = false;
+      // Store scrollTop by container key ("modal", "box", "content", plus className/tag index for inner lists)
+      let savedPositions = new Map();
 
-      function captureScroll() {
-        if (restoring || modal.hidden) return;
-        savedScroll = {
-          modal: modal.scrollTop || 0,
-          box: modalBox ? (modalBox.scrollTop || 0) : 0,
-          content: modalContent.scrollTop || 0,
-          windowY: window.scrollY || 0
-        };
+      function getScrollableNodes() {
+        const nodes = [modal, modalContent];
+        modal.querySelectorAll("*").forEach(el => {
+          if (el.scrollHeight > el.clientHeight || el.scrollTop > 0) {
+            nodes.push(el);
+          }
+        });
+        return Array.from(new Set(nodes));
       }
 
-      function restoreScroll() {
-        if (modal.hidden) return;
-        restoring = true;
-        if (modal.scrollTop !== savedScroll.modal) modal.scrollTop = savedScroll.modal;
-        if (modalBox && modalBox.scrollTop !== savedScroll.box) modalBox.scrollTop = savedScroll.box;
-        if (modalContent.scrollTop !== savedScroll.content) modalContent.scrollTop = savedScroll.content;
-        restoring = false;
+      function nodeKey(el, idx) {
+        if (el === modal) return "id:modal";
+        if (el === modalContent) return "id:modal-content";
+        if (el.id) return "id:" + el.id;
+        return "cls:" + (el.className || el.tagName) + ":" + idx;
       }
 
-      // Continuously record scroll position while user scrolls inside the modal
-      modal.addEventListener("scroll", captureScroll, { passive: true, capture: true });
-      if (modalBox) modalBox.addEventListener("scroll", captureScroll, { passive: true });
-      modalContent.addEventListener("scroll", captureScroll, { passive: true });
+      function captureAllScrolls() {
+        if (isRestoring || modal.hidden) return;
+        const map = new Map();
+        getScrollableNodes().forEach((el, idx) => {
+          map.set(nodeKey(el, idx), el.scrollTop);
+        });
+        savedPositions = map;
+      }
 
-      // Capture exact scroll right before a checkbox or button interaction inside the modal
+      function restoreAllScrolls() {
+        if (modal.hidden || savedPositions.size === 0) return;
+        isRestoring = true;
+        getScrollableNodes().forEach((el, idx) => {
+          const key = nodeKey(el, idx);
+          if (savedPositions.has(key)) {
+            const targetTop = savedPositions.get(key);
+            if (el.scrollTop !== targetTop) {
+              const prevBehavior = el.style.scrollBehavior;
+              el.style.scrollBehavior = "auto";
+              el.scrollTop = targetTop;
+              el.style.scrollBehavior = prevBehavior;
+            }
+          }
+        });
+        isRestoring = false;
+      }
+
+      // 1. Continuously capture scroll while user scrolls anywhere inside #modal
+      modal.addEventListener("scroll", () => {
+        if (performance.now() <= lockUntil) {
+          // Something (like browser focus or re-render) tried to scroll during lock — revert it!
+          restoreAllScrolls();
+        } else {
+          captureAllScrolls();
+        }
+      }, { passive: true, capture: true });
+
+      // 2. Capture scroll right before any click/change inside #modal-content
       ["pointerdown", "mousedown", "touchstart", "click", "change"].forEach(evt => {
         modalContent.addEventListener(evt, () => {
-          captureScroll();
-          lockUntil = performance.now() + 350;
-          requestAnimationFrame(restoreScroll);
-          setTimeout(restoreScroll, 0);
-          setTimeout(restoreScroll, 50);
+          if (performance.now() > lockUntil) {
+            captureAllScrolls();
+          }
+          lockUntil = performance.now() + 450;
+          restoreAllScrolls();
+          requestAnimationFrame(restoreAllScrolls);
+          setTimeout(restoreAllScrolls, 0);
+          setTimeout(restoreAllScrolls, 30);
+          setTimeout(restoreAllScrolls, 100);
         }, true);
       });
 
-      // Intercept innerHTML replacement on #modal-content so scroll never jumps to 0
+      // 3. Prevent focus() calls inside the modal during checkbox toggle from scrolling the container
+      const origFocus = HTMLElement.prototype.focus;
+      HTMLElement.prototype.focus = function (options) {
+        if (!modal.hidden && modal.contains(this) && performance.now() <= lockUntil) {
+          return origFocus.call(this, Object.assign({}, options, { preventScroll: true }));
+        }
+        return origFocus.call(this, options);
+      };
+
+      // 4. Intercept innerHTML replacement on #modal-content
       const desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
       if (desc && desc.set && desc.get) {
         Object.defineProperty(modalContent, "innerHTML", {
@@ -596,27 +639,25 @@
           set(val) {
             const wasOpen = !modal.hidden;
             if (wasOpen && performance.now() > lockUntil) {
-              savedScroll = { modal: 0, box: 0, content: 0, windowY: window.scrollY || 0 };
-            } else if (wasOpen) {
-              captureScroll();
+              savedPositions.clear();
             }
             desc.set.call(this, val);
             if (wasOpen && performance.now() <= lockUntil) {
-              restoreScroll();
-              requestAnimationFrame(restoreScroll);
+              restoreAllScrolls();
+              requestAnimationFrame(restoreAllScrolls);
             }
           }
         });
       }
 
-      // Backup MutationObserver in case script.js updates DOM nodes without innerHTML
-      const scrollObs = new MutationObserver(() => {
+      // 5. MutationObserver backup for DOM updates
+      const obs = new MutationObserver(() => {
         if (!modal.hidden && performance.now() <= lockUntil) {
-          restoreScroll();
-          requestAnimationFrame(restoreScroll);
+          restoreAllScrolls();
+          requestAnimationFrame(restoreAllScrolls);
         }
       });
-      scrollObs.observe(modalContent, { childList: true, subtree: true });
+      obs.observe(modalContent, { childList: true, subtree: true });
     })();
   </script>
 
