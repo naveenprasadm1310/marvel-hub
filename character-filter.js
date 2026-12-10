@@ -785,16 +785,26 @@
     if (!charObj || charObj.id === "all") return true;
     if (!cardTitle) return false;
 
+    const cleanedCard = cardTitle.replace(/^marvel's\s+/i, "").replace(/^the\s+/i, "").trim();
+
     return charObj.titles.some(target => {
       const normTarget = normalizeTitle(target);
-      // Exact match or prefix match (e.g. "loki" matches "loki (season 1)" & "loki (season 2)",
-      // "agent carter" matches "agent carter (seasons 1 & 2)")
-      if (cardTitle === normTarget) return true;
-      if (cardTitle.startsWith(normTarget + " (")) return true;
-      if (cardTitle.startsWith(normTarget + ":")) return true;
-      if (cardTitle.startsWith(normTarget + " -")) return true;
-      // Handle X2 vs X2: X-Men United
-      if (normTarget === "x2" && cardTitle.startsWith("x2")) return true;
+      const cleanedTarget = normTarget.replace(/^marvel's\s+/i, "").replace(/^the\s+/i, "").trim();
+
+      const candidates = [cardTitle, cleanedCard].filter(Boolean);
+      const targets = [normTarget, cleanedTarget].filter(Boolean);
+
+      for (const cTitle of candidates) {
+        for (const t of targets) {
+          if (cTitle === t) return true;
+          if (cTitle.startsWith(t + " (")) return true;
+          if (cTitle.startsWith(t + ":")) return true;
+          if (cTitle.startsWith(t + " -")) return true;
+          if (cTitle.startsWith(t + " season")) return true;
+          if (cTitle.startsWith(t + " s0") || cTitle.startsWith(t + " s1") || cTitle.startsWith(t + " s2") || cTitle.startsWith(t + " s3")) return true;
+          if (t === "x2" && cTitle.startsWith("x2")) return true;
+        }
+      }
       return false;
     });
   }
