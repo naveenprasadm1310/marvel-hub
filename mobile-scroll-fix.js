@@ -1,24 +1,24 @@
 // =====================================================
-//  MOBILE-SCROLL-FIX.JS (v3) — Mobile Modal & Episode Scroll Fix
-//  Fixes card/poster flickering and stuck touch scrolling
-//  when viewing series episodes (such as WandaVision) in
-//  mobile browsers across all Marvel Hub pages.
+//  MOBILE-SCROLL-FIX.JS (v6) — MCU & All-Pages Mobile
+//  Series Modal Scroll & Anti-Flicker Fix
+//  Specifically resolves nested episode scroll-traps and
+//  compositing flicker on mcu.html series modals (and all
+//  other pages) on mobile browsers.
 //  Include right before </body> on every HTML page:
 //    <script src="mobile-scroll-fix.js"></script>
 // =====================================================
 
 (function () {
-  if (window.__marvelMobileScrollFixV3Initialized) return;
-  window.__marvelMobileScrollFixV3Initialized = true;
+  if (window.__marvelMobileScrollFixV6Initialized) return;
+  window.__marvelMobileScrollFixV6Initialized = true;
 
-  const IS_TOUCH_OR_COARSE =
+  const IS_TOUCH_DEVICE =
     (typeof window.matchMedia === "function" &&
       (window.matchMedia("(pointer: coarse)").matches ||
         window.matchMedia("(hover: none)").matches)) ||
     "ontouchstart" in window;
 
-  // 1. Inject mobile-safe CSS for modals, drawers, episode lists,
-  //    and poster/card surfaces on mobile viewports.
+  // 1. Inject mobile-safe CSS for mcu.html modals & all series drawers
   const styleEl = document.createElement("style");
   styleEl.id = "marvel-mobile-scroll-fix-styles";
   styleEl.textContent = `
@@ -27,54 +27,13 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    body {
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Modals, drawers, and episode lists: let native touch scrolling flow freely */
-    [role="dialog"],
-    .modal,
-    .modal-content,
-    .modal-dialog,
-    .drawer,
-    .xm-ep-list,
-    .em-ep-list,
-    .mt-ep-list,
-    .nf-ep-list,
-    .ep-list,
-    .episodes-list,
-    [class*="ep-list"],
-    [class*="drawer-body"],
-    [class*="modal-body"] {
-      -webkit-overflow-scrolling: touch;
-      overflow-anchor: none;
-      touch-action: auto;
-    }
-
-    /* Episode rows, checkboxes, and action buttons inside modals */
-    .xm-ep-row,
-    .em-ep-row,
-    .mt-ep-row,
-    .nf-ep-row,
-    .ep-row,
-    [class*="ep-row"],
-    [role="dialog"] label,
-    [role="dialog"] button,
-    [role="dialog"] input[type="checkbox"],
-    .modal label,
-    .modal button,
-    .modal input[type="checkbox"],
-    input[type="checkbox"] {
-      touch-action: auto;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Prevent mobile GPU compositing flicker on posters, modals, and tilt cards */
-    @media (hover: none), (pointer: coarse), (max-width: 900px) {
+    @media (hover: none), (pointer: coarse), (max-width: 960px) {
+      /* Stop fixed-backdrop & blur compositing flicker behind modals on mcu.html */
       body::before,
       body::after {
         transform: none !important;
         will-change: auto !important;
+        animation: none !important;
       }
 
       .hero-content,
@@ -86,51 +45,153 @@
         will-change: auto !important;
       }
 
+      /* Solidify modal surfaces & strip backdrop-filter on mobile so Android/iOS
+         never flickers repaints while scrolling through episodes */
       [role="dialog"],
-      [role="dialog"] *,
       .modal,
-      .modal *,
-      [data-mh-tilt="true"],
-      [data-mh-reveal="pending"],
-      [data-mh-reveal="visible"] {
+      .modal-box,
+      .modal-card,
+      .modal-content,
+      .modal-dialog,
+      [class*="modal-box"],
+      [class*="modal-card"],
+      [class*="modal-content"],
+      [class*="modal-container"],
+      .drawer,
+      .drawer-panel,
+      .xm-drawer,
+      .em-drawer,
+      .nf-drawer,
+      .mt-drawer {
+        background-color: #121218 !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
+        transform: none !important;
         transform-style: flat !important;
         will-change: auto !important;
+        transition: none !important;
+        animation: none !important;
       }
 
+      /* Strip backdrop-filter from full-screen modal backdrops too */
+      .modal-backdrop,
+      .modal-overlay,
+      [class*="modal-overlay"],
+      [class*="modal-backdrop"],
+      [class*="drawer-backdrop"] {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: rgba(5, 5, 8, 0.88) !important;
+      }
+
+      /* Disable 3D tilt transforms & pending reveal opacity on mobile cards */
       [data-mh-tilt="true"],
       [data-mh-reveal="pending"],
       [data-mh-reveal="visible"] {
         opacity: 1 !important;
         transform: none !important;
+        transform-style: flat !important;
+        will-change: auto !important;
+      }
+
+      /* Episode rows, labels & checkboxes pass vertical touch swipes cleanly */
+      [class*="ep-row"],
+      [class*="episode"],
+      label,
+      input[type="checkbox"] {
+        touch-action: pan-y manipulation !important;
+        -webkit-tap-highlight-color: transparent;
       }
     }
   `;
   document.head.appendChild(styleEl);
 
-  // 2. Track active touch gestures so we never fight the user's finger
-  let isUserTouching = false;
-  let lastTouchEndTime = 0;
+  // 2. Dynamically detect ANY nested scrollable episode container inside an open
+  //    modal (regardless of its class name on mcu.html) and unify scrolling.
+  function unifyModalScroll(root) {
+    if (!IS_TOUCH_DEVICE && window.innerWidth > 960) return;
+    const scope = root || document;
+
+    // Find all potential modal/overlay containers
+    const overlays = scope.querySelectorAll(
+      '[role="dialog"], .modal, .modal-overlay, .modal-backdrop, [class*="modal"], [class*="drawer"]'
+    );
+
+    overlays.forEach(overlay => {
+      const overlayStyle = window.getComputedStyle(overlay);
+      if (overlayStyle.display === "none" || overlayStyle.visibility === "hidden") return;
+
+      // Find any inner element inside this modal that has checkboxes (episode list)
+      // or has its own overflow-y: auto/scroll box, and flatten it so only ONE
+      // container scrolls.
+      const descendants = overlay.querySelectorAll("*");
+      let outerScroller = null;
+
+      // Identify the primary modal card/scroller
+      if (overlayStyle.overflowY === "auto" || overlayStyle.overflowY === "scroll") {
+        outerScroller = overlay;
+      }
+
+      descendants.forEach(el => {
+        const cs = window.getComputedStyle(el);
+        const isScrollBox = cs.overflowY === "auto" || cs.overflowY === "scroll";
+        const hasCheckboxes = el.querySelector && el.querySelector('input[type="checkbox"]');
+
+        if (!outerScroller && isScrollBox && !hasCheckboxes) {
+          outerScroller = el;
+          el.style.webkitOverflowScrolling = "touch";
+          el.style.overscrollBehaviorY = "contain";
+          el.style.touchAction = "pan-y";
+          return;
+        }
+
+        // If this inner element contains episode checkboxes and is a nested scroll box
+        // (or has a max-height cap), expand it so it scrolls smoothly with the modal!
+        if (hasCheckboxes && (isScrollBox || (cs.maxHeight && cs.maxHeight !== "none"))) {
+          // Make sure an ancestor inside the modal is scrollable first
+          let scrollerParent = el.parentElement;
+          let foundScroller = false;
+          while (scrollerParent && scrollerParent !== document.body) {
+            const pStyle = window.getComputedStyle(scrollerParent);
+            if (pStyle.overflowY === "auto" || pStyle.overflowY === "scroll") {
+              scrollerParent.style.webkitOverflowScrolling = "touch";
+              scrollerParent.style.overscrollBehaviorY = "contain";
+              scrollerParent.style.touchAction = "pan-y";
+              foundScroller = true;
+              break;
+            }
+            scrollerParent = scrollerParent.parentElement;
+          }
+
+          if (!foundScroller && el.parentElement) {
+            el.parentElement.style.overflowY = "auto";
+            el.parentElement.style.webkitOverflowScrolling = "touch";
+            el.parentElement.style.overscrollBehaviorY = "contain";
+            el.parentElement.style.touchAction = "pan-y";
+          }
+
+          el.style.maxHeight = "none";
+          el.style.height = "auto";
+          el.style.overflowY = "visible";
+          el.style.overflowAnchor = "none";
+          el.style.touchAction = "pan-y";
+        }
+      });
+    });
+  }
+
+  // 3. Track touch gestures & prevent checkbox focus-jump without fighting upward swipes
+  let isTouching = false;
+  let lastTouchTime = 0;
 
   window.addEventListener(
     "touchstart",
     e => {
-      isUserTouching = true;
-
-      // Ensure any open modal/drawer or episode container is not stuck with overflow: hidden
-      const modalOrList =
-        e.target &&
-        e.target.closest &&
-        e.target.closest(
-          '[role="dialog"], .modal, .modal-body, .drawer, .drawer-body, .xm-ep-list, .em-ep-list, .mt-ep-list, .nf-ep-list, .ep-list, .episodes-list, [class*="ep-list"]'
-        );
-      if (modalOrList) {
-        const computed = window.getComputedStyle(modalOrList);
-        if (computed.overflowY === "hidden") {
-          modalOrList.style.overflowY = "auto";
-        }
-        modalOrList.style.webkitOverflowScrolling = "touch";
+      isTouching = true;
+      lastTouchTime = Date.now();
+      if (e.target && e.target.closest) {
+        const modal = e.target.closest('[role="dialog"], .modal, [class*="modal"], [class*="drawer"]');
+        if (modal) unifyModalScroll(modal.parentElement || document);
       }
     },
     { passive: true }
@@ -139,7 +200,8 @@
   window.addEventListener(
     "touchmove",
     () => {
-      isUserTouching = true;
+      isTouching = true;
+      lastTouchTime = Date.now();
     },
     { passive: true }
   );
@@ -147,8 +209,8 @@
   window.addEventListener(
     "touchend",
     () => {
-      isUserTouching = false;
-      lastTouchEndTime = Date.now();
+      isTouching = false;
+      lastTouchTime = Date.now();
     },
     { passive: true }
   );
@@ -156,44 +218,66 @@
   window.addEventListener(
     "touchcancel",
     () => {
-      isUserTouching = false;
-      lastTouchEndTime = Date.now();
+      isTouching = false;
+      lastTouchTime = Date.now();
     },
     { passive: true }
   );
 
-  // 3. When toggling an episode checkbox inside a modal or list, blur focus so
-  //    mobile Chrome/Android doesn't fight upward scrolling, and only restore
-  //    scrollTop if a DOM re-render abruptly resets scrollTop to 0 while idle.
   document.addEventListener(
     "change",
     e => {
       const target = e.target;
       if (!target || target.tagName !== "INPUT" || target.type !== "checkbox") return;
 
-      const scrollContainer =
-        target.closest(
-          '[role="dialog"], .modal-body, .modal, .drawer-body, .drawer, .xm-ep-list, .em-ep-list, .mt-ep-list, .nf-ep-list, .ep-list, .episodes-list, [class*="ep-list"]'
-        ) || document.scrollingElement || document.documentElement;
+      // Find the active scroll container
+      let scroller = target.parentElement;
+      while (scroller && scroller !== document.body) {
+        const cs = window.getComputedStyle(scroller);
+        if (cs.overflowY === "auto" || cs.overflowY === "scroll") break;
+        scroller = scroller.parentElement;
+      }
+      if (!scroller || scroller === document.body) {
+        scroller = document.scrollingElement || document.documentElement;
+      }
 
-      const savedScrollTop = scrollContainer ? scrollContainer.scrollTop : 0;
+      const savedTop = scroller ? scroller.scrollTop : 0;
 
       if (typeof target.blur === "function") {
         target.blur();
       }
 
       setTimeout(() => {
-        if (isUserTouching || Date.now() - lastTouchEndTime < 150) return;
-        if (scrollContainer && savedScrollTop > 15 && scrollContainer.scrollTop === 0) {
-          scrollContainer.scrollTop = savedScrollTop;
+        unifyModalScroll(document);
+        if (isTouching || Date.now() - lastTouchTime < 180) return;
+        if (scroller && savedTop > 15 && scroller.scrollTop === 0) {
+          scroller.scrollTop = savedTop;
         }
-      }, 20);
+      }, 25);
     },
     { passive: true }
   );
 
-  // 4. Keep --mh-parallax-offset neutral on touch devices
-  if (IS_TOUCH_OR_COARSE) {
+  // Watch for modal openings or episode list re-renders on mcu.html
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    let rafScheduled = false;
+    const observer = new MutationObserver(() => {
+      if (rafScheduled) return;
+      rafScheduled = true;
+      requestAnimationFrame(() => {
+        rafScheduled = false;
+        unifyModalScroll(document);
+      });
+    });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "style", "open", "aria-hidden"]
+    });
+  }
+
+  if (IS_TOUCH_DEVICE) {
     document.documentElement.style.setProperty("--mh-parallax-offset", "0px");
     window.addEventListener(
       "scroll",
@@ -202,5 +286,11 @@
       },
       { passive: true }
     );
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => unifyModalScroll(document));
+  } else {
+    unifyModalScroll(document);
   }
 })();
