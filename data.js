@@ -1048,6 +1048,18 @@ const items = [
     ]
   },
   {
+    title: "Avengers: Endgame: Encore",
+    type: "movie",
+    date: "2026-09-25",
+    phase: 6,
+    duration: "3h 3m",
+    poster: "images/movie-poster/encore.jpg",
+    plot: "The 2026 Encore re-release of Avengers: Endgame featuring an extra added scene and bonus footage setting up the multiverse threat leading directly into Avengers: Doomsday.",
+    watch: [
+      { platform: "jiohotstar", url: "https://www.hotstar.com/in/movies/avengers-endgame/1260013556" }
+    ]
+  },
+  {
     title: "Avengers: Doomsday",
     type: "movie",
     date: "2026-12-18",
