@@ -1056,7 +1056,7 @@ const items = [
     poster: "images/movie-poster/encore.jpg",
     plot: "The 2026 Encore re-release of Avengers: Endgame featuring an extra added scene and bonus footage setting up the multiverse threat leading directly into Avengers: Doomsday.",
     watch: [
-      { platform: "jiohotstar", url: "https://www.hotstar.com/in/movies/avengers-endgame/1260013556" }
+      { platform: "jiohotstar", url: "https://www.hotstar.com/in/movies/avengers-endgame-encore/1271685555" }
     ]
   },
   {
