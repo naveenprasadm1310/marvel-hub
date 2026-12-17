@@ -49,7 +49,7 @@ const styleEl = document.createElement("style");
 styleEl.textContent = `
   .mh-sync-pill {
     position: fixed;
-    bottom: 18px;
+    bottom: 72px;
     left: 18px;
     right: auto;
     z-index: 9999;
@@ -89,7 +89,7 @@ styleEl.textContent = `
   }
   @media (max-width: 600px) {
     .mh-sync-pill {
-      bottom: 16px;
+      bottom: 68px;
       left: 16px;
     }
   }
