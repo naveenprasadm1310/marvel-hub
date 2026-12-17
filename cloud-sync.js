@@ -50,7 +50,8 @@ styleEl.textContent = `
   .mh-sync-pill {
     position: fixed;
     bottom: 18px;
-    right: 18px;
+    left: 18px;
+    right: auto;
     z-index: 9999;
     display: flex;
     align-items: center;
@@ -85,6 +86,12 @@ styleEl.textContent = `
     height: 20px;
     border-radius: 50%;
     object-fit: cover;
+  }
+  @media (max-width: 600px) {
+    .mh-sync-pill {
+      bottom: 16px;
+      left: 16px;
+    }
   }
 `;
 document.head.appendChild(styleEl);
