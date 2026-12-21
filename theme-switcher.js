@@ -30,32 +30,6 @@
       swatch: "linear-gradient(135deg, #e62429 0%, #38bdf8 100%)"
     },
     {
-      id: "stark",
-      name: "Stark Tech",
-      artifact: "Mark LXXXV • Red & Gold",
-      artifactShort: "Mark LXXXV",
-      accent: "#d92626",
-      accentHover: "#f59e0b",
-      accentSoft: "rgba(245, 158, 11, 0.20)",
-      glow: "rgba(245, 158, 11, 0.46)",
-      boltCore: "rgba(255, 243, 196, ALPHA)",
-      boltGlow: "#f59e0b",
-      swatch: "linear-gradient(135deg, #d92626 0%, #f59e0b 100%)"
-    },
-    {
-      id: "loki",
-      name: "Loki TVA",
-      artifact: "God of Stories • Emerald & Gold",
-      artifactShort: "TVA / Yggdrasil",
-      accent: "#10b981",
-      accentHover: "#059669",
-      accentSoft: "rgba(16, 185, 129, 0.22)",
-      glow: "rgba(234, 179, 8, 0.42)",
-      boltCore: "rgba(220, 252, 231, ALPHA)",
-      boltGlow: "#10b981",
-      swatch: "linear-gradient(135deg, #10b981 0%, #eab308 100%)"
-    },
-    {
       id: "strange",
       name: "Doctor Strange",
       artifact: "Eye of Agamotto • Mystic Orange",
