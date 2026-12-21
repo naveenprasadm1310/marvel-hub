@@ -1,0 +1,43 @@
+/* Doctor Doom Theme — drop into your theme switcher */
+:root[data-theme="doom"],
+body.theme-doom {
+  --bg-main: #050606;
+  --bg-surface: #0c100e;
+  --bg-elevated: #141b17;
+  --text-primary: #ecefe9;
+  --text-muted: #9fa9b2;
+  --accent-primary: #08bf7c;
+  --accent-secondary: #dbd8cc;
+  --border-subtle: rgba(219, 216, 204, 0.18);
+  --glow-doom: 0 0 24px rgba(8, 191, 124, 0.22);
+}
+
+body.theme-doom {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(0, 100, 61, 0.28), transparent 45%),
+    linear-gradient(180deg, #050606 0%, #090d0b 100%);
+  color: var(--text-primary);
+}
+
+body.theme-doom .card,
+body.theme-doom [class*="card"] {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(219, 216, 204, 0.14);
+}
+
+body.theme-doom .card:hover,
+body.theme-doom [class*="card"]:hover {
+  border-color: rgba(8, 191, 124, 0.65);
+  box-shadow: var(--glow-doom);
+}
+
+body.theme-doom button,
+body.theme-doom .btn,
+body.theme-doom .badge-watched {
+  border-color: rgba(219, 216, 204, 0.25);
+}
+
+body.theme-doom .mh-sync-pill:hover {
+  border-color: var(--accent-primary);
+}
