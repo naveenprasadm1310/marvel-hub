@@ -43,16 +43,18 @@ const provider = new GoogleAuthProvider();
 getRedirectResult(auth).catch(err => console.warn("Auth redirect note:", err.message));
 
 // -----------------------------------------------------
-// Floating Account Sync Pill
+// Floating Account Sync Pill (Top-Left to keep bottom
+// corners free for Theme Switcher & Search/Top buttons)
 // -----------------------------------------------------
 const styleEl = document.createElement("style");
 styleEl.textContent = `
   .mh-sync-pill {
     position: fixed;
-    bottom: 72px;
+    top: 18px;
     left: 18px;
     right: auto;
-    z-index: 9999;
+    bottom: auto;
+    z-index: 90;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -89,8 +91,10 @@ styleEl.textContent = `
   }
   @media (max-width: 600px) {
     .mh-sync-pill {
-      bottom: 68px;
-      left: 16px;
+      top: 14px;
+      left: 12px;
+      padding: 7px 12px;
+      font-size: 12px;
     }
   }
 `;
