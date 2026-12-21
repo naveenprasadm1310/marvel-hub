@@ -1286,10 +1286,10 @@ const items = [
     phase: 6,
     duration: "10 episodes",
     poster: "images/movie-poster/yfnsm2.webp",
-    plot: "Peter Parker into sophomore year as he bonds with an alien symbiote Venom while escalating threats and shifting loyalties push him to the edge of his moral code.",
+    plot: "Peter Parker into sophomore year as he bonds with an alien symbiote 'Venom' while escalating threats and shifting loyalties push him to the edge of his moral code.",
     episodes: [
       { title: "Episode 1: ", duration: "" },
-      { title: "Episode 2: The Parker Luck", duration: "" },
+      { title: "Episode 2: ", duration: "" },
       { title: "Episode 3: ", duration: "" },
       { title: "Episode 4: ", duration: "" },
       { title: "Episode 5: ", duration: "" },
