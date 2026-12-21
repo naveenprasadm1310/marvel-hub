@@ -1303,4 +1303,31 @@ const items = [
       { platform: "jiohotstar", url: "https://www.hotstar.com/in/shows/your-friendly-neighborhood-spider-man/1271340192" }
     ]
   },
+  {
+    title: "Untitled X-Men Film",
+    type: "movie",
+    date: "2028-05-05",
+    phase: 7,
+    duration: "",
+    poster: "images/movie-poster/xmen.avif",
+    plot: "The Plot will be added soon.",
+  },
+  {
+    title: "Ghost Rider",
+    type: "movie",
+    date: "2028-07-28",
+    phase: 7,
+    duration: "",
+    poster: "images/movie-poster/ghostrider.jpg",
+    plot: "The Plot will be added soon.",
+  },
+  {
+    title: "Black Panther 3",
+    type: "movie",
+    date: "2028-12-15",
+    phase: 7,
+    duration: "",
+    poster: "images/movie-poster/bp3.webp",
+    plot: "The Plot will be added soon.",
+  },
 ];
