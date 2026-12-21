@@ -69,6 +69,19 @@
       swatch: "linear-gradient(135deg, #f97316 0%, #facc15 100%)"
     },
     {
+      id: "doom",
+      name: "Doctor Doom",
+      artifact: "Latverian Sovereign • Emerald & Steel",
+      artifactShort: "Doom Armor",
+      accent: "#08bf7c",
+      accentHover: "#00643d",
+      accentSoft: "rgba(8, 191, 124, 0.22)",
+      glow: "rgba(8, 191, 124, 0.45)",
+      boltCore: "rgba(219, 252, 238, ALPHA)",
+      boltGlow: "#08bf7c",
+      swatch: "linear-gradient(135deg, #00643d 0%, #dbd8cc 100%)"
+    },
+    {
       id: "symbiote",
       name: "Symbiote",
       artifact: "Klyntar Suit • Monochrome",
@@ -232,6 +245,12 @@
       background: linear-gradient(90deg, var(--accent-hover), var(--red)) !important;
     }
 
+    /* Doctor Doom Latverian steel & cloak polish */
+    html[data-marvel-theme="doom"] .mts-panel {
+      border-color: rgba(219, 216, 204, 0.28);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.88), 0 0 24px rgba(8, 191, 124, 0.18);
+    }
+
     /* Symbiote high-contrast text on light silver accent badges/buttons */
     html[data-marvel-theme="symbiote"] header h1 span,
     html[data-marvel-theme="symbiote"] .hero-brand span,
@@ -256,7 +275,7 @@
       position: fixed;
       left: 20px;
       bottom: 22px;
-      z-index: 95;
+      z-index: 9999;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -297,14 +316,14 @@
       position: absolute;
       left: 0;
       bottom: calc(100% + 10px);
-      width: 272px;
+      width: 278px;
       padding: 12px;
       border-radius: 14px;
-      background: rgba(16, 16, 21, 0.95);
+      background: rgba(16, 16, 21, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       gap: 6px;
