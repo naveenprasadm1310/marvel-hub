@@ -1284,20 +1284,20 @@ const items = [
     type: "series",
     date: "2027-01-13",
     phase: 6,
-    duration: "10 episodes,
+    duration: "10 episodes",
     poster: "images/movie-poster/yfnsm2.webp",
     plot: "Peter Parker into sophomore year as he bonds with an alien symbiote "Venom" while escalating threats and shifting loyalties push him to the edge of his moral code.",
     episodes: [
       { title: "Episode 1: ", duration: "" },
       { title: "Episode 2: The Parker Luck", duration: "" },
-      { title: "Episode 3: Secret Identity Crisis", duration: "28m" },
-      { title: "Episode 4: Hitting the Big Time", duration: "29m" },
-      { title: "Episode 5: The Unicorn Unleashed!", duration: "27m" },
-      { title: "Episode 6: Duel with the Devil", duration: "27m" },
-      { title: "Episode 7: Scorpion Rising", duration: "28m" },
-      { title: "Episode 8: Tangled Web", duration: "29m" },
-      { title: "Episode 9: Hero or Menace", duration: "27m" },
-      { title: "Episode 10: If This Be My Destiny...", duration: "30m" }
+      { title: "Episode 3: ", duration: "" },
+      { title: "Episode 4: ", duration: "" },
+      { title: "Episode 5: ", duration: "" },
+      { title: "Episode 6: ", duration: "" },
+      { title: "Episode 7: ", duration: "" },
+      { title: "Episode 8: ", duration: "" },
+      { title: "Episode 9: ", duration: "" },
+      { title: "Episode 10: ", duration: "" }
     ],
     watch: [
       { platform: "jiohotstar", url: "https://www.hotstar.com/in/shows/your-friendly-neighborhood-spider-man/1271340192" }
