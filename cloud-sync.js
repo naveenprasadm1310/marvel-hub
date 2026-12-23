@@ -40,7 +40,10 @@ const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
 // Handle mobile redirect sign-in result if popup fell back to redirect
-getRedirectResult(auth).catch(err => console.warn("Auth redirect note:", err.message));
+getRedirectResult(auth).catch(err => {
+  console.warn("Auth redirect note:", err.message);
+  setSyncStatus("error", "Auth Error");
+});
 
 // -----------------------------------------------------
 // Floating Account Sync Pill (Bottom-Right, above Search)
@@ -72,6 +75,9 @@ styleEl.textContent = `
   .mh-sync-pill:hover {
     border-color: #e62429;
   }
+  .mh-sync-pill.error {
+    border-color: #ef4444;
+  }
   .mh-sync-dot {
     width: 8px;
     height: 8px;
@@ -81,6 +87,10 @@ styleEl.textContent = `
   .mh-sync-dot.online {
     background: #22c55e;
     box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  }
+  .mh-sync-dot.error {
+    background: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
   }
   .mh-sync-avatar {
     width: 20px;
@@ -110,17 +120,28 @@ let unsubscribeSnapshot = null;
 let isApplyingRemoteUpdate = false;
 let syncTimer = null;
 
+function setSyncStatus(state, message) {
+  if (!currentUser && state !== "error") return;
+  const firstName = currentUser
+    ? (currentUser.displayName || currentUser.email || "Synced").split(" ")[0]
+    : "Sync";
+  const avatarHtml =
+    currentUser && currentUser.photoURL && state !== "error"
+      ? `<img class="mh-sync-avatar" src="${currentUser.photoURL}" alt="">`
+      : `<span class="mh-sync-dot ${state === "error" ? "error" : "online"}"></span>`;
+
+  pill.classList.toggle("error", state === "error");
+  pill.innerHTML = `${avatarHtml}<span>${state === "error" ? message : `${firstName} • ${message}`}</span>`;
+}
+
 function updatePillUI(user) {
+  pill.classList.remove("error");
   if (!user) {
     pill.innerHTML = `<span class="mh-sync-dot"></span><span>Sign In to Sync</span>`;
     pill.title = "Sign in with Google to sync watched movies & episodes across PC and Mobile";
     return;
   }
-  const firstName = (user.displayName || user.email || "Synced").split(" ")[0];
-  const avatarHtml = user.photoURL
-    ? `<img class="mh-sync-avatar" src="${user.photoURL}" alt="">`
-    : `<span class="mh-sync-dot online"></span>`;
-  pill.innerHTML = `${avatarHtml}<span>${firstName} • Synced</span>`;
+  setSyncStatus("online", "Synced");
   pill.title = `Signed in as ${user.email} (Click to Sign Out)`;
 }
 
@@ -137,6 +158,7 @@ pill.addEventListener("click", async () => {
     if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") {
       await signInWithRedirect(auth, provider);
     } else {
+      console.error("Sign-in error:", err);
       alert("Sign-in error: " + err.message);
     }
   }
@@ -186,15 +208,22 @@ function applyRemoteProgress(remoteData) {
 
 async function pushLocalToCloud(user) {
   if (!user || isApplyingRemoteUpdate) return;
-  const userDocRef = doc(db, "users", user.uid, "sync", "watchProgress");
-  await setDoc(
-    userDocRef,
-    {
-      storage: getLocalProgressSnapshot(),
-      updatedAt: Date.now()
-    },
-    { merge: true }
-  );
+  try {
+    const userDocRef = doc(db, "users", user.uid, "sync", "watchProgress");
+    await setDoc(
+      userDocRef,
+      {
+        storage: getLocalProgressSnapshot(),
+        updatedAt: Date.now()
+      },
+      { merge: true }
+    );
+    setSyncStatus("online", "Synced");
+  } catch (err) {
+    console.error("Cloud push error:", err);
+    setSyncStatus("error", "Sync Error");
+    pill.title = `Sync failed: ${err.message} (Click to Sign Out)`;
+  }
 }
 
 const origSetItem = localStorage.setItem.bind(localStorage);
@@ -232,17 +261,37 @@ onAuthStateChanged(auth, async user => {
 
   const userDocRef = doc(db, "users", user.uid, "sync", "watchProgress");
 
-  const snap = await getDoc(userDocRef);
-  const localData = getLocalProgressSnapshot();
-  const remoteData = snap.exists() ? snap.data().storage || {} : {};
-  const merged = { ...remoteData, ...localData };
+  try {
+    const snap = await getDoc(userDocRef);
+    const localData = getLocalProgressSnapshot();
+    const remoteData = snap.exists() ? snap.data().storage || {} : {};
 
-  applyRemoteProgress(merged);
-  await setDoc(userDocRef, { storage: merged, updatedAt: Date.now() }, { merge: true });
+    // Prefer remote cloud data when local is empty or has conflicting keys,
+    // while keeping any new local-only keys.
+    const merged = { ...localData, ...remoteData };
 
-  unsubscribeSnapshot = onSnapshot(userDocRef, docSnap => {
-    if (!docSnap.exists()) return;
-    const incoming = docSnap.data().storage || {};
-    applyRemoteProgress(incoming);
-  });
+    applyRemoteProgress(merged);
+    await setDoc(userDocRef, { storage: merged, updatedAt: Date.now() }, { merge: true });
+    setSyncStatus("online", "Synced");
+  } catch (err) {
+    console.error("Initial sync error:", err);
+    setSyncStatus("error", "Sync Error");
+    pill.title = `Sync failed: ${err.message} (Click to Sign Out)`;
+    return;
+  }
+
+  unsubscribeSnapshot = onSnapshot(
+    userDocRef,
+    docSnap => {
+      if (!docSnap.exists()) return;
+      const incoming = docSnap.data().storage || {};
+      applyRemoteProgress(incoming);
+      setSyncStatus("online", "Synced");
+    },
+    err => {
+      console.error("Snapshot listener error:", err);
+      setSyncStatus("error", "Sync Error");
+      pill.title = `Live sync error: ${err.message}`;
+    }
+  );
 });
